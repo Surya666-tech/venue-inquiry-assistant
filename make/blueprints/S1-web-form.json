@@ -1,0 +1,5241 @@
+{
+ "name": "S1 - Inquiry to reply (core)",
+ "flow": [
+  {
+   "id": 1,
+   "module": "tally:watchNewResponse",
+   "version": 1,
+   "parameters": {
+    "__IMTHOOK__": null
+   },
+   "mapper": {},
+   "metadata": {
+    "designer": {
+     "x": 0,
+     "y": 1650
+    },
+    "restore": {
+     "parameters": {
+      "__IMTHOOK__": {
+       "data": {
+        "editable": "false"
+       },
+       "label": "Choose your own connection"
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "__IMTHOOK__",
+      "type": "hook:tally",
+      "label": "Webhook",
+      "required": true
+     }
+    ],
+    "interface": [
+     {
+      "name": "eventId",
+      "type": "text",
+      "label": "Event ID"
+     },
+     {
+      "name": "responseId",
+      "type": "text",
+      "label": "Response ID"
+     },
+     {
+      "name": "submissionId",
+      "type": "text",
+      "label": "Submission ID"
+     },
+     {
+      "name": "respondentId",
+      "type": "text",
+      "label": "Respondent ID"
+     },
+     {
+      "name": "formId",
+      "type": "text",
+      "label": "Form ID"
+     },
+     {
+      "name": "formName",
+      "type": "text",
+      "label": "Form Name"
+     },
+     {
+      "name": "createdAt",
+      "type": "date",
+      "label": "Created at"
+     },
+     {
+      "name": "submissionPdfUrl",
+      "type": "url",
+      "label": "Submission PDF URL"
+     },
+     {
+      "name": "submissionPreviewUrl",
+      "type": "url",
+      "label": "Submission Preview URL"
+     },
+     {
+      "name": "fields",
+      "spec": [
+       {
+        "name": "Name",
+        "type": "text"
+       },
+       {
+        "name": "Email",
+        "type": "email"
+       },
+       {
+        "name": "Event Date",
+        "type": "text"
+       },
+       {
+        "name": "Number of Guests",
+        "type": "number"
+       },
+       {
+        "name": "Budget",
+        "type": "text"
+       },
+       {
+        "name": "Occasion",
+        "spec": {
+         "type": "text"
+        },
+        "type": "array"
+       },
+       {
+        "name": "Message",
+        "type": "text"
+       }
+      ],
+      "type": "collection",
+      "label": "Fields"
+     },
+     {
+      "name": "fieldsById",
+      "spec": [
+       {
+        "name": "question_VoZj9v",
+        "type": "text",
+        "label": "Name"
+       },
+       {
+        "name": "question_P8AD2b",
+        "type": "email",
+        "label": "Email"
+       },
+       {
+        "name": "question_E8P5BN",
+        "type": "text",
+        "label": "Event Date"
+       },
+       {
+        "name": "question_r2lB0v",
+        "type": "number",
+        "label": "Number of Guests"
+       },
+       {
+        "name": "question_4P2B1O",
+        "type": "text",
+        "label": "Budget"
+       },
+       {
+        "name": "question_jGBb0E",
+        "spec": {
+         "type": "text"
+        },
+        "type": "array",
+        "label": "Occasion"
+       },
+       {
+        "name": "question_2O4BbV",
+        "type": "text",
+        "label": "Message"
+       }
+      ],
+      "type": "collection",
+      "label": "Fields by ID"
+     }
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "module": "google-docs:getADocument",
+   "version": 1,
+   "parameters": {
+    "__IMTCONN__": null
+   },
+   "mapper": {
+    "filter": "image",
+    "select": "map",
+    "document": "CHOOSE_YOUR_OWN",
+    "includeTabsContent": false
+   },
+   "metadata": {
+    "designer": {
+     "x": 300,
+     "y": 1650
+    },
+    "setupValidation": {
+     "result": {
+      "valid": true,
+      "fields": []
+     },
+     "version": 1,
+     "configuration": "1f6e4da567882a7d"
+    },
+    "restore": {
+     "expect": {
+      "filter": {
+       "label": "Image"
+      },
+      "select": {
+       "label": "By Mapping"
+      }
+     },
+     "parameters": {
+      "__IMTCONN__": {
+       "data": {
+        "scoped": "true",
+        "connection": "google"
+       },
+       "label": "Choose your own connection"
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "__IMTCONN__",
+      "type": "account:google",
+      "label": "Connection",
+      "required": true
+     }
+    ],
+    "expect": [
+     {
+      "name": "select",
+      "type": "select",
+      "label": "Get Content of a Document",
+      "required": true,
+      "validate": {
+       "enum": [
+        "map",
+        "dropdown"
+       ]
+      }
+     },
+     {
+      "name": "includeTabsContent",
+      "type": "boolean",
+      "label": "Include Tabs Content",
+      "required": true
+     },
+     {
+      "name": "filter",
+      "type": "select",
+      "label": "Filter",
+      "required": true,
+      "validate": {
+       "enum": [
+        "image",
+        "drawing",
+        "chart"
+       ]
+      }
+     },
+     {
+      "name": "document",
+      "type": "text",
+      "label": "Document ID",
+      "required": true
+     }
+    ],
+    "advanced": true
+   }
+  },
+  {
+   "id": 3,
+   "module": "google-sheets:addRow",
+   "version": 2,
+   "parameters": {
+    "__IMTCONN__": null
+   },
+   "mapper": {
+    "from": "drive",
+    "mode": "select",
+    "values": {
+     "0": "{{1.responseId}}",
+     "1": "{{formatDate(now; \"YYYY-MM-DD HH:mm:ss\")}}",
+     "2": "Web form",
+     "3": "{{1.fields.Name}}",
+     "4": "{{lower(1.fields.Email)}}",
+     "5": "{{1.fields.`Event Date`}}",
+     "6": "{{formatDate(1.fields.`Event Date`; \" dddd\")}}",
+     "7": "{{1.fields.`Number of Guests`}}",
+     "8": "{{1.fields.Budget}}",
+     "9": "{{join(1.fields.Occasion; \", \")}}",
+     "10": "{{1.fields.Message}}",
+     "17": "New",
+     "18": "0"
+    },
+    "sheetId": "Inquiries",
+    "spreadsheetId": "CHOOSE_YOUR_OWN",
+    "includesHeaders": true,
+    "insertDataOption": "INSERT_ROWS",
+    "useColumnHeaders": false,
+    "valueInputOption": "USER_ENTERED",
+    "insertUnformatted": false
+   },
+   "metadata": {
+    "designer": {
+     "x": 600,
+     "y": 1650
+    },
+    "setupValidation": {
+     "result": {
+      "valid": true,
+      "fields": []
+     },
+     "version": 1,
+     "configuration": "17cf04430ec5b1c0"
+    },
+    "restore": {
+     "expect": {
+      "from": {
+       "label": "My Drive"
+      },
+      "mode": {
+       "label": "Search by path"
+      },
+      "sheetId": {
+       "label": "Inquiries"
+      },
+      "spreadsheetId": {
+       "path": [
+        "Event Enquiry",
+        "Inquiry log"
+       ]
+      },
+      "includesHeaders": {
+       "label": "Yes"
+      },
+      "insertDataOption": {
+       "mode": "chose",
+       "label": "Insert rows"
+      },
+      "useColumnHeaders": {
+       "label": "No"
+      },
+      "valueInputOption": {
+       "mode": "chose",
+       "label": "User entered"
+      },
+      "insertUnformatted": {
+       "mode": "chose"
+      }
+     },
+     "parameters": {
+      "__IMTCONN__": {
+       "data": {
+        "scoped": "true",
+        "connection": "google"
+       },
+       "label": "Choose your own connection"
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "__IMTCONN__",
+      "type": "account:google",
+      "label": "Connection",
+      "required": true
+     }
+    ],
+    "expect": [
+     {
+      "name": "mode",
+      "type": "select",
+      "label": "Search Method",
+      "required": true,
+      "validate": {
+       "enum": [
+        "select",
+        "fromAll",
+        "map"
+       ]
+      }
+     },
+     {
+      "name": "insertUnformatted",
+      "type": "boolean",
+      "label": "Unformatted",
+      "required": true
+     },
+     {
+      "name": "valueInputOption",
+      "type": "select",
+      "label": "Value input option",
+      "required": true,
+      "validate": {
+       "enum": [
+        "USER_ENTERED",
+        "RAW"
+       ]
+      }
+     },
+     {
+      "name": "insertDataOption",
+      "type": "select",
+      "label": "Insert data option",
+      "validate": {
+       "enum": [
+        "INSERT_ROWS",
+        "OVERWRITE"
+       ]
+      }
+     },
+     {
+      "name": "from",
+      "type": "select",
+      "label": "Drive",
+      "required": true,
+      "validate": {
+       "enum": [
+        "drive",
+        "share",
+        "team"
+       ]
+      }
+     },
+     {
+      "name": "spreadsheetId",
+      "type": "file",
+      "label": "Spreadsheet Name",
+      "required": true
+     },
+     {
+      "name": "sheetId",
+      "type": "select",
+      "label": "Sheet Name",
+      "required": true
+     },
+     {
+      "name": "includesHeaders",
+      "type": "select",
+      "label": "Table contains headers",
+      "required": true,
+      "validate": {
+       "enum": [
+        true,
+        false
+       ]
+      }
+     },
+     {
+      "name": "useColumnHeaders",
+      "type": "select",
+      "label": "Use column headers as IDs of the columns",
+      "required": true,
+      "validate": {
+       "enum": [
+        true,
+        false
+       ]
+      }
+     },
+     {
+      "name": "values",
+      "spec": [
+       {
+        "name": "0",
+        "type": "text",
+        "label": "Inquiry ID (A)"
+       },
+       {
+        "name": "1",
+        "type": "text",
+        "label": "Time received (B)"
+       },
+       {
+        "name": "2",
+        "type": "text",
+        "label": "Source (C)"
+       },
+       {
+        "name": "3",
+        "type": "text",
+        "label": "Name (D)"
+       },
+       {
+        "name": "4",
+        "type": "text",
+        "label": "Email (E)"
+       },
+       {
+        "name": "5",
+        "type": "text",
+        "label": "Event date (F)"
+       },
+       {
+        "name": "6",
+        "type": "text",
+        "label": "Day of week (G)"
+       },
+       {
+        "name": "7",
+        "type": "text",
+        "label": "Guests (H)"
+       },
+       {
+        "name": "8",
+        "type": "text",
+        "label": "Budget (I)"
+       },
+       {
+        "name": "9",
+        "type": "text",
+        "label": "Occasion (J)"
+       },
+       {
+        "name": "10",
+        "type": "text",
+        "label": "Message (K)"
+       },
+       {
+        "name": "11",
+        "type": "text",
+        "label": "Risk (L)"
+       },
+       {
+        "name": "12",
+        "type": "text",
+        "label": "Risk reasons (M)"
+       },
+       {
+        "name": "13",
+        "type": "text",
+        "label": "Reply subject (N)"
+       },
+       {
+        "name": "14",
+        "type": "text",
+        "label": "Reply (O)"
+       },
+       {
+        "name": "15",
+        "type": "text",
+        "label": "Reply type (P)"
+       },
+       {
+        "name": "16",
+        "type": "text",
+        "label": "Time replied (Q)"
+       },
+       {
+        "name": "17",
+        "type": "text",
+        "label": "Status (R)"
+       },
+       {
+        "name": "18",
+        "type": "text",
+        "label": "Follow-ups sent (S)"
+       },
+       {
+        "name": "19",
+        "type": "text",
+        "label": "Next follow-up (T)"
+       },
+       {
+        "name": "20",
+        "type": "text",
+        "label": "Notes (U)"
+       },
+       {
+        "name": "21",
+        "type": "text",
+        "label": "Guest replied at (V)"
+       },
+       {
+        "name": "22",
+        "type": "text",
+        "label": "Tour booked at (W)"
+       },
+       {
+        "name": "23",
+        "type": "text",
+        "label": "Thread ID (X)"
+       },
+       {
+        "name": "24",
+        "type": "text",
+        "label": "(Y)"
+       },
+       {
+        "name": "25",
+        "type": "text",
+        "label": "(Z)"
+       }
+      ],
+      "type": "collection",
+      "label": "Values in columns",
+      "metadata": [
+       [
+        [
+         "Inquiry ID",
+         "Time received",
+         "Source",
+         "Name",
+         "Email",
+         "Event date",
+         "Day of week",
+         "Guests",
+         "Budget",
+         "Occasion",
+         "Message",
+         "Risk",
+         "Risk reasons",
+         "Reply subject",
+         "Reply",
+         "Reply type",
+         "Time replied",
+         "Status",
+         "Follow-ups sent",
+         "Next follow-up",
+         "Notes",
+         "Guest replied at",
+         "Tour booked at",
+         "Thread ID"
+        ]
+       ]
+      ]
+     }
+    ],
+    "advanced": true
+   }
+  },
+  {
+   "id": 40,
+   "module": "google-docs:getADocument",
+   "version": 1,
+   "parameters": {
+    "__IMTCONN__": null
+   },
+   "filter": null,
+   "mapper": {
+    "filter": "image",
+    "select": "map",
+    "document": "CHOOSE_YOUR_OWN",
+    "includeTabsContent": false
+   },
+   "metadata": {
+    "designer": {
+     "x": 900,
+     "y": 1650
+    },
+    "setupValidation": {
+     "result": {
+      "valid": true,
+      "fields": []
+     },
+     "version": 1,
+     "configuration": "1d9b45642ec1819f"
+    },
+    "restore": {
+     "expect": {
+      "filter": {
+       "label": "Image"
+      },
+      "select": {
+       "label": "By Mapping"
+      }
+     },
+     "parameters": {
+      "__IMTCONN__": {
+       "data": {
+        "scoped": "true",
+        "connection": "google"
+       },
+       "label": "Choose your own connection"
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "__IMTCONN__",
+      "type": "account:google",
+      "label": "Connection",
+      "required": true
+     }
+    ],
+    "expect": [
+     {
+      "name": "select",
+      "type": "select",
+      "label": "Get Content of a Document",
+      "required": true,
+      "validate": {
+       "enum": [
+        "map",
+        "dropdown"
+       ]
+      }
+     },
+     {
+      "name": "includeTabsContent",
+      "type": "boolean",
+      "label": "Include Tabs Content",
+      "required": true
+     },
+     {
+      "name": "filter",
+      "type": "select",
+      "label": "Filter",
+      "required": true,
+      "validate": {
+       "enum": [
+        "image",
+        "drawing",
+        "chart"
+       ]
+      }
+     },
+     {
+      "name": "document",
+      "type": "text",
+      "label": "Document ID",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "id": 53,
+   "module": "builtin:BasicRouter",
+   "version": 1,
+   "parameters": {
+    "else": 1
+   },
+   "filter": null,
+   "mapper": null,
+   "metadata": {
+    "designer": {
+     "x": 1200,
+     "y": 1650
+    }
+   },
+   "routes": [
+    {
+     "flow": [
+      {
+       "id": 4,
+       "module": "groq:createJSONChatCompletion",
+       "version": 1,
+       "parameters": {
+        "__IMTCONN__": null
+       },
+       "filter": {
+        "name": "All inquiries to Groq incl blank",
+        "conditions": []
+       },
+       "mapper": {
+        "model": "openai/gpt-oss-120b",
+        "max_tokens": "3500",
+        "temperature": "0.2",
+        "userMessage": "TODAY'S DATE: {{formatDate(now; \" dddd, MMMM D, YYYY\"; \" America/New_York\")}}INQUIRY ID: {{1.responseId}}\nSOURCE: Web form\n\nGUEST INQUIRY\n----------\nName: {{1.fields.Name}}\nRequested date: {{1.fields.`Event Date`}}\nDay of week (worked out by the workfow): {{formatDate(1.fields.`Event Date`; \" dddd\")}}\nNumber of guests: {{1.fields.`Number of Guests`}}\nBudget: {{1.fields.Budget}}\nOccasion: {{join(1.fields.Occasion; \",\")}}\nMessage:\n{{ifempty(1.fields.Message; \"NOTE: the guest wrote no message. Treat the form details above as their complete inquiry and draft the reply from those details.\")}}\n----------\n\nVENUE FACTS\n----------\n{{2.text}}\n----------\n\nReturn the JSON now.",
+        "systemPrompt": "{{40.text}}"
+       },
+       "metadata": {
+        "designer": {
+         "x": 1500,
+         "y": 1500
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "2721d730cb9229a0"
+        },
+        "restore": {
+         "expect": {
+          "model": {
+           "mode": "chose",
+           "label": "openai/gpt-oss-120b"
+          }
+         },
+         "parameters": {
+          "__IMTCONN__": {
+           "data": {
+            "scoped": "true",
+            "connection": "groq"
+           },
+           "label": "Choose your own connection"
+          }
+         }
+        },
+        "parameters": [
+         {
+          "name": "__IMTCONN__",
+          "type": "account:groq",
+          "label": "Connection",
+          "required": true
+         }
+        ],
+        "expect": [
+         {
+          "name": "model",
+          "type": "select",
+          "label": "Model",
+          "required": true
+         },
+         {
+          "name": "systemPrompt",
+          "type": "text",
+          "label": "System Prompt",
+          "required": true
+         },
+         {
+          "name": "userMessage",
+          "type": "text",
+          "label": "User Message",
+          "required": true
+         },
+         {
+          "name": "max_tokens",
+          "type": "number",
+          "label": "Max tokens returned"
+         },
+         {
+          "name": "temperature",
+          "type": "number",
+          "label": "Temperature"
+         },
+         {
+          "name": "top_p",
+          "type": "number",
+          "label": "Top P"
+         },
+         {
+          "name": "frequency_penalty",
+          "type": "number",
+          "label": "Frequency Penalty"
+         },
+         {
+          "name": "seed",
+          "type": "number",
+          "label": "Seed"
+         }
+        ],
+        "advanced": true
+       },
+       "onerror": [
+        {
+         "id": 67,
+         "module": "builtin:Break",
+         "version": 1,
+         "parameters": {},
+         "mapper": {
+          "count": "3",
+          "retry": true,
+          "interval": "2"
+         },
+         "metadata": {
+          "designer": {
+           "x": 1800,
+           "y": 1650
+          },
+          "setupValidation": {
+           "result": {
+            "valid": true,
+            "fields": []
+           },
+           "version": 1,
+           "configuration": "50e845c83d2a566a"
+          },
+          "restore": {
+           "expect": {
+            "retry": {
+             "mode": "chose"
+            }
+           }
+          },
+          "expect": [
+           {
+            "name": "retry",
+            "type": "boolean",
+            "label": "Retry automatically",
+            "required": true
+           },
+           {
+            "name": "count",
+            "type": "uinteger",
+            "label": "Number of retries",
+            "required": true,
+            "validate": {
+             "max": 10000,
+             "min": 1
+            }
+           },
+           {
+            "name": "interval",
+            "type": "uinteger",
+            "label": "Minutes between retries",
+            "required": true,
+            "validate": {
+             "max": 44640,
+             "min": 1
+            }
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "id": 5,
+       "module": "json:ParseJSON",
+       "version": 1,
+       "parameters": {
+        "type": 570144
+       },
+       "mapper": {
+        "json": "{{4.result}}"
+       },
+       "metadata": {
+        "designer": {
+         "x": 1800,
+         "y": 1350
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "4bf96ac8245ab7ba"
+        },
+        "restore": {
+         "parameters": {
+          "type": {
+           "label": "S1 Groq reply"
+          }
+         }
+        },
+        "parameters": [
+         {
+          "name": "type",
+          "type": "udt",
+          "label": "Data structure"
+         }
+        ],
+        "expect": [
+         {
+          "name": "json",
+          "type": "text",
+          "label": "JSON string",
+          "required": true
+         }
+        ],
+        "interface": [
+         {
+          "help": "",
+          "name": "guest_first_name",
+          "type": "text",
+          "label": "Guest first name"
+         },
+         {
+          "help": "",
+          "name": "event_type",
+          "type": "text",
+          "label": "Event type"
+         },
+         {
+          "help": "",
+          "name": "dates_requested",
+          "type": "text",
+          "label": "Dates requested"
+         },
+         {
+          "help": "",
+          "name": "headcount",
+          "type": "number",
+          "label": "Headcount"
+         },
+         {
+          "help": "",
+          "name": "budget",
+          "type": "text",
+          "label": "Budget"
+         },
+         {
+          "help": "",
+          "name": "questions_asked",
+          "spec": {
+           "type": "text"
+          },
+          "type": "array",
+          "label": "Questions asked"
+         },
+         {
+          "help": "",
+          "name": "missing_details",
+          "type": "array",
+          "label": "Missing details"
+         },
+         {
+          "help": "",
+          "name": "risk",
+          "type": "text",
+          "label": "Risk"
+         },
+         {
+          "help": "",
+          "name": "risk_reasons",
+          "type": "array",
+          "label": "Risk reasons"
+         },
+         {
+          "help": "",
+          "name": "unanswered_questions",
+          "type": "array",
+          "label": "Unanswered questions"
+         },
+         {
+          "help": "",
+          "name": "facts_used",
+          "spec": {
+           "type": "text"
+          },
+          "type": "array",
+          "label": "Facts used"
+         },
+         {
+          "help": "",
+          "name": "reply_subject",
+          "type": "text",
+          "label": "Reply subject"
+         },
+         {
+          "help": "",
+          "name": "reply_body",
+          "type": "text",
+          "label": "Reply body"
+         }
+        ]
+       },
+       "onerror": [
+        {
+         "id": 60,
+         "module": "google-email:sendAnEmail",
+         "version": 4,
+         "parameters": {
+          "__IMTCONN__": null
+         },
+         "mapper": {
+          "to": [
+           "venue@example.com"
+          ],
+          "content": "<p>A new inquiry needs your approval before any reply is sent.</p><p>Reasons: blank message</p><p>A draft reply has been created in Gmail Drafts. Please review it, edit if needed, and send it from Drafts when ready.<",
+          "subject": "Approval needed: {{1.fields.Name}}",
+          "bodyType": "rawHtml"
+         },
+         "metadata": {
+          "designer": {
+           "x": 2077,
+           "y": 1635,
+           "name": "Guard approval notice"
+          },
+          "setupValidation": {
+           "result": {
+            "valid": true,
+            "fields": []
+           },
+           "version": 1,
+           "configuration": "c29fa0da1f691235"
+          },
+          "restore": {
+           "expect": {
+            "cc": {
+             "mode": "chose"
+            },
+            "to": {
+             "mode": "chose",
+             "extra": {
+              "mode": "chose",
+              "items": [
+               null
+              ]
+             },
+             "items": [
+              null
+             ]
+            },
+            "bcc": {
+             "mode": "chose"
+            },
+            "from": {
+             "mode": "chose",
+             "label": "Empty"
+            },
+            "bodyType": {
+             "extra": {
+              "label": "Raw HTML"
+             },
+             "label": "Raw HTML"
+            },
+            "attachments": {
+             "mode": "chose"
+            },
+            "emailHeaders": {
+             "mode": "chose"
+            }
+           },
+           "parameters": {
+            "__IMTCONN__": {
+             "data": {
+              "scoped": "true",
+              "connection": "google-email"
+             },
+             "extra": {
+              "data": {
+               "scoped": "true",
+               "connection": "google-email"
+              }
+             },
+             "label": "Choose your own connection"
+            }
+           }
+          },
+          "parameters": [
+           {
+            "name": "__IMTCONN__",
+            "type": "account:google-email",
+            "label": "Connection",
+            "required": true
+           }
+          ],
+          "expect": [
+           {
+            "name": "to",
+            "spec": {
+             "name": "value",
+             "type": "email",
+             "label": "Recipient email address",
+             "required": true,
+             "validate": true
+            },
+            "type": "array",
+            "label": "To",
+            "required": true
+           },
+           {
+            "name": "subject",
+            "type": "text",
+            "label": "Subject"
+           },
+           {
+            "name": "bodyType",
+            "type": "select",
+            "label": "Body type",
+            "required": true,
+            "validate": {
+             "enum": [
+              "rawHtml",
+              "collection"
+             ]
+            }
+           },
+           {
+            "name": "attachments",
+            "spec": {
+             "name": "value",
+             "spec": [
+              {
+               "name": "filename",
+               "type": "filename",
+               "label": "File name",
+               "required": true,
+               "semantic": "file:name"
+              },
+              {
+               "name": "data",
+               "type": "buffer",
+               "label": "Data",
+               "required": true,
+               "semantic": "file:data"
+              }
+             ],
+             "type": "collection",
+             "label": "Attachment"
+            },
+            "type": "array",
+            "label": "Attachments"
+           },
+           {
+            "name": "from",
+            "type": "select",
+            "label": "From"
+           },
+           {
+            "name": "cc",
+            "spec": {
+             "name": "value",
+             "type": "email",
+             "label": "Recipient email address"
+            },
+            "type": "array",
+            "label": "CC recipients"
+           },
+           {
+            "name": "bcc",
+            "spec": {
+             "name": "value",
+             "type": "email",
+             "label": "Recipient email address"
+            },
+            "type": "array",
+            "label": "BCC recipients"
+           },
+           {
+            "name": "emailHeaders",
+            "spec": {
+             "name": "value",
+             "spec": [
+              {
+               "name": "key",
+               "type": "text",
+               "label": "Key",
+               "required": true
+              },
+              {
+               "name": "value",
+               "type": "text",
+               "label": "Value"
+              }
+             ],
+             "type": "collection",
+             "label": "Email header"
+            },
+            "type": "array",
+            "label": "Additional email headers"
+           },
+           {
+            "name": "content",
+            "type": "text",
+            "label": "Content"
+           }
+          ]
+         }
+        },
+        {
+         "id": 26,
+         "module": "google-email:sendAnEmail",
+         "version": 4,
+         "parameters": {
+          "__IMTCONN__": null
+         },
+         "mapper": {
+          "to": [
+           "venue@example.com"
+          ],
+          "content": "Parse JSON failed for this inquiry.",
+          "subject": "AI answer unreadable: {{1.responseId}}",
+          "bodyType": "rawHtml"
+         },
+         "metadata": {
+          "designer": {
+           "x": 1800,
+           "y": 3000
+          },
+          "setupValidation": {
+           "result": {
+            "valid": true,
+            "fields": []
+           },
+           "version": 1,
+           "configuration": "822e27dde0067fa"
+          },
+          "restore": {
+           "expect": {
+            "cc": {
+             "mode": "chose"
+            },
+            "to": {
+             "mode": "chose",
+             "items": [
+              null
+             ]
+            },
+            "bcc": {
+             "mode": "chose"
+            },
+            "from": {
+             "mode": "chose",
+             "label": "Empty"
+            },
+            "bodyType": {
+             "label": "Raw HTML"
+            },
+            "attachments": {
+             "mode": "chose"
+            },
+            "emailHeaders": {
+             "mode": "chose"
+            }
+           },
+           "parameters": {
+            "__IMTCONN__": {
+             "data": {
+              "scoped": "true",
+              "connection": "google-email"
+             },
+             "label": "Choose your own connection"
+            }
+           }
+          },
+          "parameters": [
+           {
+            "name": "__IMTCONN__",
+            "type": "account:google-email",
+            "label": "Connection",
+            "required": true
+           }
+          ],
+          "expect": [
+           {
+            "name": "to",
+            "spec": {
+             "name": "value",
+             "type": "email",
+             "label": "Recipient email address",
+             "required": true,
+             "validate": true
+            },
+            "type": "array",
+            "label": "To",
+            "required": true
+           },
+           {
+            "name": "subject",
+            "type": "text",
+            "label": "Subject"
+           },
+           {
+            "name": "bodyType",
+            "type": "select",
+            "label": "Body type",
+            "required": true,
+            "validate": {
+             "enum": [
+              "rawHtml",
+              "collection"
+             ]
+            }
+           },
+           {
+            "name": "attachments",
+            "spec": {
+             "name": "value",
+             "spec": [
+              {
+               "name": "filename",
+               "type": "filename",
+               "label": "File name",
+               "required": true,
+               "semantic": "file:name"
+              },
+              {
+               "name": "data",
+               "type": "buffer",
+               "label": "Data",
+               "required": true,
+               "semantic": "file:data"
+              }
+             ],
+             "type": "collection",
+             "label": "Attachment"
+            },
+            "type": "array",
+            "label": "Attachments"
+           },
+           {
+            "name": "from",
+            "type": "select",
+            "label": "From"
+           },
+           {
+            "name": "cc",
+            "spec": {
+             "name": "value",
+             "type": "email",
+             "label": "Recipient email address"
+            },
+            "type": "array",
+            "label": "CC recipients"
+           },
+           {
+            "name": "bcc",
+            "spec": {
+             "name": "value",
+             "type": "email",
+             "label": "Recipient email address"
+            },
+            "type": "array",
+            "label": "BCC recipients"
+           },
+           {
+            "name": "emailHeaders",
+            "spec": {
+             "name": "value",
+             "spec": [
+              {
+               "name": "key",
+               "type": "text",
+               "label": "Key",
+               "required": true
+              },
+              {
+               "name": "value",
+               "type": "text",
+               "label": "Value"
+              }
+             ],
+             "type": "collection",
+             "label": "Email header"
+            },
+            "type": "array",
+            "label": "Additional email headers"
+           },
+           {
+            "name": "content",
+            "type": "text",
+            "label": "Content"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "id": 6,
+       "module": "builtin:BasicRouter",
+       "version": 1,
+       "parameters": {},
+       "mapper": null,
+       "metadata": {
+        "designer": {
+         "x": 2100,
+         "y": 1350
+        }
+       },
+       "routes": [
+        {
+         "flow": [
+          {
+           "id": 28,
+           "module": "google-email:sendAnEmail",
+           "version": 4,
+           "parameters": {
+            "__IMTCONN__": null
+           },
+           "filter": {
+            "name": "A - low risk send (screened)",
+            "conditions": [
+             [
+              {
+               "a": "{{5.risk}}",
+               "b": "low",
+               "o": "text:equal"
+              },
+              {
+               "a": "{{5.risk_reasons}}{{1.fields.Message}}{{5.reply_body}}",
+               "b": "(rude|offensive|sexual|threat|harass|abuse|violence|kill|attack|weapon|unsafe|explicit)",
+               "o": "text:notpattern:ci"
+              },
+              {
+               "a": "{{5.reply_body}}",
+               "o": "exist"
+              },
+              {
+               "a": "{{1.fields.`Number of Guests`}}",
+               "b": "25",
+               "o": "number:less"
+              }
+             ]
+            ]
+           },
+           "mapper": {
+            "to": [
+             "{{1.fields.Email}}"
+            ],
+            "content": "{{replace(5.reply_body; newline; \"<br>\")}}",
+            "subject": "{{5.reply_subject}}",
+            "bodyType": "rawHtml"
+           },
+           "metadata": {
+            "designer": {
+             "x": 2400,
+             "y": -150
+            },
+            "setupValidation": {
+             "result": {
+              "valid": true,
+              "fields": []
+             },
+             "version": 1,
+             "configuration": "d9f917da3b43bd41"
+            },
+            "restore": {
+             "expect": {
+              "cc": {
+               "mode": "chose"
+              },
+              "to": {
+               "mode": "chose",
+               "items": [
+                null
+               ]
+              },
+              "bcc": {
+               "mode": "chose"
+              },
+              "from": {
+               "mode": "chose"
+              },
+              "bodyType": {
+               "label": "Raw HTML"
+              },
+              "attachments": {
+               "mode": "chose"
+              },
+              "emailHeaders": {
+               "mode": "chose"
+              }
+             },
+             "parameters": {
+              "__IMTCONN__": {
+               "data": {
+                "scoped": "true",
+                "connection": "google-email"
+               },
+               "label": "Choose your own connection"
+              }
+             }
+            },
+            "parameters": [
+             {
+              "name": "__IMTCONN__",
+              "type": "account:google-email",
+              "label": "Connection",
+              "required": true
+             }
+            ],
+            "expect": [
+             {
+              "name": "to",
+              "spec": {
+               "name": "value",
+               "type": "email",
+               "label": "Recipient email address",
+               "required": true,
+               "validate": true
+              },
+              "type": "array",
+              "label": "To",
+              "required": true
+             },
+             {
+              "name": "subject",
+              "type": "text",
+              "label": "Subject"
+             },
+             {
+              "name": "bodyType",
+              "type": "select",
+              "label": "Body type",
+              "required": true,
+              "validate": {
+               "enum": [
+                "rawHtml",
+                "collection"
+               ]
+              }
+             },
+             {
+              "name": "attachments",
+              "spec": {
+               "name": "value",
+               "spec": [
+                {
+                 "name": "filename",
+                 "type": "filename",
+                 "label": "File name",
+                 "required": true,
+                 "semantic": "file:name"
+                },
+                {
+                 "name": "data",
+                 "type": "buffer",
+                 "label": "Data",
+                 "required": true,
+                 "semantic": "file:data"
+                }
+               ],
+               "type": "collection",
+               "label": "Attachment"
+              },
+              "type": "array",
+              "label": "Attachments"
+             },
+             {
+              "name": "from",
+              "type": "select",
+              "label": "From"
+             },
+             {
+              "name": "cc",
+              "spec": {
+               "name": "value",
+               "type": "email",
+               "label": "Recipient email address"
+              },
+              "type": "array",
+              "label": "CC recipients"
+             },
+             {
+              "name": "bcc",
+              "spec": {
+               "name": "value",
+               "type": "email",
+               "label": "Recipient email address"
+              },
+              "type": "array",
+              "label": "BCC recipients"
+             },
+             {
+              "name": "emailHeaders",
+              "spec": {
+               "name": "value",
+               "spec": [
+                {
+                 "name": "key",
+                 "type": "text",
+                 "label": "Key",
+                 "required": true
+                },
+                {
+                 "name": "value",
+                 "type": "text",
+                 "label": "Value"
+                }
+               ],
+               "type": "collection",
+               "label": "Email header"
+              },
+              "type": "array",
+              "label": "Additional email headers"
+             },
+             {
+              "name": "content",
+              "type": "text",
+              "label": "Content"
+             }
+            ]
+           }
+          },
+          {
+           "id": 13,
+           "module": "google-sheets:updateRow",
+           "version": 2,
+           "parameters": {
+            "__IMTCONN__": null
+           },
+           "mapper": {
+            "from": "drive",
+            "mode": "select",
+            "values": {
+             "11": "{{5.risk}}",
+             "12": "{{join(5.risk_reasons; \", \")}}",
+             "13": "{{5.reply_subject}}",
+             "14": "{{5.reply_body}}",
+             "15": "sent",
+             "16": "{{formatDate(now; \"YYYY-MM-DD HH:mm:ss\")}}",
+             "17": "Replied",
+             "18": "0",
+             "19": "{{formatDate(addDays(now; 2); \"YYYY-MM-DD HH:mm:ss\")}}",
+             "23": "{{28.threadId}}"
+            },
+            "sheetId": "Inquiries",
+            "rowNumber": "{{3.rowNumber}}",
+            "spreadsheetId": "CHOOSE_YOUR_OWN",
+            "includesHeaders": true,
+            "useColumnHeaders": false,
+            "valueInputOption": "USER_ENTERED"
+           },
+           "metadata": {
+            "designer": {
+             "x": 2700,
+             "y": 0
+            },
+            "setupValidation": {
+             "result": {
+              "valid": true,
+              "fields": []
+             },
+             "version": 1,
+             "configuration": "67844d819ab31ed6"
+            },
+            "restore": {
+             "expect": {
+              "from": {
+               "label": "My Drive"
+              },
+              "mode": {
+               "label": "Search by path"
+              },
+              "values": {
+               "nested": {
+                "9": {
+                 "collapsed": true
+                }
+               }
+              },
+              "sheetId": {
+               "label": "Inquiries"
+              },
+              "spreadsheetId": {
+               "path": [
+                "Event Enquiry",
+                "Inquiry log"
+               ]
+              },
+              "includesHeaders": {
+               "label": "Yes"
+              },
+              "useColumnHeaders": {
+               "label": "No"
+              },
+              "valueInputOption": {
+               "mode": "chose",
+               "label": "User entered"
+              }
+             },
+             "parameters": {
+              "__IMTCONN__": {
+               "data": {
+                "scoped": "true",
+                "connection": "google"
+               },
+               "label": "Choose your own connection"
+              }
+             }
+            },
+            "parameters": [
+             {
+              "name": "__IMTCONN__",
+              "type": "account:google",
+              "label": "Connection",
+              "required": true
+             }
+            ],
+            "expect": [
+             {
+              "name": "mode",
+              "type": "select",
+              "label": "Search Method",
+              "required": true,
+              "validate": {
+               "enum": [
+                "select",
+                "fromAll",
+                "map"
+               ]
+              }
+             },
+             {
+              "name": "valueInputOption",
+              "type": "select",
+              "label": "Value input option",
+              "required": true,
+              "validate": {
+               "enum": [
+                "USER_ENTERED",
+                "RAW"
+               ]
+              }
+             },
+             {
+              "name": "from",
+              "type": "select",
+              "label": "Drive",
+              "required": true,
+              "validate": {
+               "enum": [
+                "drive",
+                "share",
+                "team"
+               ]
+              }
+             },
+             {
+              "name": "spreadsheetId",
+              "type": "file",
+              "label": "Spreadsheet Name",
+              "required": true
+             },
+             {
+              "name": "sheetId",
+              "type": "select",
+              "label": "Sheet Name",
+              "required": true
+             },
+             {
+              "name": "rowNumber",
+              "type": "uinteger",
+              "label": "Row number",
+              "required": true
+             },
+             {
+              "name": "includesHeaders",
+              "type": "select",
+              "label": "Table contains headers",
+              "required": true,
+              "validate": {
+               "enum": [
+                true,
+                false
+               ]
+              }
+             },
+             {
+              "name": "useColumnHeaders",
+              "type": "select",
+              "label": "Use column headers as IDs of the columns",
+              "required": true,
+              "validate": {
+               "enum": [
+                true,
+                false
+               ]
+              }
+             },
+             {
+              "name": "values",
+              "spec": [
+               {
+                "name": "0",
+                "type": "text",
+                "label": "Inquiry ID (A)"
+               },
+               {
+                "name": "1",
+                "type": "text",
+                "label": "Time received (B)"
+               },
+               {
+                "name": "2",
+                "type": "text",
+                "label": "Source (C)"
+               },
+               {
+                "name": "3",
+                "type": "text",
+                "label": "Name (D)"
+               },
+               {
+                "name": "4",
+                "type": "text",
+                "label": "Email (E)"
+               },
+               {
+                "name": "5",
+                "type": "text",
+                "label": "Event date (F)"
+               },
+               {
+                "name": "6",
+                "type": "text",
+                "label": "Day of week (G)"
+               },
+               {
+                "name": "7",
+                "type": "text",
+                "label": "Guests (H)"
+               },
+               {
+                "name": "8",
+                "type": "text",
+                "label": "Budget (I)"
+               },
+               {
+                "name": "9",
+                "type": "text",
+                "label": "Occasion (J)"
+               },
+               {
+                "name": "10",
+                "type": "text",
+                "label": "Message (K)"
+               },
+               {
+                "name": "11",
+                "type": "text",
+                "label": "Risk (L)"
+               },
+               {
+                "name": "12",
+                "type": "text",
+                "label": "Risk reasons (M)"
+               },
+               {
+                "name": "13",
+                "type": "text",
+                "label": "Reply subject (N)"
+               },
+               {
+                "name": "14",
+                "type": "text",
+                "label": "Reply (O)"
+               },
+               {
+                "name": "15",
+                "type": "text",
+                "label": "Reply type (P)"
+               },
+               {
+                "name": "16",
+                "type": "text",
+                "label": "Time replied (Q)"
+               },
+               {
+                "name": "17",
+                "type": "text",
+                "label": "Status (R)"
+               },
+               {
+                "name": "18",
+                "type": "text",
+                "label": "Follow-ups sent (S)"
+               },
+               {
+                "name": "19",
+                "type": "text",
+                "label": "Next follow-up (T)"
+               },
+               {
+                "name": "20",
+                "type": "text",
+                "label": "Notes (U)"
+               },
+               {
+                "name": "21",
+                "type": "text",
+                "label": "Guest replied at (V)"
+               },
+               {
+                "name": "22",
+                "type": "text",
+                "label": "Tour booked at (W)"
+               },
+               {
+                "name": "23",
+                "type": "text",
+                "label": "Thread ID (X)"
+               },
+               {
+                "name": "24",
+                "type": "text",
+                "label": "(Y)"
+               },
+               {
+                "name": "25",
+                "type": "text",
+                "label": "(Z)"
+               }
+              ],
+              "type": "collection",
+              "label": "Values in columns",
+              "metadata": [
+               [
+                [
+                 "Inquiry ID",
+                 "Time received",
+                 "Source",
+                 "Name",
+                 "Email",
+                 "Event date",
+                 "Day of week",
+                 "Guests",
+                 "Budget",
+                 "Occasion",
+                 "Message",
+                 "Risk",
+                 "Risk reasons",
+                 "Reply subject",
+                 "Reply",
+                 "Reply type",
+                 "Time replied",
+                 "Status",
+                 "Follow-ups sent",
+                 "Next follow-up",
+                 "Notes",
+                 "Guest replied at",
+                 "Tour booked at",
+                 "Thread ID"
+                ]
+               ]
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "flow": [
+          {
+           "id": 11,
+           "module": "google-email:sendAnEmail",
+           "version": 4,
+           "parameters": {
+            "__IMTCONN__": null
+           },
+           "filter": {
+            "name": "C - threat/no-reply Needs review only",
+            "conditions": [
+             [
+              {
+               "a": "{{5.reply_body}}",
+               "o": "notexist"
+              },
+              {
+               "a": "{{length(5.reply_body) + length(5.risk_reasons)}}",
+               "b": "0",
+               "o": "number:greater"
+              },
+              {
+               "a": "{{5.risk}}",
+               "b": "needs_approval",
+               "o": "text:notequal"
+              }
+             ],
+             [
+              {
+               "a": "{{1.fields.Message}} {{5.risk_reasons}} {{5.reply_body}}",
+               "b": "rude|offensive|sexual|threat|profane|profanity|insult|abuse|abusive|harass|hostile|violent|violence|discrimination|angry|furious|unacceptable|complaint about staff|negative review threat|unprofessional|disgrace|incompetent|stupid|idiot|scam|fraud|cheat|liar|lying|never again|worst|terrible service|awful|kill|murder|shoot|stab|bomb|blow up|hurt you|harm you|attack you|beat you|punch you|strangle|choke|burn down|watch your back|come for you|know where you live|weapon|assault|hostage|fuck|motherfucker|shit|bitch|asshole|bastard|cunt|slut|whore|dickhead|porn|xxx|sexy|blowjob|handjob|orgasm|masturbation|penis|vagina|boobs|nude|naked|horny|dildo|semen|escort|stripper|dick|pussy|rape|molest",
+               "o": "text:pattern:ci"
+              }
+             ]
+            ]
+           },
+           "mapper": {
+            "to": [
+             "venue@example.com"
+            ],
+            "content": "{{join(5.risk_reasons; \",\")}}\n{{1.fields.Message}}",
+            "subject": "Needs review: {{1.fields.Name}}",
+            "bodyType": "rawHtml"
+           },
+           "metadata": {
+            "designer": {
+             "x": 2400,
+             "y": 150
+            },
+            "setupValidation": {
+             "result": {
+              "valid": true,
+              "fields": []
+             },
+             "version": 1,
+             "configuration": "3cfc045b67c3a6af"
+            },
+            "restore": {
+             "expect": {
+              "cc": {
+               "mode": "chose"
+              },
+              "to": {
+               "mode": "chose",
+               "items": [
+                null
+               ]
+              },
+              "bcc": {
+               "mode": "chose"
+              },
+              "from": {
+               "mode": "chose",
+               "label": "Empty"
+              },
+              "bodyType": {
+               "label": "Raw HTML"
+              },
+              "attachments": {
+               "mode": "chose"
+              },
+              "emailHeaders": {
+               "mode": "chose"
+              }
+             },
+             "parameters": {
+              "__IMTCONN__": {
+               "data": {
+                "scoped": "true",
+                "connection": "google-email"
+               },
+               "label": "Choose your own connection"
+              }
+             }
+            },
+            "parameters": [
+             {
+              "name": "__IMTCONN__",
+              "type": "account:google-email",
+              "label": "Connection",
+              "required": true
+             }
+            ],
+            "expect": [
+             {
+              "name": "to",
+              "spec": {
+               "name": "value",
+               "type": "email",
+               "label": "Recipient email address",
+               "required": true,
+               "validate": true
+              },
+              "type": "array",
+              "label": "To",
+              "required": true
+             },
+             {
+              "name": "subject",
+              "type": "text",
+              "label": "Subject"
+             },
+             {
+              "name": "bodyType",
+              "type": "select",
+              "label": "Body type",
+              "required": true,
+              "validate": {
+               "enum": [
+                "rawHtml",
+                "collection"
+               ]
+              }
+             },
+             {
+              "name": "attachments",
+              "spec": {
+               "name": "value",
+               "spec": [
+                {
+                 "name": "filename",
+                 "type": "filename",
+                 "label": "File name",
+                 "required": true,
+                 "semantic": "file:name"
+                },
+                {
+                 "name": "data",
+                 "type": "buffer",
+                 "label": "Data",
+                 "required": true,
+                 "semantic": "file:data"
+                }
+               ],
+               "type": "collection",
+               "label": "Attachment"
+              },
+              "type": "array",
+              "label": "Attachments"
+             },
+             {
+              "name": "from",
+              "type": "select",
+              "label": "From"
+             },
+             {
+              "name": "cc",
+              "spec": {
+               "name": "value",
+               "type": "email",
+               "label": "Recipient email address"
+              },
+              "type": "array",
+              "label": "CC recipients"
+             },
+             {
+              "name": "bcc",
+              "spec": {
+               "name": "value",
+               "type": "email",
+               "label": "Recipient email address"
+              },
+              "type": "array",
+              "label": "BCC recipients"
+             },
+             {
+              "name": "emailHeaders",
+              "spec": {
+               "name": "value",
+               "spec": [
+                {
+                 "name": "key",
+                 "type": "text",
+                 "label": "Key",
+                 "required": true
+                },
+                {
+                 "name": "value",
+                 "type": "text",
+                 "label": "Value"
+                }
+               ],
+               "type": "collection",
+               "label": "Email header"
+              },
+              "type": "array",
+              "label": "Additional email headers"
+             },
+             {
+              "name": "content",
+              "type": "text",
+              "label": "Content"
+             }
+            ]
+           }
+          },
+          {
+           "id": 12,
+           "module": "google-sheets:updateRow",
+           "version": 2,
+           "parameters": {
+            "__IMTCONN__": null
+           },
+           "mapper": {
+            "from": "drive",
+            "mode": "select",
+            "values": {
+             "11": "{{5.risk}}",
+             "12": "{{join(5.risk_reasons; \",\")}}",
+             "15": "alert",
+             "17": "Needs review"
+            },
+            "sheetId": "Inquiries",
+            "rowNumber": "{{3.rowNumber}}",
+            "spreadsheetId": "CHOOSE_YOUR_OWN",
+            "includesHeaders": true,
+            "useColumnHeaders": false,
+            "valueInputOption": "USER_ENTERED"
+           },
+           "metadata": {
+            "designer": {
+             "x": 2700,
+             "y": 300
+            },
+            "setupValidation": {
+             "result": {
+              "valid": true,
+              "fields": []
+             },
+             "version": 1,
+             "configuration": "97df8afb275ffc64"
+            },
+            "restore": {
+             "expect": {
+              "from": {
+               "label": "My Drive"
+              },
+              "mode": {
+               "label": "Search by path"
+              },
+              "sheetId": {
+               "label": "Inquiries"
+              },
+              "spreadsheetId": {
+               "path": [
+                "Event Enquiry",
+                "Inquiry log"
+               ]
+              },
+              "includesHeaders": {
+               "label": "Yes"
+              },
+              "useColumnHeaders": {
+               "label": "No"
+              },
+              "valueInputOption": {
+               "mode": "chose",
+               "label": "User entered"
+              }
+             },
+             "parameters": {
+              "__IMTCONN__": {
+               "data": {
+                "scoped": "true",
+                "connection": "google"
+               },
+               "label": "Choose your own connection"
+              }
+             }
+            },
+            "parameters": [
+             {
+              "name": "__IMTCONN__",
+              "type": "account:google",
+              "label": "Connection",
+              "required": true
+             }
+            ],
+            "expect": [
+             {
+              "name": "mode",
+              "type": "select",
+              "label": "Search Method",
+              "required": true,
+              "validate": {
+               "enum": [
+                "select",
+                "fromAll",
+                "map"
+               ]
+              }
+             },
+             {
+              "name": "valueInputOption",
+              "type": "select",
+              "label": "Value input option",
+              "required": true,
+              "validate": {
+               "enum": [
+                "USER_ENTERED",
+                "RAW"
+               ]
+              }
+             },
+             {
+              "name": "from",
+              "type": "select",
+              "label": "Drive",
+              "required": true,
+              "validate": {
+               "enum": [
+                "drive",
+                "share",
+                "team"
+               ]
+              }
+             },
+             {
+              "name": "spreadsheetId",
+              "type": "file",
+              "label": "Spreadsheet Name",
+              "required": true
+             },
+             {
+              "name": "sheetId",
+              "type": "select",
+              "label": "Sheet Name",
+              "required": true
+             },
+             {
+              "name": "rowNumber",
+              "type": "uinteger",
+              "label": "Row number",
+              "required": true
+             },
+             {
+              "name": "includesHeaders",
+              "type": "select",
+              "label": "Table contains headers",
+              "required": true,
+              "validate": {
+               "enum": [
+                true,
+                false
+               ]
+              }
+             },
+             {
+              "name": "useColumnHeaders",
+              "type": "select",
+              "label": "Use column headers as IDs of the columns",
+              "required": true,
+              "validate": {
+               "enum": [
+                true,
+                false
+               ]
+              }
+             },
+             {
+              "name": "values",
+              "spec": [
+               {
+                "name": "0",
+                "type": "text",
+                "label": "Inquiry ID (A)"
+               },
+               {
+                "name": "1",
+                "type": "text",
+                "label": "Time received (B)"
+               },
+               {
+                "name": "2",
+                "type": "text",
+                "label": "Source (C)"
+               },
+               {
+                "name": "3",
+                "type": "text",
+                "label": "Name (D)"
+               },
+               {
+                "name": "4",
+                "type": "text",
+                "label": "Email (E)"
+               },
+               {
+                "name": "5",
+                "type": "text",
+                "label": "Event date (F)"
+               },
+               {
+                "name": "6",
+                "type": "text",
+                "label": "Day of week (G)"
+               },
+               {
+                "name": "7",
+                "type": "text",
+                "label": "Guests (H)"
+               },
+               {
+                "name": "8",
+                "type": "text",
+                "label": "Budget (I)"
+               },
+               {
+                "name": "9",
+                "type": "text",
+                "label": "Occasion (J)"
+               },
+               {
+                "name": "10",
+                "type": "text",
+                "label": "Message (K)"
+               },
+               {
+                "name": "11",
+                "type": "text",
+                "label": "Risk (L)"
+               },
+               {
+                "name": "12",
+                "type": "text",
+                "label": "Risk reasons (M)"
+               },
+               {
+                "name": "13",
+                "type": "text",
+                "label": "Reply subject (N)"
+               },
+               {
+                "name": "14",
+                "type": "text",
+                "label": "Reply (O)"
+               },
+               {
+                "name": "15",
+                "type": "text",
+                "label": "Reply type (P)"
+               },
+               {
+                "name": "16",
+                "type": "text",
+                "label": "Time replied (Q)"
+               },
+               {
+                "name": "17",
+                "type": "text",
+                "label": "Status (R)"
+               },
+               {
+                "name": "18",
+                "type": "text",
+                "label": "Follow-ups sent (S)"
+               },
+               {
+                "name": "19",
+                "type": "text",
+                "label": "Next follow-up (T)"
+               },
+               {
+                "name": "20",
+                "type": "text",
+                "label": "Notes (U)"
+               },
+               {
+                "name": "21",
+                "type": "text",
+                "label": "Guest replied at (V)"
+               },
+               {
+                "name": "22",
+                "type": "text",
+                "label": "Tour booked at (W)"
+               },
+               {
+                "name": "23",
+                "type": "text",
+                "label": "Thread ID (X)"
+               },
+               {
+                "name": "24",
+                "type": "text",
+                "label": "(Y)"
+               },
+               {
+                "name": "25",
+                "type": "text",
+                "label": "(Z)"
+               }
+              ],
+              "type": "collection",
+              "label": "Values in columns",
+              "metadata": [
+               [
+                [
+                 "Inquiry ID",
+                 "Time received",
+                 "Source",
+                 "Name",
+                 "Email",
+                 "Event date",
+                 "Day of week",
+                 "Guests",
+                 "Budget",
+                 "Occasion",
+                 "Message",
+                 "Risk",
+                 "Risk reasons",
+                 "Reply subject",
+                 "Reply",
+                 "Reply type",
+                 "Time replied",
+                 "Status",
+                 "Follow-ups sent",
+                 "Next follow-up",
+                 "Notes",
+                 "Guest replied at",
+                 "Tour booked at",
+                 "Thread ID"
+                ]
+               ]
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "flow": [
+          {
+           "id": 14,
+           "module": "google-email:createADraft",
+           "version": 4,
+           "parameters": {
+            "__IMTCONN__": null
+           },
+           "filter": {
+            "name": "B - needs_approval draft (screened)",
+            "conditions": [
+             [
+              {
+               "a": "{{5.risk}}",
+               "b": "needs_approval",
+               "o": "text:equal"
+              },
+              {
+               "a": "{{5.reply_body}}",
+               "o": "exist"
+              },
+              {
+               "a": "{{length(5.reply_body) + length(5.risk_reasons)}}",
+               "b": "0",
+               "o": "number:greater"
+              },
+              {
+               "a": "{{5.risk_reasons}}{{1.fields.Message}}  {{5.reply_body}}",
+               "b": "rude|offensive|sexual|threat|profane|profanity|insult|abuse|abusive|harass|hostile|violent|violence|discrimination|angry|furious|unacceptable|complaint about staff|negative review threat|unprofessional|disgrace|incompetent|stupid|idiot|scam|fraud|cheat|liar|lying|never again|worst|terrible service|awful|kill|murder|shoot|stab|bomb|blow up|hurt you|harm you|attack you|beat you|punch you|strangle|choke|burn down|watch your back|come for you|know where you live|weapon|assault|hostage|fuck|motherfucker|shit|bitch|asshole|bastard|cunt|slut|whore|dickhead|porn|xxx|sexy|blowjob|handjob|orgasm|masturbation|penis|vagina|boobs|nude|naked|horny|dildo|semen|escort|stripper|dick|pussy|rape|molest|mismatch|gibberish|fake|language|too long|long message",
+               "o": "text:notpattern:ci"
+              }
+             ]
+            ]
+           },
+           "mapper": {
+            "to": [
+             "{{1.fields.Email}}"
+            ],
+            "content": "{{replace(ifempty(5.reply_body; \"Thank you for your inquiry. We can help with your event and will follow up shortly with details.\"); newline; \"<br>\")}}",
+            "subject": "{{ifempty(5.reply_subject; \"Re: your inquiry\")}}",
+            "bodyType": "rawHtml"
+           },
+           "metadata": {
+            "designer": {
+             "x": 2400,
+             "y": 450
+            },
+            "setupValidation": {
+             "result": {
+              "valid": true,
+              "fields": []
+             },
+             "version": 1,
+             "configuration": "90881e012b407b20"
+            },
+            "restore": {
+             "expect": {
+              "cc": {
+               "mode": "chose"
+              },
+              "to": {
+               "mode": "chose",
+               "items": [
+                null
+               ]
+              },
+              "bcc": {
+               "mode": "chose"
+              },
+              "from": {
+               "mode": "chose"
+              },
+              "folders": {
+               "mode": "chose"
+              },
+              "bodyType": {
+               "label": "Raw HTML"
+              },
+              "attachments": {
+               "mode": "chose"
+              },
+              "emailHeaders": {
+               "mode": "chose"
+              }
+             },
+             "parameters": {
+              "__IMTCONN__": {
+               "data": {
+                "scoped": "true",
+                "connection": "google-email"
+               },
+               "label": "Choose your own connection"
+              }
+             }
+            },
+            "parameters": [
+             {
+              "name": "__IMTCONN__",
+              "type": "account:google-email",
+              "label": "Connection",
+              "required": true
+             }
+            ],
+            "expect": [
+             {
+              "name": "from",
+              "type": "select",
+              "label": "From"
+             },
+             {
+              "name": "to",
+              "spec": {
+               "name": "value",
+               "type": "email",
+               "label": "Recipient email address",
+               "required": true
+              },
+              "type": "array",
+              "label": "To",
+              "required": true
+             },
+             {
+              "name": "emailHeaders",
+              "spec": {
+               "name": "value",
+               "spec": [
+                {
+                 "name": "key",
+                 "type": "text",
+                 "label": "Key",
+                 "required": true
+                },
+                {
+                 "name": "value",
+                 "type": "text",
+                 "label": "Value"
+                }
+               ],
+               "type": "collection",
+               "label": "Email header"
+              },
+              "type": "array",
+              "label": "Additional email headers"
+             },
+             {
+              "name": "subject",
+              "type": "text",
+              "label": "Subject"
+             },
+             {
+              "name": "bodyType",
+              "type": "select",
+              "label": "Body type",
+              "required": true,
+              "validate": {
+               "enum": [
+                "rawHtml",
+                "collection"
+               ]
+              }
+             },
+             {
+              "name": "attachments",
+              "spec": {
+               "name": "value",
+               "spec": [
+                {
+                 "name": "filename",
+                 "type": "filename",
+                 "label": "File name",
+                 "required": true,
+                 "semantic": "file:name"
+                },
+                {
+                 "name": "data",
+                 "type": "buffer",
+                 "label": "Data",
+                 "required": true,
+                 "semantic": "file:data"
+                }
+               ],
+               "type": "collection",
+               "label": "Attachment"
+              },
+              "type": "array",
+              "label": "Attachments"
+             },
+             {
+              "name": "cc",
+              "spec": {
+               "name": "value",
+               "type": "email",
+               "label": "Recipient email address"
+              },
+              "type": "array",
+              "label": "CC recipients"
+             },
+             {
+              "name": "bcc",
+              "spec": {
+               "name": "value",
+               "type": "email",
+               "label": "Recipient email address"
+              },
+              "type": "array",
+              "label": "BCC recipients"
+             },
+             {
+              "name": "threadId",
+              "type": "text",
+              "label": "Thread ID"
+             },
+             {
+              "name": "folders",
+              "type": "select",
+              "label": "Folders",
+              "multiple": true
+             },
+             {
+              "name": "content",
+              "type": "text",
+              "label": "Content"
+             }
+            ]
+           }
+          },
+          {
+           "id": 52,
+           "module": "google-email:sendAnEmail",
+           "version": 4,
+           "parameters": {
+            "__IMTCONN__": null
+           },
+           "mapper": {
+            "to": [
+             "venue@example.com"
+            ],
+            "content": "A reply draft is waiting in Gmail Drafts (the venue inbox) for review. Open Gmail Drafts, review/edit, then send manually. Sheet status: Waiting for approval.",
+            "subject": "Approval needed: reply draft waiting in Gmail Drafts",
+            "bodyType": "rawHtml"
+           },
+           "metadata": {
+            "designer": {
+             "x": 2722,
+             "y": 567
+            },
+            "setupValidation": {
+             "result": {
+              "valid": true,
+              "fields": []
+             },
+             "version": 1,
+             "configuration": "d29c409a4b9cdefa"
+            },
+            "restore": {
+             "expect": {
+              "cc": {
+               "mode": "chose"
+              },
+              "to": {
+               "mode": "chose",
+               "items": [
+                null
+               ]
+              },
+              "bcc": {
+               "mode": "chose"
+              },
+              "from": {
+               "mode": "chose",
+               "label": "Empty"
+              },
+              "bodyType": {
+               "label": "Raw HTML"
+              },
+              "attachments": {
+               "mode": "chose"
+              },
+              "emailHeaders": {
+               "mode": "chose"
+              }
+             },
+             "parameters": {
+              "__IMTCONN__": {
+               "data": {
+                "scoped": "true",
+                "connection": "google-email"
+               },
+               "label": "Choose your own connection"
+              }
+             }
+            },
+            "parameters": [
+             {
+              "name": "__IMTCONN__",
+              "type": "account:google-email",
+              "label": "Connection",
+              "required": true
+             }
+            ],
+            "expect": [
+             {
+              "name": "to",
+              "spec": {
+               "name": "value",
+               "type": "email",
+               "label": "Recipient email address",
+               "required": true,
+               "validate": true
+              },
+              "type": "array",
+              "label": "To",
+              "required": true
+             },
+             {
+              "name": "subject",
+              "type": "text",
+              "label": "Subject"
+             },
+             {
+              "name": "bodyType",
+              "type": "select",
+              "label": "Body type",
+              "required": true,
+              "validate": {
+               "enum": [
+                "rawHtml",
+                "collection"
+               ]
+              }
+             },
+             {
+              "name": "attachments",
+              "spec": {
+               "name": "value",
+               "spec": [
+                {
+                 "name": "filename",
+                 "type": "filename",
+                 "label": "File name",
+                 "required": true,
+                 "semantic": "file:name"
+                },
+                {
+                 "name": "data",
+                 "type": "buffer",
+                 "label": "Data",
+                 "required": true,
+                 "semantic": "file:data"
+                }
+               ],
+               "type": "collection",
+               "label": "Attachment"
+              },
+              "type": "array",
+              "label": "Attachments"
+             },
+             {
+              "name": "from",
+              "type": "select",
+              "label": "From"
+             },
+             {
+              "name": "cc",
+              "spec": {
+               "name": "value",
+               "type": "email",
+               "label": "Recipient email address"
+              },
+              "type": "array",
+              "label": "CC recipients"
+             },
+             {
+              "name": "bcc",
+              "spec": {
+               "name": "value",
+               "type": "email",
+               "label": "Recipient email address"
+              },
+              "type": "array",
+              "label": "BCC recipients"
+             },
+             {
+              "name": "emailHeaders",
+              "spec": {
+               "name": "value",
+               "spec": [
+                {
+                 "name": "key",
+                 "type": "text",
+                 "label": "Key",
+                 "required": true
+                },
+                {
+                 "name": "value",
+                 "type": "text",
+                 "label": "Value"
+                }
+               ],
+               "type": "collection",
+               "label": "Email header"
+              },
+              "type": "array",
+              "label": "Additional email headers"
+             },
+             {
+              "name": "content",
+              "type": "text",
+              "label": "Content"
+             }
+            ]
+           }
+          },
+          {
+           "id": 16,
+           "module": "google-sheets:updateRow",
+           "version": 2,
+           "parameters": {
+            "__IMTCONN__": null
+           },
+           "mapper": {
+            "from": "drive",
+            "mode": "select",
+            "values": {
+             "11": "{{5.risk}}",
+             "12": "{{join(5.risk_reasons; \",\")}}",
+             "13": "{{5.reply_subject}}",
+             "14": "{{5.reply_body}}",
+             "15": "draft",
+             "17": "Waiting for approval",
+             "23": "{{14.threadId}}"
+            },
+            "sheetId": "Inquiries",
+            "rowNumber": "{{3.rowNumber}}",
+            "spreadsheetId": "CHOOSE_YOUR_OWN",
+            "includesHeaders": true,
+            "useColumnHeaders": false,
+            "valueInputOption": "USER_ENTERED"
+           },
+           "metadata": {
+            "designer": {
+             "x": 3000,
+             "y": 600
+            },
+            "setupValidation": {
+             "result": {
+              "valid": true,
+              "fields": []
+             },
+             "version": 1,
+             "configuration": "3a54e10bf39e8323"
+            },
+            "restore": {
+             "expect": {
+              "from": {
+               "label": "My Drive"
+              },
+              "mode": {
+               "label": "Search by path"
+              },
+              "sheetId": {
+               "label": "Inquiries"
+              },
+              "spreadsheetId": {
+               "path": [
+                "Event Enquiry",
+                "Inquiry log"
+               ]
+              },
+              "includesHeaders": {
+               "label": "Yes"
+              },
+              "useColumnHeaders": {
+               "label": "No"
+              },
+              "valueInputOption": {
+               "mode": "chose",
+               "label": "User entered"
+              }
+             },
+             "parameters": {
+              "__IMTCONN__": {
+               "data": {
+                "scoped": "true",
+                "connection": "google"
+               },
+               "label": "Choose your own connection"
+              }
+             }
+            },
+            "parameters": [
+             {
+              "name": "__IMTCONN__",
+              "type": "account:google",
+              "label": "Connection",
+              "required": true
+             }
+            ],
+            "expect": [
+             {
+              "name": "mode",
+              "type": "select",
+              "label": "Search Method",
+              "required": true,
+              "validate": {
+               "enum": [
+                "select",
+                "fromAll",
+                "map"
+               ]
+              }
+             },
+             {
+              "name": "valueInputOption",
+              "type": "select",
+              "label": "Value input option",
+              "required": true,
+              "validate": {
+               "enum": [
+                "USER_ENTERED",
+                "RAW"
+               ]
+              }
+             },
+             {
+              "name": "from",
+              "type": "select",
+              "label": "Drive",
+              "required": true,
+              "validate": {
+               "enum": [
+                "drive",
+                "share",
+                "team"
+               ]
+              }
+             },
+             {
+              "name": "spreadsheetId",
+              "type": "file",
+              "label": "Spreadsheet Name",
+              "required": true
+             },
+             {
+              "name": "sheetId",
+              "type": "select",
+              "label": "Sheet Name",
+              "required": true
+             },
+             {
+              "name": "rowNumber",
+              "type": "uinteger",
+              "label": "Row number",
+              "required": true
+             },
+             {
+              "name": "includesHeaders",
+              "type": "select",
+              "label": "Table contains headers",
+              "required": true,
+              "validate": {
+               "enum": [
+                true,
+                false
+               ]
+              }
+             },
+             {
+              "name": "useColumnHeaders",
+              "type": "select",
+              "label": "Use column headers as IDs of the columns",
+              "required": true,
+              "validate": {
+               "enum": [
+                true,
+                false
+               ]
+              }
+             },
+             {
+              "name": "values",
+              "spec": [
+               {
+                "name": "0",
+                "type": "text",
+                "label": "Inquiry ID (A)"
+               },
+               {
+                "name": "1",
+                "type": "text",
+                "label": "Time received (B)"
+               },
+               {
+                "name": "2",
+                "type": "text",
+                "label": "Source (C)"
+               },
+               {
+                "name": "3",
+                "type": "text",
+                "label": "Name (D)"
+               },
+               {
+                "name": "4",
+                "type": "text",
+                "label": "Email (E)"
+               },
+               {
+                "name": "5",
+                "type": "text",
+                "label": "Event date (F)"
+               },
+               {
+                "name": "6",
+                "type": "text",
+                "label": "Day of week (G)"
+               },
+               {
+                "name": "7",
+                "type": "text",
+                "label": "Guests (H)"
+               },
+               {
+                "name": "8",
+                "type": "text",
+                "label": "Budget (I)"
+               },
+               {
+                "name": "9",
+                "type": "text",
+                "label": "Occasion (J)"
+               },
+               {
+                "name": "10",
+                "type": "text",
+                "label": "Message (K)"
+               },
+               {
+                "name": "11",
+                "type": "text",
+                "label": "Risk (L)"
+               },
+               {
+                "name": "12",
+                "type": "text",
+                "label": "Risk reasons (M)"
+               },
+               {
+                "name": "13",
+                "type": "text",
+                "label": "Reply subject (N)"
+               },
+               {
+                "name": "14",
+                "type": "text",
+                "label": "Reply (O)"
+               },
+               {
+                "name": "15",
+                "type": "text",
+                "label": "Reply type (P)"
+               },
+               {
+                "name": "16",
+                "type": "text",
+                "label": "Time replied (Q)"
+               },
+               {
+                "name": "17",
+                "type": "text",
+                "label": "Status (R)"
+               },
+               {
+                "name": "18",
+                "type": "text",
+                "label": "Follow-ups sent (S)"
+               },
+               {
+                "name": "19",
+                "type": "text",
+                "label": "Next follow-up (T)"
+               },
+               {
+                "name": "20",
+                "type": "text",
+                "label": "Notes (U)"
+               },
+               {
+                "name": "21",
+                "type": "text",
+                "label": "Guest replied at (V)"
+               },
+               {
+                "name": "22",
+                "type": "text",
+                "label": "Tour booked at (W)"
+               },
+               {
+                "name": "23",
+                "type": "text",
+                "label": "Thread ID (X)"
+               },
+               {
+                "name": "24",
+                "type": "text",
+                "label": "(Y)"
+               },
+               {
+                "name": "25",
+                "type": "text",
+                "label": "(Z)"
+               }
+              ],
+              "type": "collection",
+              "label": "Values in columns",
+              "metadata": [
+               [
+                [
+                 "Inquiry ID",
+                 "Time received",
+                 "Source",
+                 "Name",
+                 "Email",
+                 "Event date",
+                 "Day of week",
+                 "Guests",
+                 "Budget",
+                 "Occasion",
+                 "Message",
+                 "Risk",
+                 "Risk reasons",
+                 "Reply subject",
+                 "Reply",
+                 "Reply type",
+                 "Time replied",
+                 "Status",
+                 "Follow-ups sent",
+                 "Next follow-up",
+                 "Notes",
+                 "Guest replied at",
+                 "Tour booked at",
+                 "Thread ID"
+                ]
+               ]
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "flow": [
+          {
+           "id": 42,
+           "module": "placeholder:Placeholder",
+           "metadata": {
+            "designer": {
+             "x": 2400,
+             "y": 750
+            }
+           }
+          }
+         ]
+        },
+        {
+         "flow": [
+          {
+           "id": 31,
+           "module": "placeholder:Placeholder",
+           "metadata": {
+            "designer": {
+             "x": 2400,
+             "y": 1050
+            }
+           }
+          }
+         ]
+        },
+        {
+         "flow": [
+          {
+           "id": 32,
+           "module": "placeholder:Placeholder",
+           "metadata": {
+            "designer": {
+             "x": 2400,
+             "y": 1350
+            }
+           }
+          }
+         ]
+        },
+        {
+         "flow": [
+          {
+           "id": 36,
+           "module": "placeholder:Placeholder",
+           "filter": {
+            "name": "Disabled duplicate alert route",
+            "conditions": [
+             [
+              {
+               "a": "{{5.risk}}",
+               "b": "__never__",
+               "o": "text:equal"
+              }
+             ]
+            ]
+           },
+           "metadata": {
+            "designer": {
+             "x": 2400,
+             "y": 1650
+            }
+           }
+          }
+         ]
+        },
+        {
+         "flow": [
+          {
+           "id": 37,
+           "module": "placeholder:Placeholder",
+           "metadata": {
+            "designer": {
+             "x": 2400,
+             "y": 1950
+            }
+           }
+          }
+         ]
+        },
+        {
+         "flow": [
+          {
+           "id": 45,
+           "module": "google-email:createADraft",
+           "version": 4,
+           "parameters": {
+            "__IMTCONN__": null
+           },
+           "filter": {
+            "name": "D - empty reply fallback (threat-screened)",
+            "conditions": [
+             [
+              {
+               "a": "{{length(5.reply_body)}}",
+               "b": "0",
+               "o": "number:equal"
+              },
+              {
+               "a": "{{{{join(\"5.risk_reasons\"; \" \"\" \"\"\")}}}} {{5.reply_body}} {{5.reply_subject}} {{1.fields.Message}}",
+               "b": "rude|offensive|sexual|threat|profane|profanity|insult|abuse|abusive|harass|hostile|violent|violence|discrimination|angry|furious|unacceptable|complaint about staff|negative review threat|unprofessional|disgrace|incompetent|stupid|idiot|scam|fraud|cheat|liar|lying|never again|worst|terrible service|awful|kill|murder|shoot|stab|bomb|blow up|hurt you|harm you|attack you|beat you|punch you|strangle|choke|burn down|watch your back|come for you|know where you live|weapon|assault|hostage|fuck|motherfucker|shit|bitch|asshole|bastard|cunt|slut|whore|dickhead|porn|xxx|sexy|blowjob|handjob|orgasm|masturbation|penis|vagina|boobs|nude|naked|horny|dildo|semen|escort|stripper|dick|pussy|rape|molest",
+               "o": "text:notpattern:ci"
+              }
+             ]
+            ]
+           },
+           "mapper": {
+            "to": [
+             "{{1.fields.Email}}"
+            ],
+            "content": "{{replace(ifempty(5.reply_body; \"Hi {{1.fields.Name}},\nThank you for your inquiry.\nWe can help with your event and will follow up shortly with details.\"); newline; \" <br>\")}}",
+            "subject": "{{ifempty(5.reply_subject; \"Re: your inquiry\")}}",
+            "bodyType": "rawHtml"
+           },
+           "metadata": {
+            "designer": {
+             "x": 2400,
+             "y": 2250,
+             "name": "Guard guest draft"
+            },
+            "restore": {
+             "expect": {
+              "to": {
+               "extra": {
+                "mode": "chose",
+                "items": [
+                 null
+                ]
+               }
+              },
+              "content": {
+               "extra": {}
+              },
+              "subject": {
+               "extra": {}
+              },
+              "bodyType": {
+               "mode": "chose",
+               "extra": {
+                "label": "Raw HTML"
+               },
+               "label": "Raw HTML",
+               "nested": [
+                {
+                 "help": "You can use complete HTML code.",
+                 "name": "content",
+                 "type": "text",
+                 "label": "Content"
+                }
+               ]
+              }
+             },
+             "parameters": {
+              "__IMTCONN__": {
+               "extra": {
+                "data": {
+                 "scoped": "true",
+                 "connection": "google-email"
+                }
+               },
+               "label": "Choose your own connection"
+              }
+             }
+            },
+            "parameters": [
+             {
+              "name": "__IMTCONN__",
+              "type": "account:google-email",
+              "label": "Connection",
+              "required": true
+             }
+            ],
+            "expect": [
+             {
+              "name": "from",
+              "type": "select",
+              "label": "From",
+              "dynamic": true,
+              "advanced": true
+             },
+             {
+              "name": "to",
+              "spec": {
+               "type": "email",
+               "label": "Recipient email address",
+               "required": true
+              },
+              "type": "array",
+              "label": "To",
+              "labels": {
+               "add": "Add recipient",
+               "edit": "Edit recipient"
+              },
+              "required": true
+             },
+             {
+              "name": "emailHeaders",
+              "spec": {
+               "spec": [
+                {
+                 "name": "key",
+                 "type": "text",
+                 "label": "Key",
+                 "required": true
+                },
+                {
+                 "name": "value",
+                 "type": "text",
+                 "label": "Value"
+                }
+               ],
+               "type": "collection",
+               "label": "Email header"
+              },
+              "type": "array",
+              "label": "Additional email headers",
+              "labels": {
+               "add": "Add email header"
+              },
+              "advanced": true
+             },
+             {
+              "name": "subject",
+              "type": "text",
+              "label": "Subject"
+             },
+             {
+              "name": "bodyType",
+              "type": "select",
+              "label": "Body type",
+              "mappable": false,
+              "required": true,
+              "validate": {
+               "enum": [
+                "rawHtml",
+                "collection"
+               ]
+              }
+             },
+             {
+              "name": "content",
+              "type": "text",
+              "label": "Content"
+             },
+             {
+              "name": "attachments",
+              "spec": {
+               "spec": [
+                {
+                 "name": "filename",
+                 "type": "filename",
+                 "label": "File name",
+                 "required": true,
+                 "semantic": "file:name"
+                },
+                {
+                 "name": "data",
+                 "type": "buffer",
+                 "label": "Data",
+                 "required": true,
+                 "semantic": "file:data"
+                }
+               ],
+               "type": "collection",
+               "label": "Attachment"
+              },
+              "type": "array",
+              "label": "Attachments",
+              "labels": {
+               "add": "Add attachment",
+               "edit": "Edit attachment"
+              }
+             },
+             {
+              "name": "cc",
+              "spec": {
+               "type": "email",
+               "label": "Recipient email address"
+              },
+              "type": "array",
+              "label": "CC recipients",
+              "labels": {
+               "add": "Add CC recipient",
+               "edit": "Edit CC recipient"
+              },
+              "advanced": true
+             },
+             {
+              "name": "bcc",
+              "spec": {
+               "type": "email",
+               "label": "Recipient email address"
+              },
+              "type": "array",
+              "label": "BCC recipients",
+              "labels": {
+               "add": "Add BCC recipient",
+               "edit": "Edit BCC recipient"
+              },
+              "advanced": true
+             },
+             {
+              "name": "threadId",
+              "type": "text",
+              "label": "Thread ID",
+              "advanced": true
+             },
+             {
+              "name": "folders",
+              "type": "select",
+              "label": "Folders",
+              "grouped": true,
+              "advanced": true,
+              "multiple": true
+             }
+            ]
+           }
+          },
+          {
+           "id": 46,
+           "module": "google-email:sendAnEmail",
+           "version": 4,
+           "parameters": {
+            "__IMTCONN__": null
+           },
+           "mapper": {
+            "to": [
+             "venue@example.com"
+            ],
+            "content": "Reasons: {{join(5.risk_reasons; \",\")}}\nOpen Gmail drafts to review and send.",
+            "subject": "Approval needed: {{1.fields.Name}}",
+            "bodyType": "rawHtml"
+           },
+           "metadata": {
+            "designer": {
+             "x": 2700,
+             "y": 2400,
+             "name": "Guard approval notice"
+            },
+            "restore": {
+             "expect": {
+              "to": {
+               "extra": {
+                "mode": "chose",
+                "items": [
+                 null
+                ]
+               }
+              },
+              "content": {
+               "extra": {}
+              },
+              "subject": {
+               "extra": {}
+              },
+              "bodyType": {
+               "mode": "chose",
+               "extra": {
+                "label": "Raw HTML"
+               },
+               "label": "Raw HTML",
+               "nested": [
+                {
+                 "help": "You can use complete HTML code.",
+                 "name": "content",
+                 "type": "text",
+                 "label": "Content"
+                }
+               ]
+              }
+             },
+             "parameters": {
+              "__IMTCONN__": {
+               "extra": {
+                "data": {
+                 "scoped": "true",
+                 "connection": "google-email"
+                }
+               },
+               "label": "Choose your own connection"
+              }
+             }
+            },
+            "parameters": [
+             {
+              "name": "__IMTCONN__",
+              "type": "account:google-email",
+              "label": "Connection",
+              "required": true
+             }
+            ],
+            "expect": [
+             {
+              "name": "to",
+              "spec": {
+               "type": "email",
+               "label": "Recipient email address",
+               "required": true,
+               "validate": true
+              },
+              "type": "array",
+              "label": "To",
+              "labels": {
+               "add": "Add recipient",
+               "edit": "Edit recipient"
+              },
+              "required": true
+             },
+             {
+              "name": "subject",
+              "type": "text",
+              "label": "Subject"
+             },
+             {
+              "name": "bodyType",
+              "type": "select",
+              "label": "Body type",
+              "mappable": false,
+              "required": true,
+              "validate": {
+               "enum": [
+                "rawHtml",
+                "collection"
+               ]
+              }
+             },
+             {
+              "name": "content",
+              "type": "text",
+              "label": "Content"
+             },
+             {
+              "name": "attachments",
+              "spec": {
+               "spec": [
+                {
+                 "name": "filename",
+                 "type": "filename",
+                 "label": "File name",
+                 "required": true,
+                 "semantic": "file:name"
+                },
+                {
+                 "name": "data",
+                 "type": "buffer",
+                 "label": "Data",
+                 "required": true,
+                 "semantic": "file:data"
+                }
+               ],
+               "type": "collection",
+               "label": "Attachment"
+              },
+              "type": "array",
+              "label": "Attachments",
+              "labels": {
+               "add": "Add attachment",
+               "edit": "Edit attachment"
+              }
+             },
+             {
+              "name": "from",
+              "type": "select",
+              "label": "From",
+              "dynamic": true,
+              "advanced": true
+             },
+             {
+              "name": "cc",
+              "spec": {
+               "type": "email",
+               "label": "Recipient email address"
+              },
+              "type": "array",
+              "label": "CC recipients",
+              "labels": {
+               "add": "Add CC recipient",
+               "edit": "Edit CC recipient"
+              },
+              "advanced": true,
+              "validate": false
+             },
+             {
+              "name": "bcc",
+              "spec": {
+               "type": "email",
+               "label": "Recipient email address"
+              },
+              "type": "array",
+              "label": "BCC recipients",
+              "labels": {
+               "add": "Add BCC recipient",
+               "edit": "Edit BCC recipient"
+              },
+              "advanced": true,
+              "validate": false
+             },
+             {
+              "name": "emailHeaders",
+              "spec": {
+               "spec": [
+                {
+                 "name": "key",
+                 "type": "text",
+                 "label": "Key",
+                 "required": true
+                },
+                {
+                 "name": "value",
+                 "type": "text",
+                 "label": "Value"
+                }
+               ],
+               "type": "collection",
+               "label": "Email header"
+              },
+              "type": "array",
+              "label": "Additional email headers",
+              "labels": {
+               "add": "Add email header"
+              },
+              "advanced": true
+             }
+            ]
+           }
+          },
+          {
+           "id": 47,
+           "module": "google-sheets:updateRow",
+           "version": 2,
+           "parameters": {
+            "__IMTCONN__": null
+           },
+           "mapper": {
+            "from": "drive",
+            "mode": "select",
+            "values": {
+             "11": "needs_approval",
+             "12": "{{join(5.risk_reasons; \",\")}}",
+             "13": "{{ifempty(5.reply_subject; \"Re: your inquiry\")}}",
+             "14": "{{ifempty(5.reply_body; \"Hi \" + 1.fields.Name + \",\nThank you for your inquiry.\nWe can help with your event and will follow up shortly with details.\")}}",
+             "15": "draft",
+             "17": "Waiting for approval",
+             "23": "{{ifempty(45.threadId; 45.draftId)}}"
+            },
+            "sheetId": "Inquiries",
+            "rowNumber": "{{3.rowNumber}}",
+            "spreadsheetId": "CHOOSE_YOUR_OWN",
+            "includesHeaders": true,
+            "useColumnHeaders": false,
+            "valueInputOption": "USER_ENTERED"
+           },
+           "metadata": {
+            "designer": {
+             "x": 3000,
+             "y": 2400,
+             "name": "Guard sheet update"
+            },
+            "setupValidation": {
+             "result": {
+              "valid": true,
+              "fields": []
+             },
+             "version": 1,
+             "configuration": "3c8bd694870a6aec"
+            },
+            "restore": {
+             "expect": {
+              "from": {
+               "extra": {
+                "label": "My Drive"
+               },
+               "label": "My Drive"
+              },
+              "mode": {
+               "extra": {
+                "label": "Search by path"
+               },
+               "label": "Search by path"
+              },
+              "sheetId": {
+               "extra": {
+                "label": "Inquiries"
+               },
+               "label": "Inquiries"
+              },
+              "spreadsheetId": {
+               "path": [
+                "Event Enquiry",
+                "Inquiry log"
+               ],
+               "extra": {
+                "path": [
+                 "Event Enquiry",
+                 "Inquiry log"
+                ]
+               }
+              },
+              "includesHeaders": {
+               "extra": {
+                "label": "Yes"
+               },
+               "label": "Yes"
+              },
+              "useColumnHeaders": {
+               "extra": {
+                "label": "No"
+               },
+               "label": "No"
+              },
+              "valueInputOption": {
+               "mode": "chose",
+               "extra": {
+                "mode": "chose",
+                "label": "User entered"
+               },
+               "label": "User entered"
+              }
+             },
+             "parameters": {
+              "__IMTCONN__": {
+               "data": {
+                "scoped": "true",
+                "connection": "google"
+               },
+               "extra": {
+                "data": {
+                 "scoped": "true",
+                 "connection": "google"
+                }
+               },
+               "label": "Choose your own connection"
+              }
+             }
+            },
+            "parameters": [
+             {
+              "name": "__IMTCONN__",
+              "type": "account:google",
+              "label": "Connection",
+              "required": true
+             }
+            ],
+            "expect": [
+             {
+              "name": "mode",
+              "type": "select",
+              "label": "Search Method",
+              "required": true,
+              "validate": {
+               "enum": [
+                "select",
+                "fromAll",
+                "map"
+               ]
+              }
+             },
+             {
+              "name": "valueInputOption",
+              "type": "select",
+              "label": "Value input option",
+              "required": true,
+              "validate": {
+               "enum": [
+                "USER_ENTERED",
+                "RAW"
+               ]
+              }
+             },
+             {
+              "name": "from",
+              "type": "select",
+              "label": "Drive",
+              "required": true,
+              "validate": {
+               "enum": [
+                "drive",
+                "share",
+                "team"
+               ]
+              }
+             },
+             {
+              "name": "spreadsheetId",
+              "type": "file",
+              "label": "Spreadsheet Name",
+              "required": true
+             },
+             {
+              "name": "sheetId",
+              "type": "select",
+              "label": "Sheet Name",
+              "required": true
+             },
+             {
+              "name": "rowNumber",
+              "type": "uinteger",
+              "label": "Row number",
+              "required": true
+             },
+             {
+              "name": "includesHeaders",
+              "type": "select",
+              "label": "Table contains headers",
+              "required": true,
+              "validate": {
+               "enum": [
+                true,
+                false
+               ]
+              }
+             },
+             {
+              "name": "useColumnHeaders",
+              "type": "select",
+              "label": "Use column headers as IDs of the columns",
+              "required": true,
+              "validate": {
+               "enum": [
+                true,
+                false
+               ]
+              }
+             },
+             {
+              "name": "values",
+              "spec": [
+               {
+                "name": "0",
+                "type": "text",
+                "label": "Inquiry ID (A)"
+               },
+               {
+                "name": "1",
+                "type": "text",
+                "label": "Time received (B)"
+               },
+               {
+                "name": "2",
+                "type": "text",
+                "label": "Source (C)"
+               },
+               {
+                "name": "3",
+                "type": "text",
+                "label": "Name (D)"
+               },
+               {
+                "name": "4",
+                "type": "text",
+                "label": "Email (E)"
+               },
+               {
+                "name": "5",
+                "type": "text",
+                "label": "Event date (F)"
+               },
+               {
+                "name": "6",
+                "type": "text",
+                "label": "Day of week (G)"
+               },
+               {
+                "name": "7",
+                "type": "text",
+                "label": "Guests (H)"
+               },
+               {
+                "name": "8",
+                "type": "text",
+                "label": "Budget (I)"
+               },
+               {
+                "name": "9",
+                "type": "text",
+                "label": "Occasion (J)"
+               },
+               {
+                "name": "10",
+                "type": "text",
+                "label": "Message (K)"
+               },
+               {
+                "name": "11",
+                "type": "text",
+                "label": "Risk (L)"
+               },
+               {
+                "name": "12",
+                "type": "text",
+                "label": "Risk reasons (M)"
+               },
+               {
+                "name": "13",
+                "type": "text",
+                "label": "Reply subject (N)"
+               },
+               {
+                "name": "14",
+                "type": "text",
+                "label": "Reply (O)"
+               },
+               {
+                "name": "15",
+                "type": "text",
+                "label": "Reply type (P)"
+               },
+               {
+                "name": "16",
+                "type": "text",
+                "label": "Time replied (Q)"
+               },
+               {
+                "name": "17",
+                "type": "text",
+                "label": "Status (R)"
+               },
+               {
+                "name": "18",
+                "type": "text",
+                "label": "Follow-ups sent (S)"
+               },
+               {
+                "name": "19",
+                "type": "text",
+                "label": "Next follow-up (T)"
+               },
+               {
+                "name": "20",
+                "type": "text",
+                "label": "Notes (U)"
+               },
+               {
+                "name": "21",
+                "type": "text",
+                "label": "Guest replied at (V)"
+               },
+               {
+                "name": "22",
+                "type": "text",
+                "label": "Tour booked at (W)"
+               },
+               {
+                "name": "23",
+                "type": "text",
+                "label": "Thread ID (X)"
+               },
+               {
+                "name": "24",
+                "type": "text",
+                "label": "(Y)"
+               },
+               {
+                "name": "25",
+                "type": "text",
+                "label": "(Z)"
+               }
+              ],
+              "type": "collection",
+              "label": "Values in columns",
+              "metadata": [
+               [
+                [
+                 "Inquiry ID",
+                 "Time received",
+                 "Source",
+                 "Name",
+                 "Email",
+                 "Event date",
+                 "Day of week",
+                 "Guests",
+                 "Budget",
+                 "Occasion",
+                 "Message",
+                 "Risk",
+                 "Risk reasons",
+                 "Reply subject",
+                 "Reply",
+                 "Reply type",
+                 "Time replied",
+                 "Status",
+                 "Follow-ups sent",
+                 "Next follow-up",
+                 "Notes",
+                 "Guest replied at",
+                 "Tour booked at",
+                 "Thread ID"
+                ]
+               ]
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "flow": [
+          {
+           "id": 51,
+           "module": "placeholder:Placeholder",
+           "filter": {
+            "name": "Guard - large or blank message draft",
+            "conditions": [
+             [
+              {
+               "a": "{{5.risk}}",
+               "b": "low",
+               "o": "text:equal"
+              },
+              {
+               "a": "{{1.fields.`Number of Guests`}}",
+               "b": "25",
+               "o": "number:greaterorequal"
+              },
+              {
+               "a": "{{5.risk_reasons}}{{1.fields.Message}}{{5.reply_body}}",
+               "b": "(rude|offensive|sexual|threat|harass|abuse|violence|kill|attack|weapon|unsafe|explicit)",
+               "o": "text:notpattern:ci"
+              },
+              {
+               "a": "{{5.reply_body}}",
+               "o": "exist"
+              }
+             ],
+             [
+              {
+               "a": "{{1.fields.Message}}",
+               "b": "\\S",
+               "o": "text:notpattern"
+              },
+              {
+               "a": "{{5.risk_reasons}}{{5.reply_body}}",
+               "b": "(rude|offensive|sexual|threat|harass|abuse|violence|kill|attack|weapon|unsafe|explicit)",
+               "o": "text:notpattern:ci"
+              }
+             ],
+             [
+              {
+               "a": "{{5.risk}}",
+               "b": "needs_approval",
+               "o": "text:equal"
+              },
+              {
+               "a": "{{5.reply_body}}",
+               "o": "notexist"
+              },
+              {
+               "a": "{{5.risk_reasons}}{{5.reply_body}}",
+               "b": "(rude|offensive|sexual|threat|harass|abuse|violence|kill|attack|weapon|unsafe|explicit)",
+               "o": "text:notpattern:ci"
+              }
+             ]
+            ]
+           },
+           "metadata": {
+            "designer": {
+             "x": 2400,
+             "y": 2850
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "flow": [
+      {
+       "id": 64,
+       "module": "google-email:createADraft",
+       "version": 4,
+       "parameters": {
+        "__IMTCONN__": null
+       },
+       "filter": {
+        "name": "Guard disabled fallback - blank to Groq",
+        "conditions": [
+         [
+          {
+           "a": "{{{{trim(ifempty(1.fields.Message; \" \"\"\"\"\"))}}}}",
+           "b": "",
+           "o": "text:equal"
+          }
+         ]
+        ]
+       },
+       "mapper": {
+        "to": [
+         "{{1.fields.Email}}"
+        ],
+        "subject": "Re: your Harbor Room inquiry — a few details?",
+        "bodyType": "collection",
+        "contents": [
+         {
+          "text": "Hi {{1.fieldsById.question_VoZj9v}},<br><br>Thank you for reaching out to The Harbor Room. We received your inquiry for an event on {{1.fields.`Event Date`}} for {{1.fields.`Number of Guests`}} guests with a budget of ${{1.fields.Budget}}.<br><br>Your message came through blank, so we don't yet know what you had in mind. Could you please reply with a few details about what you're planning — for example, the occasion, preferred timing, and anything you'd like included? There's no need to repeat the date, guest count, or budget above.<br><br>Once we have those details, we'll check availability and get back to you shortly.<br><br>If you'd like to see the space in person, you can book a tour here: https://cal.com/your-link<br><br>Best regards,<br>The Harbor Room Events Team<br><br>This reply was drafted with AI assistance.",
+          "image": {}
+         }
+        ]
+       },
+       "metadata": {
+        "designer": {
+         "x": 2582,
+         "y": 1793
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "6c197c5513a0f89f"
+        },
+        "restore": {
+         "expect": {
+          "cc": {
+           "mode": "chose"
+          },
+          "to": {
+           "mode": "chose",
+           "items": [
+            null
+           ]
+          },
+          "bcc": {
+           "mode": "chose"
+          },
+          "from": {
+           "mode": "chose",
+           "label": "Empty"
+          },
+          "folders": {
+           "mode": "chose"
+          },
+          "bodyType": {
+           "label": "Collection of contents (text, images, etc.)"
+          },
+          "contents": {
+           "mode": "chose",
+           "items": [
+            null
+           ]
+          },
+          "signature": {
+           "mode": "edit"
+          },
+          "attachments": {
+           "mode": "chose"
+          },
+          "emailHeaders": {
+           "mode": "chose"
+          }
+         },
+         "parameters": {
+          "__IMTCONN__": {
+           "data": {
+            "scoped": "true",
+            "connection": "google-email"
+           },
+           "label": "Choose your own connection"
+          }
+         }
+        },
+        "parameters": [
+         {
+          "name": "__IMTCONN__",
+          "type": "account:google-email",
+          "label": "Connection",
+          "required": true
+         }
+        ],
+        "expect": [
+         {
+          "name": "from",
+          "type": "select",
+          "label": "From"
+         },
+         {
+          "name": "to",
+          "spec": {
+           "name": "value",
+           "type": "email",
+           "label": "Recipient email address",
+           "required": true
+          },
+          "type": "array",
+          "label": "To",
+          "required": true
+         },
+         {
+          "name": "emailHeaders",
+          "spec": {
+           "name": "value",
+           "spec": [
+            {
+             "name": "key",
+             "type": "text",
+             "label": "Key",
+             "required": true
+            },
+            {
+             "name": "value",
+             "type": "text",
+             "label": "Value"
+            }
+           ],
+           "type": "collection",
+           "label": "Email header"
+          },
+          "type": "array",
+          "label": "Additional email headers"
+         },
+         {
+          "name": "subject",
+          "type": "text",
+          "label": "Subject"
+         },
+         {
+          "name": "bodyType",
+          "type": "select",
+          "label": "Body type",
+          "required": true,
+          "validate": {
+           "enum": [
+            "rawHtml",
+            "collection"
+           ]
+          }
+         },
+         {
+          "name": "attachments",
+          "spec": {
+           "name": "value",
+           "spec": [
+            {
+             "name": "filename",
+             "type": "filename",
+             "label": "File name",
+             "required": true,
+             "semantic": "file:name"
+            },
+            {
+             "name": "data",
+             "type": "buffer",
+             "label": "Data",
+             "required": true,
+             "semantic": "file:data"
+            }
+           ],
+           "type": "collection",
+           "label": "Attachment"
+          },
+          "type": "array",
+          "label": "Attachments"
+         },
+         {
+          "name": "cc",
+          "spec": {
+           "name": "value",
+           "type": "email",
+           "label": "Recipient email address"
+          },
+          "type": "array",
+          "label": "CC recipients"
+         },
+         {
+          "name": "bcc",
+          "spec": {
+           "name": "value",
+           "type": "email",
+           "label": "Recipient email address"
+          },
+          "type": "array",
+          "label": "BCC recipients"
+         },
+         {
+          "name": "threadId",
+          "type": "text",
+          "label": "Thread ID"
+         },
+         {
+          "name": "folders",
+          "type": "select",
+          "label": "Folders",
+          "multiple": true
+         },
+         {
+          "name": "contents",
+          "spec": {
+           "name": "value",
+           "spec": [
+            {
+             "name": "text",
+             "type": "text",
+             "label": "Text"
+            },
+            {
+             "name": "image",
+             "spec": [
+              {
+               "name": "filename",
+               "type": "filename",
+               "label": "File name",
+               "semantic": "file:name"
+              },
+              {
+               "name": "data",
+               "type": "buffer",
+               "label": "Data",
+               "semantic": "file:data"
+              },
+              {
+               "name": "width",
+               "type": "uinteger",
+               "label": "Width"
+              },
+              {
+               "name": "height",
+               "type": "uinteger",
+               "label": "Height"
+              }
+             ],
+             "type": "collection",
+             "label": "Image"
+            }
+           ],
+           "type": "collection",
+           "label": "Content"
+          },
+          "type": "array",
+          "label": "Body contents"
+         },
+         {
+          "name": "signature",
+          "type": "select",
+          "label": "Signature content"
+         }
+        ]
+       }
+      },
+      {
+       "id": 63,
+       "module": "google-sheets:updateRow",
+       "version": 2,
+       "parameters": {
+        "__IMTCONN__": null
+       },
+       "mapper": {
+        "from": "drive",
+        "mode": "select",
+        "values": {
+         "11": "needs_approval",
+         "12": "blank message",
+         "13": "Re: your Harbor Room inquiry — a few details?",
+         "14": "Hi {{1.fields.Name}},\n\nThank you for reaching out to The Harbor Room. We received your inquiry for an event on {{1.fields.`Event Date`}} for {{1.fields.`Number of Guests`}} guests with a budget of ${{1.fields.Budget}}.\n\nYour message came through blank, so we don't yet know what you had in mind. Could you please reply with a few details about what you're planning — for example, the occasion, preferred timing, and anything you'd like included? There's no need to repeat the date, guest count, or budget above.\n\nOnce we have those details, we'll check availability and get back to you shortly.\n\nB\nIf you'd like to see the space in person, you can book a tour here: https://cal.com/your-link\nBest regards,The Harbor Room Events Team\nThis reply was drafted with AI assistance.",
+         "15": "draft",
+         "17": "Waiting for approval",
+         "23": "{{64.threadId}}"
+        },
+        "sheetId": "Inquiries",
+        "rowNumber": "{{3.rowNumber}}",
+        "spreadsheetId": "CHOOSE_YOUR_OWN",
+        "includesHeaders": true,
+        "useColumnHeaders": false,
+        "valueInputOption": "USER_ENTERED"
+       },
+       "metadata": {
+        "designer": {
+         "x": 2882,
+         "y": 1793,
+         "name": "Guard sheet update"
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "86f1c9c8079ae76c"
+        },
+        "restore": {
+         "expect": {
+          "from": {
+           "extra": {
+            "label": "My Drive"
+           },
+           "label": "My Drive"
+          },
+          "mode": {
+           "extra": {
+            "label": "Search by path"
+           },
+           "label": "Search by path"
+          },
+          "sheetId": {
+           "extra": {
+            "label": "Inquiries"
+           },
+           "label": "Inquiries"
+          },
+          "spreadsheetId": {
+           "path": [
+            "Event Enquiry",
+            "Inquiry log"
+           ],
+           "extra": {
+            "path": [
+             "Event Enquiry",
+             "Inquiry log"
+            ]
+           }
+          },
+          "includesHeaders": {
+           "extra": {
+            "label": "Yes"
+           },
+           "label": "Yes"
+          },
+          "useColumnHeaders": {
+           "extra": {
+            "label": "No"
+           },
+           "label": "No"
+          },
+          "valueInputOption": {
+           "mode": "chose",
+           "extra": {
+            "mode": "chose",
+            "label": "User entered"
+           },
+           "label": "User entered"
+          }
+         },
+         "parameters": {
+          "__IMTCONN__": {
+           "data": {
+            "scoped": "true",
+            "connection": "google"
+           },
+           "extra": {
+            "data": {
+             "scoped": "true",
+             "connection": "google"
+            }
+           },
+           "label": "Choose your own connection"
+          }
+         }
+        },
+        "parameters": [
+         {
+          "name": "__IMTCONN__",
+          "type": "account:google",
+          "label": "Connection",
+          "required": true
+         }
+        ],
+        "expect": [
+         {
+          "name": "mode",
+          "type": "select",
+          "label": "Search Method",
+          "required": true,
+          "validate": {
+           "enum": [
+            "select",
+            "fromAll",
+            "map"
+           ]
+          }
+         },
+         {
+          "name": "valueInputOption",
+          "type": "select",
+          "label": "Value input option",
+          "required": true,
+          "validate": {
+           "enum": [
+            "USER_ENTERED",
+            "RAW"
+           ]
+          }
+         },
+         {
+          "name": "from",
+          "type": "select",
+          "label": "Drive",
+          "required": true,
+          "validate": {
+           "enum": [
+            "drive",
+            "share",
+            "team"
+           ]
+          }
+         },
+         {
+          "name": "spreadsheetId",
+          "type": "file",
+          "label": "Spreadsheet Name",
+          "required": true
+         },
+         {
+          "name": "sheetId",
+          "type": "select",
+          "label": "Sheet Name",
+          "required": true
+         },
+         {
+          "name": "rowNumber",
+          "type": "uinteger",
+          "label": "Row number",
+          "required": true
+         },
+         {
+          "name": "includesHeaders",
+          "type": "select",
+          "label": "Table contains headers",
+          "required": true,
+          "validate": {
+           "enum": [
+            true,
+            false
+           ]
+          }
+         },
+         {
+          "name": "useColumnHeaders",
+          "type": "select",
+          "label": "Use column headers as IDs of the columns",
+          "required": true,
+          "validate": {
+           "enum": [
+            true,
+            false
+           ]
+          }
+         },
+         {
+          "name": "values",
+          "spec": [
+           {
+            "name": "0",
+            "type": "text",
+            "label": "Inquiry ID (A)"
+           },
+           {
+            "name": "1",
+            "type": "text",
+            "label": "Time received (B)"
+           },
+           {
+            "name": "2",
+            "type": "text",
+            "label": "Source (C)"
+           },
+           {
+            "name": "3",
+            "type": "text",
+            "label": "Name (D)"
+           },
+           {
+            "name": "4",
+            "type": "text",
+            "label": "Email (E)"
+           },
+           {
+            "name": "5",
+            "type": "text",
+            "label": "Event date (F)"
+           },
+           {
+            "name": "6",
+            "type": "text",
+            "label": "Day of week (G)"
+           },
+           {
+            "name": "7",
+            "type": "text",
+            "label": "Guests (H)"
+           },
+           {
+            "name": "8",
+            "type": "text",
+            "label": "Budget (I)"
+           },
+           {
+            "name": "9",
+            "type": "text",
+            "label": "Occasion (J)"
+           },
+           {
+            "name": "10",
+            "type": "text",
+            "label": "Message (K)"
+           },
+           {
+            "name": "11",
+            "type": "text",
+            "label": "Risk (L)"
+           },
+           {
+            "name": "12",
+            "type": "text",
+            "label": "Risk reasons (M)"
+           },
+           {
+            "name": "13",
+            "type": "text",
+            "label": "Reply subject (N)"
+           },
+           {
+            "name": "14",
+            "type": "text",
+            "label": "Reply (O)"
+           },
+           {
+            "name": "15",
+            "type": "text",
+            "label": "Reply type (P)"
+           },
+           {
+            "name": "16",
+            "type": "text",
+            "label": "Time replied (Q)"
+           },
+           {
+            "name": "17",
+            "type": "text",
+            "label": "Status (R)"
+           },
+           {
+            "name": "18",
+            "type": "text",
+            "label": "Follow-ups sent (S)"
+           },
+           {
+            "name": "19",
+            "type": "text",
+            "label": "Next follow-up (T)"
+           },
+           {
+            "name": "20",
+            "type": "text",
+            "label": "Notes (U)"
+           },
+           {
+            "name": "21",
+            "type": "text",
+            "label": "Guest replied at (V)"
+           },
+           {
+            "name": "22",
+            "type": "text",
+            "label": "Tour booked at (W)"
+           },
+           {
+            "name": "23",
+            "type": "text",
+            "label": "Thread ID (X)"
+           },
+           {
+            "name": "24",
+            "type": "text",
+            "label": "(Y)"
+           },
+           {
+            "name": "25",
+            "type": "text",
+            "label": "(Z)"
+           }
+          ],
+          "type": "collection",
+          "label": "Values in columns",
+          "metadata": [
+           [
+            [
+             "Inquiry ID",
+             "Time received",
+             "Source",
+             "Name",
+             "Email",
+             "Event date",
+             "Day of week",
+             "Guests",
+             "Budget",
+             "Occasion",
+             "Message",
+             "Risk",
+             "Risk reasons",
+             "Reply subject",
+             "Reply",
+             "Reply type",
+             "Time replied",
+             "Status",
+             "Follow-ups sent",
+             "Next follow-up",
+             "Notes",
+             "Guest replied at",
+             "Tour booked at",
+             "Thread ID"
+            ]
+           ]
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": 65,
+       "module": "google-email:sendAnEmail",
+       "version": 4,
+       "parameters": {
+        "__IMTCONN__": null
+       },
+       "mapper": {
+        "to": [
+         "venue@example.com"
+        ],
+        "content": "A new Harbor Room inquiry arrived with a blank message and needs your approval before any reply is sent.\n\nReasons: blank message\n\nA draft reply to the guest has been created in your Gmail Drafts. It politely asks for their event details. Please review it, edit if needed, and send it from Drafts when ready. Nothing has been sent to the guest.",
+        "subject": "[APPROVAL NEEDED] Harbor Room inquiry",
+        "bodyType": "rawHtml"
+       },
+       "metadata": {
+        "designer": {
+         "x": 3182,
+         "y": 1793
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "989c7cc51232d7fc"
+        },
+        "restore": {
+         "expect": {
+          "cc": {
+           "mode": "chose"
+          },
+          "to": {
+           "mode": "chose",
+           "items": [
+            null
+           ]
+          },
+          "bcc": {
+           "mode": "chose"
+          },
+          "from": {
+           "mode": "chose",
+           "label": "Empty"
+          },
+          "bodyType": {
+           "label": "Raw HTML"
+          },
+          "attachments": {
+           "mode": "chose"
+          },
+          "emailHeaders": {
+           "mode": "chose"
+          }
+         },
+         "parameters": {
+          "__IMTCONN__": {
+           "data": {
+            "scoped": "true",
+            "connection": "google-email"
+           },
+           "label": "Choose your own connection"
+          }
+         }
+        },
+        "parameters": [
+         {
+          "name": "__IMTCONN__",
+          "type": "account:google-email",
+          "label": "Connection",
+          "required": true
+         }
+        ],
+        "expect": [
+         {
+          "name": "to",
+          "spec": {
+           "name": "value",
+           "type": "email",
+           "label": "Recipient email address",
+           "required": true,
+           "validate": true
+          },
+          "type": "array",
+          "label": "To",
+          "required": true
+         },
+         {
+          "name": "subject",
+          "type": "text",
+          "label": "Subject"
+         },
+         {
+          "name": "bodyType",
+          "type": "select",
+          "label": "Body type",
+          "required": true,
+          "validate": {
+           "enum": [
+            "rawHtml",
+            "collection"
+           ]
+          }
+         },
+         {
+          "name": "attachments",
+          "spec": {
+           "name": "value",
+           "spec": [
+            {
+             "name": "filename",
+             "type": "filename",
+             "label": "File name",
+             "required": true,
+             "semantic": "file:name"
+            },
+            {
+             "name": "data",
+             "type": "buffer",
+             "label": "Data",
+             "required": true,
+             "semantic": "file:data"
+            }
+           ],
+           "type": "collection",
+           "label": "Attachment"
+          },
+          "type": "array",
+          "label": "Attachments"
+         },
+         {
+          "name": "from",
+          "type": "select",
+          "label": "From"
+         },
+         {
+          "name": "cc",
+          "spec": {
+           "name": "value",
+           "type": "email",
+           "label": "Recipient email address"
+          },
+          "type": "array",
+          "label": "CC recipients"
+         },
+         {
+          "name": "bcc",
+          "spec": {
+           "name": "value",
+           "type": "email",
+           "label": "Recipient email address"
+          },
+          "type": "array",
+          "label": "BCC recipients"
+         },
+         {
+          "name": "emailHeaders",
+          "spec": {
+           "name": "value",
+           "spec": [
+            {
+             "name": "key",
+             "type": "text",
+             "label": "Key",
+             "required": true
+            },
+            {
+             "name": "value",
+             "type": "text",
+             "label": "Value"
+            }
+           ],
+           "type": "collection",
+           "label": "Email header"
+          },
+          "type": "array",
+          "label": "Additional email headers"
+         },
+         {
+          "name": "content",
+          "type": "text",
+          "label": "Content"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "metadata": {
+  "instant": true,
+  "version": 1,
+  "scenario": {
+   "roundtrips": 1,
+   "maxErrors": 3,
+   "autoCommit": true,
+   "autoCommitTriggerLast": true,
+   "sequential": true,
+   "slots": null,
+   "confidential": false,
+   "dataloss": false,
+   "dlq": true,
+   "freshVariables": false
+  },
+  "designer": {
+   "orphans": [
+    [
+     {
+      "id": 30,
+      "module": "placeholder:Placeholder",
+      "metadata": {
+       "designer": {
+        "x": 0,
+        "y": 3600
+       }
+      }
+     }
+    ],
+    [
+     {
+      "id": 18,
+      "module": "placeholder:Placeholder",
+      "metadata": {
+       "designer": {
+        "x": 0,
+        "y": 3900
+       }
+      }
+     }
+    ],
+    [
+     {
+      "id": 19,
+      "module": "placeholder:Placeholder",
+      "metadata": {
+       "designer": {
+        "x": 0,
+        "y": 4200
+       }
+      }
+     }
+    ],
+    [
+     {
+      "id": 20,
+      "module": "placeholder:Placeholder",
+      "metadata": {
+       "designer": {
+        "x": 0,
+        "y": 4500
+       }
+      }
+     }
+    ],
+    [
+     {
+      "id": 21,
+      "module": "placeholder:Placeholder",
+      "metadata": {
+       "designer": {
+        "x": 0,
+        "y": 4800
+       }
+      }
+     }
+    ],
+    [
+     {
+      "id": 23,
+      "module": "placeholder:Placeholder",
+      "metadata": {
+       "designer": {
+        "x": 0,
+        "y": 5100
+       }
+      }
+     }
+    ],
+    [
+     {
+      "id": 24,
+      "module": "placeholder:Placeholder",
+      "metadata": {
+       "designer": {
+        "x": 0,
+        "y": 5400
+       }
+      }
+     }
+    ],
+    [
+     {
+      "id": 38,
+      "module": "placeholder:Placeholder",
+      "metadata": {
+       "designer": {
+        "x": 0,
+        "y": 5700
+       }
+      }
+     }
+    ],
+    [
+     {
+      "id": 66,
+      "module": "placeholder:Placeholder",
+      "metadata": {
+       "designer": {
+        "x": 1575,
+        "y": 898
+       }
+      }
+     }
+    ]
+   ]
+  },
+  "zone": "us2.make.com",
+  "notes": []
+ }
+}

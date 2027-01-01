@@ -1,0 +1,13 @@
+# secrets
+.env
+*.key
+# originals and exports with personal data
+*.xlsx
+*.docx
+*.pdf
+!docs/project-report.pdf
+*.eml
+*raw*
+/private/
+.DS_Store
+__pycache__/

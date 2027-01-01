@@ -1,0 +1,82 @@
+{
+  "type": "object",
+  "properties": {
+    "guest_first_name": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "dates_requested": {
+      "type": "string"
+    },
+    "headcount": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "budget": {
+      "type": "string"
+    },
+    "questions_asked": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missing_details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risk": {
+      "type": "string",
+      "enum": [
+        "low",
+        "needs_approval"
+      ]
+    },
+    "risk_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unanswered_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "facts_used": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reply_subject": {
+      "type": "string"
+    },
+    "reply_body": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "guest_first_name",
+    "event_type",
+    "dates_requested",
+    "headcount",
+    "budget",
+    "questions_asked",
+    "missing_details",
+    "risk",
+    "risk_reasons",
+    "unanswered_questions",
+    "facts_used",
+    "reply_subject",
+    "reply_body"
+  ],
+  "additionalProperties": false
+}

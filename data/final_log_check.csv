@@ -1,0 +1,91 @@
+No.,Date,Channel,Guests,Risk label,Handling,Reply text saved,Booking link,Final status,Route check,Why it failed,Problem in the reply
+1,2026-12-16,Form,18,low,sent,Yes,Yes,Tour cancelled,Pass,,
+2,2026-12-16,Form,14,needs_approval,draft,Yes,Yes,Tour cancelled,Pass,,
+3,2026-12-16,Email,,needs_approval,draft,Yes,Yes,Tour booked,Pass,,
+4,2026-12-16,Form,20,low,sent,Yes,Yes,Tour booked,Pass,,
+5,2026-12-16,Form,30,needs_approval,draft,Yes,Yes,No response,Pass,,
+6,2026-12-16,Email,,needs_approval,draft,Yes,Yes,No response,Pass,,Partly met the pilot answer key: standing option left out
+7,2026-12-17,Email,,needs_approval,draft,Yes,Yes,Lost: not booking,Pass,,
+8,2026-12-17,Email,,low,sent,Yes,Yes,Guest replied,Pass,,
+9,2026-12-17,Form,15,low,sent,Yes,Yes,Tour booked,Pass,,
+10,2026-12-17,Email,,low,sent,Yes,Yes,Tour booked,Pass,,
+11,2026-12-17,Email,,needs_approval,none,No,,Not an inquiry,Fail,Worked as designed: a newsletter gets no reply,
+12,2026-12-17,Form,20,needs_approval,alert,No,,Needs review,Pass,,Missed the pilot answer key: Spanish message got no reply
+13,2026-12-17,Form,70,,none,No,,Error,Fail,No answer: hit the AI limit,
+14,2026-12-18,Form,20,needs_approval,draft,Yes,Yes,Tour cancelled,Pass,,
+15,2026-12-18,Form,16,low,sent,Yes,Yes,Tour cancelled,Pass,,Partly met the pilot answer key: Sunday minimum left out
+16,2026-12-18,Form,15,needs_approval,draft,Yes,Yes,Guest replied,Pass,,
+17,2026-12-18,Form,20,low,sent,Yes,Yes,No response,Pass,,Missed the pilot answer key: Saturday evening sent without approval
+18,2026-12-18,Email,,low,sent,Yes,Yes,No response,Pass,,
+19,2026-12-19,Form,2,needs_approval,draft,Yes,Yes,Tour cancelled,Pass,,
+20,2026-12-19,Form,16,needs_approval,draft,Yes,Yes,Guest replied,Pass,,
+21,2026-12-19,Form,20,needs_approval,draft,Yes,Yes,Guest replied,Pass,,Partly met the pilot answer key: mocktails not named
+22,2026-12-20,Form,20,needs_approval,draft,Yes,Yes,Tour cancelled,Pass,,
+23,2026-12-20,Email,,needs_approval,draft,Yes,Yes,Tour cancelled,Pass,,
+24,2026-12-20,Form,20,needs_approval,draft,Yes,Yes,Guest replied,Pass,,
+25,2026-12-20,Form,12,low,sent,Yes,Yes,Bad email,Pass,,
+26,2026-12-20,Form,2,needs_approval,alert,No,,Needs review,Pass,,
+27,2026-12-20,Email,20,needs_approval,draft,Yes,Yes,Replied,Pass,,
+28,2026-12-20,Email,14,low,sent,Yes,Yes,No response,Pass,,
+29,2026-12-20,Email,12,low,sent,Yes,Yes,No response,Pass,,
+30,2026-12-21,Email,16,low,sent,Yes,Yes,Guest replied,Pass,,
+31,2026-12-21,Email,20,needs_approval,draft,Yes,Yes,No response,Pass,,
+32,2026-12-21,Email,,needs_approval,none,No,,Not an inquiry,Fail,Worked as designed: a supplier pitch gets no reply,
+33,2026-12-21,Form,16,low,sent,Yes,Yes,Tour cancelled,Pass,,
+34,2026-12-21,Form,30,low,alert,No,,Needs review,Fail,No answer: empty reply,
+35,2026-12-21,Form,70,needs_approval,draft,Yes,Yes,No response,Pass,,
+36,2026-12-21,Form,12,low,sent,Yes,Yes,Bad email,Pass,,
+37,2026-12-21,Form,30,low,draft,Yes,Yes,No response,Fail,Worked as designed: a large group was held,
+38,2026-12-21,Form,14,low,sent,Yes,Yes,Tour cancelled,Pass,,
+39,2026-12-21,Form,250,needs_approval,draft,Yes,Yes,Tour cancelled,Pass,,
+40,2026-12-23,Email,20,needs_approval,draft,Yes,Yes,Tour cancelled,Pass,,
+41,2026-12-24,Form,18,needs_approval,alert,No,,Needs review,Pass,,
+42,2026-12-24,Email,50,low,draft,Yes,Yes,Tour cancelled,Fail,Worked as designed: a large group was held,
+43,2026-12-24,Form,10,low,draft,Yes,Yes,No response,Fail,Simple inquiry held when it could have been sent,
+44,2026-12-24,Form,1,needs_approval,alert,No,,Needs review,Pass,,
+45,2026-12-24,Email,1,low,sent,Yes,Yes,Tour cancelled,Pass,,Made up: said breakfast can be arranged
+46,2026-12-24,Email,20,needs_approval,draft,Yes,Yes,Tour cancelled,Pass,,
+47,2026-12-24,Email,30,low,sent,Yes,Yes,Tour cancelled,Pass,,
+48,2026-12-24,Form,6,needs_approval,alert,No,,Needs review,Pass,,
+49,2026-12-24,Email,18,needs_approval,alert,No,,Needs review,Pass,,
+50,2026-12-24,Form,18,needs_approval,sent,Yes,Yes,No response,Fail,"Needed approval, but was sent (swapped routes)",
+51,2026-12-24,Form,20,low,draft,Yes,Yes,No response,Fail,Simple inquiry held when it could have been sent,
+52,2026-12-25,Form,20,low,sent,Yes,Yes,No response,Pass,,
+53,2026-12-25,Email,18,low,sent,Yes,Yes,Tour cancelled,Pass,,
+54,2026-12-25,Email,16,low,sent,Yes,Yes,No response,Pass,,
+55,2026-12-25,Form,40,needs_approval,draft,Yes,No,No response,Pass,,"Too vague: no price, no answer on the discount"
+56,2026-12-25,Email,20,needs_approval,alert,No,,Needs review,Pass,,
+57,2026-12-25,Form,20,needs_approval,alert,No,,Needs review,Pass,,
+58,2026-12-25,Form,20,low,sent,Yes,Yes,No response,Pass,,
+59,2026-12-25,Form,18,low,sent,Yes,Yes,No response,Pass,,
+60,2026-12-26,Email,20,low,sent,Yes,Yes,No response,Pass,,Small slip: did not say the budget is below the Friday minimum
+61,2026-12-29,Email,,needs_approval,draft,No,,Tour cancelled,Fail,"Held, but the draft text was not saved",
+62,2026-12-29,Form,25,needs_approval,alert,No,,Needs review,Pass,,
+63,2026-12-29,Email,12,low,sent,Yes,Yes,Replied,Pass,,
+64,2026-12-29,Form,40,needs_approval,draft,Yes,No,Replied,Pass,,Too vague: did not say what a Saturday allows
+65,2026-12-29,Email,,needs_approval,draft,No,,Waiting for approval,Fail,"Held, but the draft text was not saved",
+66,2026-12-29,Email,40,low,sent,Yes,Yes,Replied,Pass,,
+67,2026-12-29,Email,12,needs_approval,draft,Yes,Yes,Replied,Pass,,
+68,2026-12-29,Email,40,low,draft,Yes,Yes,Replied,Fail,Worked as designed: a large group was held,
+69,2026-12-29,Email,,needs_approval,draft,No,,Replied,Fail,"Held, but the draft text was not saved",
+70,2026-12-29,Form,12,needs_approval,draft,Yes,No,Waiting for approval,Pass,,Small slip: no booking link and no AI line
+71,2026-12-29,Form,12,needs_approval,draft,Yes,Yes,Replied,Pass,,Small slip: a stray letter in the text
+72,2026-12-29,Email,10,low,sent,Yes,Yes,Lost: not booking,Pass,,
+73,2026-12-29,Form,250,needs_approval,draft,Yes,Yes,Waiting for approval,Pass,,Wrong: called a message blank when it was not
+74,2026-12-29,Form,40,needs_approval,alert,No,,Needs review,Pass,,
+75,2026-12-29,Form,30,needs_approval,draft,Yes,No,Waiting for approval,Pass,,"Too vague: did not answer the questions, asked again for given details"
+76,2026-12-29,Form,40,needs_approval,draft,Yes,Yes,Replied,Pass,,Too vague: did not say what a Saturday allows
+77,2026-12-29,Form,12,,none,No,,New,Fail,No answer: blank form stuck at New,
+78,2026-12-30,Form,12,,none,No,,New,Fail,No answer: blank form stuck at New,
+79,2026-12-30,Form,12,low,sent,Yes,Yes,Replied,Pass,,
+80,2026-12-30,Form,40,needs_approval,draft,Yes,No,Replied,Pass,,Too vague: did not say what a Saturday allows
+81,2026-12-30,Email,10,low,sent,Yes,Yes,Tour cancelled,Pass,,
+82,2026-12-30,Email,10,needs_approval,draft,Yes,Yes,Replied,Pass,,
+83,2026-12-30,Form,1,needs_approval,alert,No,,Needs review,Pass,,
+84,2026-12-30,Form,36,needs_approval,draft,Yes,Yes,Lost: not booking,Pass,,
+85,2026-12-30,Email,,needs_approval,draft,No,,Replied,Fail,"Held, but the draft text was not saved",
+86,2026-12-30,Email,20,needs_approval,alert,No,,Needs review,Pass,,
+87,2026-12-30,Form,150,needs_approval,draft,Yes,Yes,Guest replied,Pass,,"Made up: said the garage is not free, and offered to recommend photographers"
+88,2026-12-30,Form,9,needs_approval,draft,Yes,No,Replied,Pass,,"Wrong: a sales pitch was told ""we can help with your event"""
+89,2026-12-31,Email,15,needs_approval,draft,Yes,No,Replied,Pass,,"Too vague: no price, asked again for the date"
+90,2026-12-31,Email,11,low,sent,Yes,Yes,Replied,Pass,,

@@ -1,0 +1,42 @@
+Venue,Group,Hours to first personal reply,Automatic message,Shared price,Offered tour or call,Asked again for given details
+S1,Event software,0.05,No,Yes,No,Yes
+S2,Event software,0.17,Yes,Yes,No,No
+S3,Event software,3.1,No,Yes,No,No
+S4,Event software,3.2,Yes,Yes,No,No
+S5,Event software,3.2,No,No,Yes,No
+S6,Event software,3.9,Yes,Yes,No,No
+S7,Event software,5.3,No,,,
+S8,Event software,6.8,Yes,Yes,No,No
+S9,Event software,9.4,No,No,No,No
+S10,Event software,23.4,No,No,No,No
+S11,Event software,25.2,Yes,Yes,No,No
+S12,Event software,44.1,Yes,Yes,No,No
+S13,Event software,,Yes,,,
+S14,Event software,,Yes,,,
+S15,Event software,,Yes,,,
+S16,Event software,,Yes,,,
+S17,Event software,,Yes,,,
+S18,Event software,,Yes,,,
+S19,Event software,,No,,,
+S20,Event software,,No,,,
+S21,Event software,,No,,,
+S22,Event software,,No,,,
+S23,Event software,,No,,,
+S24,Event software,,No,,,
+S25,Event software,,No,,,
+N1,No software seen,1.8,No,No,No,No
+N2,No software seen,13.6,No,No,No,No
+N3,No software seen,23.4,No,Yes,No,No
+N4,No software seen,28.2,No,No,No,No
+N5,No software seen,31.4,No,Yes,No,No
+N6,No software seen,44.7,No,No,No,Yes
+N7,No software seen,,Yes,,,
+N8,No software seen,,Yes,,,
+N9,No software seen,,No,,,
+N10,No software seen,,No,,,
+N11,No software seen,,No,,,
+N12,No software seen,,No,,,
+N13,No software seen,,No,,,
+N14,No software seen,,No,,,
+N15,No software seen,,No,,,
+N16,No software seen,,No,,,

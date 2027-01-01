@@ -1,0 +1,1087 @@
+{
+ "name": "S4 - Weekly summary",
+ "flow": [
+  {
+   "id": 8,
+   "module": "placeholder:Placeholder",
+   "metadata": {
+    "designer": {
+     "x": 0,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 1,
+   "module": "google-sheets:getSheetContent",
+   "version": 2,
+   "parameters": {
+    "__IMTCONN__": null
+   },
+   "mapper": {
+    "range": "G2",
+    "select": "fromAll",
+    "sheetId": "Stats",
+    "spreadsheetId": "CHOOSE_YOUR_OWN",
+    "includesHeaders": false,
+    "valueRenderOption": "FORMATTED_VALUE",
+    "dateTimeRenderOption": "FORMATTED_STRING"
+   },
+   "metadata": {
+    "designer": {
+     "x": 300,
+     "y": 0
+    },
+    "setupValidation": {
+     "result": {
+      "valid": true,
+      "fields": []
+     },
+     "version": 1,
+     "configuration": "e13ef89e73c1a57d"
+    },
+    "restore": {
+     "expect": {
+      "select": {
+       "label": "Select from all"
+      },
+      "sheetId": {
+       "mode": "chose",
+       "label": "Stats"
+      },
+      "spreadsheetId": {
+       "rpcSearch": {
+        "label": "Inquiry log",
+        "value": "REMOVED_ID"
+       }
+      },
+      "includesHeaders": {
+       "mode": "chose"
+      },
+      "valueRenderOption": {
+       "mode": "chose",
+       "label": "Formatted value"
+      },
+      "dateTimeRenderOption": {
+       "mode": "chose",
+       "label": "Formatted string"
+      }
+     },
+     "parameters": {
+      "__IMTCONN__": {
+       "data": {
+        "scoped": "true",
+        "connection": "google"
+       },
+       "label": "Choose your own connection"
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "__IMTCONN__",
+      "type": "account:google",
+      "label": "Connection",
+      "required": true
+     }
+    ],
+    "expect": [
+     {
+      "name": "select",
+      "type": "select",
+      "label": "Search Method",
+      "required": true,
+      "validate": {
+       "enum": [
+        "list",
+        "fromAll",
+        "map"
+       ]
+      }
+     },
+     {
+      "name": "range",
+      "type": "text",
+      "label": "Range",
+      "required": true
+     },
+     {
+      "name": "includesHeaders",
+      "type": "boolean",
+      "label": "Table contains headers",
+      "required": true
+     },
+     {
+      "name": "valueRenderOption",
+      "type": "select",
+      "label": "Value render option",
+      "validate": {
+       "enum": [
+        "FORMATTED_VALUE",
+        "UNFORMATTED_VALUE",
+        "FORMULA"
+       ]
+      }
+     },
+     {
+      "name": "dateTimeRenderOption",
+      "type": "select",
+      "label": "Date and time render option",
+      "validate": {
+       "enum": [
+        "SERIAL_NUMBER",
+        "FORMATTED_STRING"
+       ]
+      }
+     },
+     {
+      "name": "spreadsheetId",
+      "type": "text",
+      "label": "Spreadsheet ID",
+      "required": true
+     },
+     {
+      "mode": "edit",
+      "name": "sheetId",
+      "type": "select",
+      "label": "Sheet Name",
+      "required": true
+     }
+    ],
+    "interface": [
+     {
+      "name": "__IMTLENGTH__",
+      "type": "uinteger",
+      "label": "Total number of bundles"
+     },
+     {
+      "name": "__IMTINDEX__",
+      "type": "uinteger",
+      "label": "Bundle order position"
+     },
+     {
+      "name": "__ROW_NUMBER__",
+      "type": "number",
+      "label": "Row number"
+     },
+     {
+      "name": "__SPREADSHEET_ID__",
+      "type": "text",
+      "label": "Spreadsheet ID"
+     },
+     {
+      "name": "__SHEET__",
+      "type": "text",
+      "label": "Sheet"
+     },
+     {
+      "name": "0",
+      "type": "text",
+      "label": "G"
+     }
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "module": "google-sheets:getSheetContent",
+   "version": 2,
+   "parameters": {
+    "__IMTCONN__": null
+   },
+   "mapper": {
+    "range": "G3",
+    "select": "fromAll",
+    "sheetId": "Stats",
+    "spreadsheetId": "CHOOSE_YOUR_OWN",
+    "includesHeaders": false,
+    "valueRenderOption": "FORMATTED_VALUE",
+    "dateTimeRenderOption": "FORMATTED_STRING"
+   },
+   "metadata": {
+    "designer": {
+     "x": 600,
+     "y": 0
+    },
+    "setupValidation": {
+     "result": {
+      "valid": true,
+      "fields": []
+     },
+     "version": 1,
+     "configuration": "383f2022dfc63932"
+    },
+    "restore": {
+     "expect": {
+      "select": {
+       "label": "Select from all"
+      },
+      "sheetId": {
+       "mode": "chose",
+       "label": "Stats"
+      },
+      "spreadsheetId": {
+       "rpcSearch": {
+        "label": "Inquiry log",
+        "value": "REMOVED_ID"
+       }
+      },
+      "includesHeaders": {
+       "mode": "chose"
+      },
+      "valueRenderOption": {
+       "mode": "chose",
+       "label": "Formatted value"
+      },
+      "dateTimeRenderOption": {
+       "mode": "chose",
+       "label": "Formatted string"
+      }
+     },
+     "parameters": {
+      "__IMTCONN__": {
+       "data": {
+        "scoped": "true",
+        "connection": "google"
+       },
+       "label": "Choose your own connection"
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "__IMTCONN__",
+      "type": "account:google",
+      "label": "Connection",
+      "required": true
+     }
+    ],
+    "expect": [
+     {
+      "name": "select",
+      "type": "select",
+      "label": "Search Method",
+      "required": true,
+      "validate": {
+       "enum": [
+        "list",
+        "fromAll",
+        "map"
+       ]
+      }
+     },
+     {
+      "name": "range",
+      "type": "text",
+      "label": "Range",
+      "required": true
+     },
+     {
+      "name": "includesHeaders",
+      "type": "boolean",
+      "label": "Table contains headers",
+      "required": true
+     },
+     {
+      "name": "valueRenderOption",
+      "type": "select",
+      "label": "Value render option",
+      "validate": {
+       "enum": [
+        "FORMATTED_VALUE",
+        "UNFORMATTED_VALUE",
+        "FORMULA"
+       ]
+      }
+     },
+     {
+      "name": "dateTimeRenderOption",
+      "type": "select",
+      "label": "Date and time render option",
+      "validate": {
+       "enum": [
+        "SERIAL_NUMBER",
+        "FORMATTED_STRING"
+       ]
+      }
+     },
+     {
+      "name": "spreadsheetId",
+      "type": "text",
+      "label": "Spreadsheet ID",
+      "required": true
+     },
+     {
+      "mode": "edit",
+      "name": "sheetId",
+      "type": "select",
+      "label": "Sheet Name",
+      "required": true
+     }
+    ],
+    "interface": [
+     {
+      "name": "__IMTLENGTH__",
+      "type": "uinteger",
+      "label": "Total number of bundles"
+     },
+     {
+      "name": "__IMTINDEX__",
+      "type": "uinteger",
+      "label": "Bundle order position"
+     },
+     {
+      "name": "__ROW_NUMBER__",
+      "type": "number",
+      "label": "Row number"
+     },
+     {
+      "name": "__SPREADSHEET_ID__",
+      "type": "text",
+      "label": "Spreadsheet ID"
+     },
+     {
+      "name": "__SHEET__",
+      "type": "text",
+      "label": "Sheet"
+     },
+     {
+      "name": "0",
+      "type": "text",
+      "label": "G"
+     }
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "module": "google-sheets:getSheetContent",
+   "version": 2,
+   "parameters": {
+    "__IMTCONN__": null
+   },
+   "mapper": {
+    "range": "G4",
+    "select": "fromAll",
+    "sheetId": "Stats",
+    "spreadsheetId": "CHOOSE_YOUR_OWN",
+    "includesHeaders": false,
+    "valueRenderOption": "FORMATTED_VALUE",
+    "dateTimeRenderOption": "FORMATTED_STRING"
+   },
+   "metadata": {
+    "designer": {
+     "x": 900,
+     "y": 0
+    },
+    "setupValidation": {
+     "result": {
+      "valid": true,
+      "fields": []
+     },
+     "version": 1,
+     "configuration": "d424bb2c0a288fef"
+    },
+    "restore": {
+     "expect": {
+      "select": {
+       "label": "Select from all"
+      },
+      "sheetId": {
+       "mode": "chose",
+       "label": "Stats"
+      },
+      "spreadsheetId": {
+       "rpcSearch": {
+        "label": "Inquiry log",
+        "value": "REMOVED_ID"
+       }
+      },
+      "includesHeaders": {
+       "mode": "chose"
+      },
+      "valueRenderOption": {
+       "mode": "chose",
+       "label": "Formatted value"
+      },
+      "dateTimeRenderOption": {
+       "mode": "chose",
+       "label": "Formatted string"
+      }
+     },
+     "parameters": {
+      "__IMTCONN__": {
+       "data": {
+        "scoped": "true",
+        "connection": "google"
+       },
+       "label": "Choose your own connection"
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "__IMTCONN__",
+      "type": "account:google",
+      "label": "Connection",
+      "required": true
+     }
+    ],
+    "expect": [
+     {
+      "name": "select",
+      "type": "select",
+      "label": "Search Method",
+      "required": true,
+      "validate": {
+       "enum": [
+        "list",
+        "fromAll",
+        "map"
+       ]
+      }
+     },
+     {
+      "name": "range",
+      "type": "text",
+      "label": "Range",
+      "required": true
+     },
+     {
+      "name": "includesHeaders",
+      "type": "boolean",
+      "label": "Table contains headers",
+      "required": true
+     },
+     {
+      "name": "valueRenderOption",
+      "type": "select",
+      "label": "Value render option",
+      "validate": {
+       "enum": [
+        "FORMATTED_VALUE",
+        "UNFORMATTED_VALUE",
+        "FORMULA"
+       ]
+      }
+     },
+     {
+      "name": "dateTimeRenderOption",
+      "type": "select",
+      "label": "Date and time render option",
+      "validate": {
+       "enum": [
+        "SERIAL_NUMBER",
+        "FORMATTED_STRING"
+       ]
+      }
+     },
+     {
+      "name": "spreadsheetId",
+      "type": "text",
+      "label": "Spreadsheet ID",
+      "required": true
+     },
+     {
+      "mode": "edit",
+      "name": "sheetId",
+      "type": "select",
+      "label": "Sheet Name",
+      "required": true
+     }
+    ],
+    "interface": [
+     {
+      "name": "__IMTLENGTH__",
+      "type": "uinteger",
+      "label": "Total number of bundles"
+     },
+     {
+      "name": "__IMTINDEX__",
+      "type": "uinteger",
+      "label": "Bundle order position"
+     },
+     {
+      "name": "__ROW_NUMBER__",
+      "type": "number",
+      "label": "Row number"
+     },
+     {
+      "name": "__SPREADSHEET_ID__",
+      "type": "text",
+      "label": "Spreadsheet ID"
+     },
+     {
+      "name": "__SHEET__",
+      "type": "text",
+      "label": "Sheet"
+     },
+     {
+      "name": "0",
+      "type": "text",
+      "label": "G"
+     }
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "module": "google-sheets:getSheetContent",
+   "version": 2,
+   "parameters": {
+    "__IMTCONN__": null
+   },
+   "mapper": {
+    "range": "G5",
+    "select": "fromAll",
+    "sheetId": "Stats",
+    "spreadsheetId": "CHOOSE_YOUR_OWN",
+    "includesHeaders": false,
+    "valueRenderOption": "FORMATTED_VALUE",
+    "dateTimeRenderOption": "FORMATTED_STRING"
+   },
+   "metadata": {
+    "designer": {
+     "x": 1200,
+     "y": 0
+    },
+    "setupValidation": {
+     "result": {
+      "valid": true,
+      "fields": []
+     },
+     "version": 1,
+     "configuration": "b870f3fc0df2b2d4"
+    },
+    "restore": {
+     "expect": {
+      "select": {
+       "label": "Select from all"
+      },
+      "sheetId": {
+       "mode": "chose",
+       "label": "Stats"
+      },
+      "spreadsheetId": {
+       "rpcSearch": {
+        "label": "Inquiry log",
+        "value": "REMOVED_ID"
+       }
+      },
+      "includesHeaders": {
+       "mode": "chose"
+      },
+      "valueRenderOption": {
+       "mode": "chose",
+       "label": "Formatted value"
+      },
+      "dateTimeRenderOption": {
+       "mode": "chose",
+       "label": "Formatted string"
+      }
+     },
+     "parameters": {
+      "__IMTCONN__": {
+       "data": {
+        "scoped": "true",
+        "connection": "google"
+       },
+       "label": "Choose your own connection"
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "__IMTCONN__",
+      "type": "account:google",
+      "label": "Connection",
+      "required": true
+     }
+    ],
+    "expect": [
+     {
+      "name": "select",
+      "type": "select",
+      "label": "Search Method",
+      "required": true,
+      "validate": {
+       "enum": [
+        "list",
+        "fromAll",
+        "map"
+       ]
+      }
+     },
+     {
+      "name": "range",
+      "type": "text",
+      "label": "Range",
+      "required": true
+     },
+     {
+      "name": "includesHeaders",
+      "type": "boolean",
+      "label": "Table contains headers",
+      "required": true
+     },
+     {
+      "name": "valueRenderOption",
+      "type": "select",
+      "label": "Value render option",
+      "validate": {
+       "enum": [
+        "FORMATTED_VALUE",
+        "UNFORMATTED_VALUE",
+        "FORMULA"
+       ]
+      }
+     },
+     {
+      "name": "dateTimeRenderOption",
+      "type": "select",
+      "label": "Date and time render option",
+      "validate": {
+       "enum": [
+        "SERIAL_NUMBER",
+        "FORMATTED_STRING"
+       ]
+      }
+     },
+     {
+      "name": "spreadsheetId",
+      "type": "text",
+      "label": "Spreadsheet ID",
+      "required": true
+     },
+     {
+      "mode": "edit",
+      "name": "sheetId",
+      "type": "select",
+      "label": "Sheet Name",
+      "required": true
+     }
+    ],
+    "interface": [
+     {
+      "name": "__IMTLENGTH__",
+      "type": "uinteger",
+      "label": "Total number of bundles"
+     },
+     {
+      "name": "__IMTINDEX__",
+      "type": "uinteger",
+      "label": "Bundle order position"
+     },
+     {
+      "name": "__ROW_NUMBER__",
+      "type": "number",
+      "label": "Row number"
+     },
+     {
+      "name": "__SPREADSHEET_ID__",
+      "type": "text",
+      "label": "Spreadsheet ID"
+     },
+     {
+      "name": "__SHEET__",
+      "type": "text",
+      "label": "Sheet"
+     },
+     {
+      "name": "0",
+      "type": "text",
+      "label": "G"
+     }
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "module": "google-sheets:getSheetContent",
+   "version": 2,
+   "parameters": {
+    "__IMTCONN__": null
+   },
+   "mapper": {
+    "range": "G6",
+    "select": "fromAll",
+    "sheetId": "Stats",
+    "spreadsheetId": "CHOOSE_YOUR_OWN",
+    "includesHeaders": false,
+    "valueRenderOption": "FORMATTED_VALUE",
+    "dateTimeRenderOption": "FORMATTED_STRING"
+   },
+   "metadata": {
+    "designer": {
+     "x": 1500,
+     "y": 0
+    },
+    "setupValidation": {
+     "result": {
+      "valid": true,
+      "fields": []
+     },
+     "version": 1,
+     "configuration": "62fced00e4474479"
+    },
+    "restore": {
+     "expect": {
+      "select": {
+       "label": "Select from all"
+      },
+      "sheetId": {
+       "mode": "chose",
+       "label": "Stats"
+      },
+      "spreadsheetId": {
+       "rpcSearch": {
+        "label": "Inquiry log",
+        "value": "REMOVED_ID"
+       }
+      },
+      "includesHeaders": {
+       "mode": "chose"
+      },
+      "valueRenderOption": {
+       "mode": "chose",
+       "label": "Formatted value"
+      },
+      "dateTimeRenderOption": {
+       "mode": "chose",
+       "label": "Formatted string"
+      }
+     },
+     "parameters": {
+      "__IMTCONN__": {
+       "data": {
+        "scoped": "true",
+        "connection": "google"
+       },
+       "label": "Choose your own connection"
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "__IMTCONN__",
+      "type": "account:google",
+      "label": "Connection",
+      "required": true
+     }
+    ],
+    "expect": [
+     {
+      "name": "select",
+      "type": "select",
+      "label": "Search Method",
+      "required": true,
+      "validate": {
+       "enum": [
+        "list",
+        "fromAll",
+        "map"
+       ]
+      }
+     },
+     {
+      "name": "range",
+      "type": "text",
+      "label": "Range",
+      "required": true
+     },
+     {
+      "name": "includesHeaders",
+      "type": "boolean",
+      "label": "Table contains headers",
+      "required": true
+     },
+     {
+      "name": "valueRenderOption",
+      "type": "select",
+      "label": "Value render option",
+      "validate": {
+       "enum": [
+        "FORMATTED_VALUE",
+        "UNFORMATTED_VALUE",
+        "FORMULA"
+       ]
+      }
+     },
+     {
+      "name": "dateTimeRenderOption",
+      "type": "select",
+      "label": "Date and time render option",
+      "validate": {
+       "enum": [
+        "SERIAL_NUMBER",
+        "FORMATTED_STRING"
+       ]
+      }
+     },
+     {
+      "name": "spreadsheetId",
+      "type": "text",
+      "label": "Spreadsheet ID",
+      "required": true
+     },
+     {
+      "mode": "edit",
+      "name": "sheetId",
+      "type": "select",
+      "label": "Sheet Name",
+      "required": true
+     }
+    ],
+    "interface": [
+     {
+      "name": "__IMTLENGTH__",
+      "type": "uinteger",
+      "label": "Total number of bundles"
+     },
+     {
+      "name": "__IMTINDEX__",
+      "type": "uinteger",
+      "label": "Bundle order position"
+     },
+     {
+      "name": "__ROW_NUMBER__",
+      "type": "number",
+      "label": "Row number"
+     },
+     {
+      "name": "__SPREADSHEET_ID__",
+      "type": "text",
+      "label": "Spreadsheet ID"
+     },
+     {
+      "name": "__SHEET__",
+      "type": "text",
+      "label": "Sheet"
+     },
+     {
+      "name": "0",
+      "type": "text",
+      "label": "G"
+     }
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "module": "google-email:sendAnEmail",
+   "version": 4,
+   "parameters": {
+    "__IMTCONN__": null
+   },
+   "mapper": {
+    "to": [
+     "venue@example.com"
+    ],
+    "content": "Hi [owner],\n\nHere is the Harbor Room inquiry summary for the last 7 days:\n\n- Inquiries this week: {{1.`0`}}\n- Median minutes to reply: {{10.`0`}}\n- Tours booked this week: {{11.`0`}}\n- Drafts waiting: {{12.`0`}}\n- Lost this week: {{13.`0`}}\n\nThe Harbor Room Venue Inquiry Assistant",
+    "subject": "Weekly venue inquiry summary",
+    "bodyType": "rawHtml"
+   },
+   "metadata": {
+    "designer": {
+     "x": 1800,
+     "y": 0
+    },
+    "setupValidation": {
+     "result": {
+      "valid": true,
+      "fields": []
+     },
+     "version": 1,
+     "configuration": "b24de3b9e0049d75"
+    },
+    "restore": {
+     "expect": {
+      "cc": {
+       "mode": "chose"
+      },
+      "to": {
+       "mode": "chose",
+       "items": [
+        null
+       ]
+      },
+      "bcc": {
+       "mode": "chose"
+      },
+      "from": {
+       "mode": "chose"
+      },
+      "bodyType": {
+       "label": "Raw HTML"
+      },
+      "attachments": {
+       "mode": "chose"
+      },
+      "emailHeaders": {
+       "mode": "chose"
+      }
+     },
+     "parameters": {
+      "__IMTCONN__": {
+       "data": {
+        "scoped": "true",
+        "connection": "google-email"
+       },
+       "label": "Choose your own connection"
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "__IMTCONN__",
+      "type": "account:google-email",
+      "label": "Connection",
+      "required": true
+     }
+    ],
+    "expect": [
+     {
+      "name": "to",
+      "spec": {
+       "name": "value",
+       "type": "email",
+       "label": "Recipient email address",
+       "required": true,
+       "validate": true
+      },
+      "type": "array",
+      "label": "To",
+      "required": true
+     },
+     {
+      "name": "subject",
+      "type": "text",
+      "label": "Subject"
+     },
+     {
+      "name": "bodyType",
+      "type": "select",
+      "label": "Body type",
+      "required": true,
+      "validate": {
+       "enum": [
+        "rawHtml",
+        "collection"
+       ]
+      }
+     },
+     {
+      "name": "attachments",
+      "spec": {
+       "name": "value",
+       "spec": [
+        {
+         "name": "filename",
+         "type": "filename",
+         "label": "File name",
+         "required": true,
+         "semantic": "file:name"
+        },
+        {
+         "name": "data",
+         "type": "buffer",
+         "label": "Data",
+         "required": true,
+         "semantic": "file:data"
+        }
+       ],
+       "type": "collection",
+       "label": "Attachment"
+      },
+      "type": "array",
+      "label": "Attachments"
+     },
+     {
+      "name": "from",
+      "type": "select",
+      "label": "From"
+     },
+     {
+      "name": "cc",
+      "spec": {
+       "name": "value",
+       "type": "email",
+       "label": "Recipient email address"
+      },
+      "type": "array",
+      "label": "CC recipients"
+     },
+     {
+      "name": "bcc",
+      "spec": {
+       "name": "value",
+       "type": "email",
+       "label": "Recipient email address"
+      },
+      "type": "array",
+      "label": "BCC recipients"
+     },
+     {
+      "name": "emailHeaders",
+      "spec": {
+       "name": "value",
+       "spec": [
+        {
+         "name": "key",
+         "type": "text",
+         "label": "Key",
+         "required": true
+        },
+        {
+         "name": "value",
+         "type": "text",
+         "label": "Value"
+        }
+       ],
+       "type": "collection",
+       "label": "Email header"
+      },
+      "type": "array",
+      "label": "Additional email headers"
+     },
+     {
+      "name": "content",
+      "type": "text",
+      "label": "Content"
+     }
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "module": "placeholder:Placeholder",
+   "metadata": {
+    "designer": {
+     "x": 2100,
+     "y": 0
+    }
+   }
+  }
+ ],
+ "metadata": {
+  "instant": false,
+  "version": 1,
+  "scenario": {
+   "roundtrips": 1,
+   "maxErrors": 3,
+   "autoCommit": true,
+   "autoCommitTriggerLast": true,
+   "sequential": false,
+   "slots": null,
+   "confidential": false,
+   "dataloss": false,
+   "dlq": false,
+   "freshVariables": false
+  },
+  "designer": {
+   "orphans": []
+  },
+  "zone": "us2.make.com",
+  "notes": []
+ }
+}

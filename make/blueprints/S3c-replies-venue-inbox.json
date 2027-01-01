@@ -1,0 +1,7330 @@
+{
+ "name": "S3c - Guest replies (venue inbox)",
+ "flow": [
+  {
+   "id": 1,
+   "module": "google-email:triggerWatchNewEmails",
+   "version": 4,
+   "parameters": {
+    "q": "label:inquiries -from:me -category:promotions -category:social {subject:Re: subject:\"Delivery Status Notification\"}",
+    "limit": 5,
+    "format": "full",
+    "markSeen": false,
+    "filterType": "gmailSearch",
+    "__IMTCONN__": null
+   },
+   "mapper": {},
+   "metadata": {
+    "designer": {
+     "x": 0,
+     "y": 0
+    },
+    "setupValidation": {
+     "result": {
+      "valid": true,
+      "fields": []
+     },
+     "version": 1,
+     "configuration": "2b004f18fe6be2dc"
+    },
+    "restore": {
+     "parameters": {
+      "format": {
+       "label": "Full content"
+      },
+      "filterType": {
+       "label": "Gmail filter"
+      },
+      "__IMTCONN__": {
+       "data": {
+        "scoped": "true",
+        "connection": "google-email"
+       },
+       "label": "Choose your own connection"
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "__IMTCONN__",
+      "type": "account:google-email",
+      "label": "Connection",
+      "required": true
+     },
+     {
+      "name": "filterType",
+      "type": "select",
+      "label": "Filter type",
+      "required": true,
+      "validate": {
+       "enum": [
+        "simpleSearch",
+        "gmailSearch"
+       ]
+      }
+     },
+     {
+      "name": "format",
+      "type": "select",
+      "label": "Content format",
+      "required": true,
+      "validate": {
+       "enum": [
+        "full",
+        "raw",
+        "metadata",
+        "minimal"
+       ]
+      }
+     },
+     {
+      "name": "q",
+      "type": "text",
+      "label": "Query"
+     },
+     {
+      "name": "markSeen",
+      "type": "boolean",
+      "label": "Mark email message(s) as read when fetched"
+     },
+     {
+      "name": "limit",
+      "type": "uinteger",
+      "label": "Limit",
+      "required": true,
+      "validate": {
+       "max": 500
+      }
+     }
+    ],
+    "interface": [
+     {
+      "name": "id",
+      "type": "text",
+      "label": "Message ID"
+     },
+     {
+      "name": "threadId",
+      "type": "text",
+      "label": "Thread ID"
+     },
+     {
+      "name": "internalDate",
+      "type": "date",
+      "label": "Date"
+     },
+     {
+      "name": "subject",
+      "type": "text",
+      "label": "Subject",
+      "condition": true
+     },
+     {
+      "name": "fromName",
+      "type": "text",
+      "label": "From (name)",
+      "condition": true
+     },
+     {
+      "name": "fromEmail",
+      "type": "text",
+      "label": "From (email)",
+      "condition": true
+     },
+     {
+      "name": "to",
+      "spec": {
+       "spec": [
+        {
+         "name": "name",
+         "type": "text",
+         "label": "Name"
+        },
+        {
+         "name": "email",
+         "type": "text",
+         "label": "Email"
+        }
+       ],
+       "type": "collection"
+      },
+      "type": "array",
+      "label": "To",
+      "condition": true
+     },
+     {
+      "name": "cc",
+      "spec": [
+       {
+        "name": "email",
+        "type": "email",
+        "label": "Email"
+       },
+       {
+        "name": "name",
+        "type": "text",
+        "label": "Name"
+       }
+      ],
+      "type": "array",
+      "label": "CC",
+      "condition": true
+     },
+     {
+      "name": "bcc",
+      "spec": [
+       {
+        "name": "email",
+        "type": "email",
+        "label": "Email"
+       },
+       {
+        "name": "name",
+        "type": "text",
+        "label": "Name"
+       }
+      ],
+      "type": "array",
+      "label": "BCC",
+      "condition": true
+     },
+     {
+      "name": "snippet",
+      "type": "text",
+      "label": "Snippet"
+     },
+     {
+      "name": "fullTextBody",
+      "type": "text",
+      "label": "Full text body",
+      "condition": true
+     },
+     {
+      "name": "htmlBody",
+      "type": "text",
+      "label": "HTML body",
+      "condition": true
+     },
+     {
+      "name": "hasAttachment",
+      "type": "boolean",
+      "label": "Has attachment",
+      "condition": true
+     },
+     {
+      "name": "hasMedia",
+      "type": "boolean",
+      "label": "Has media",
+      "condition": true
+     },
+     {
+      "name": "sysFolders",
+      "spec": [
+       {
+        "name": "id",
+        "type": "text",
+        "label": "System folder ID"
+       },
+       {
+        "name": "name",
+        "type": "text",
+        "label": "System folder name"
+       }
+      ],
+      "type": "array",
+      "label": "System folders"
+     },
+     {
+      "name": "categoryFolders",
+      "spec": [
+       {
+        "name": "id",
+        "type": "text",
+        "label": "Category folder ID"
+       },
+       {
+        "name": "name",
+        "type": "text",
+        "label": "Category folder name"
+       }
+      ],
+      "type": "array",
+      "label": "Category folders"
+     },
+     {
+      "name": "userLabelFolders",
+      "spec": [
+       {
+        "name": "id",
+        "type": "text",
+        "label": "User label folder ID"
+       },
+       {
+        "name": "name",
+        "type": "text",
+        "label": "User label folder name"
+       }
+      ],
+      "type": "array",
+      "label": "User label folders"
+     },
+     {
+      "name": "labelIds",
+      "spec": {
+       "type": "text"
+      },
+      "type": "array",
+      "label": "Message folder IDs"
+     },
+     {
+      "name": "headers",
+      "spec": [
+       {
+        "name": "Delivered-To",
+        "type": "text",
+        "label": "Delivered-To"
+       },
+       {
+        "name": "Received",
+        "type": "text",
+        "label": "Received"
+       },
+       {
+        "name": "Date",
+        "type": "text",
+        "label": "Date (header)"
+       },
+       {
+        "name": "X-Original-Sender",
+        "type": "text"
+       },
+       {
+        "name": "Reply-To",
+        "type": "text"
+       },
+       {
+        "name": "Subject",
+        "type": "text",
+        "label": "Subject"
+       },
+       {
+        "name": "From",
+        "type": "text",
+        "label": "From"
+       },
+       {
+        "name": "To",
+        "type": "text",
+        "label": "To"
+       },
+       {
+        "name": "Message-ID",
+        "type": "text",
+        "label": "Message-ID"
+       },
+       {
+        "name": "In-Reply-To",
+        "type": "text",
+        "label": "In-Reply-To"
+       }
+      ],
+      "type": "collection",
+      "label": "Headers",
+      "condition": true
+     },
+     {
+      "name": "sizeEstimate",
+      "type": "number",
+      "label": "Size estimate"
+     },
+     {
+      "name": "historyId",
+      "type": "text",
+      "label": "History ID"
+     }
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "module": "builtin:BasicRouter",
+   "version": 1,
+   "parameters": {
+    "else": 9
+   },
+   "filter": null,
+   "mapper": null,
+   "metadata": {
+    "designer": {
+     "x": 300,
+     "y": 0
+    }
+   },
+   "routes": [
+    {
+     "flow": [
+      {
+       "id": 11,
+       "module": "util:SetVariable2",
+       "version": 1,
+       "parameters": {},
+       "filter": {
+        "name": "Own address",
+        "conditions": [
+         [
+          {
+           "a": "{{1.fromEmail}}",
+           "b": "bookings@example.com",
+           "o": "text:contain"
+          }
+         ],
+         [
+          {
+           "a": "{{1.fromEmail}}",
+           "b": "venue@example.com",
+           "o": "text:contain"
+          }
+         ]
+        ]
+       },
+       "mapper": {
+        "name": "own_address_swallow",
+        "value": "ignored"
+       },
+       "metadata": {
+        "designer": {
+         "x": 600,
+         "y": -1350
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "fc3d4c47b1375ae1"
+        },
+        "restore": {},
+        "expect": [
+         {
+          "name": "name",
+          "type": "text",
+          "label": "Variable name",
+          "required": true
+         },
+         {
+          "name": "value",
+          "type": "any",
+          "label": "Variable value"
+         }
+        ],
+        "interface": [
+         {
+          "name": "own_address_swallow",
+          "type": "any",
+          "label": "own_address_swallow"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "flow": [
+      {
+       "id": 8,
+       "module": "regexp:Parser",
+       "version": 1,
+       "parameters": {
+        "global": false,
+        "pattern": "Organizer\\s+bookings@example\\.com[\\s\\S]*?([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})",
+        "multiline": false,
+        "sensitive": true,
+        "singleline": false,
+        "continueWhenNoRes": false
+       },
+       "filter": {
+        "name": "Cal.com booking",
+        "conditions": [
+         [
+          {
+           "a": "{{1.fromEmail}}",
+           "b": "cal.com",
+           "o": "text:contain"
+          },
+          {
+           "a": "{{1.subject}}",
+           "b": "Event Tour between",
+           "o": "text:contain"
+          },
+          {
+           "a": "{{1.subject}}",
+           "b": "Reminder",
+           "o": "text:notcontain"
+          },
+          {
+           "a": "{{1.fullTextBody}}",
+           "b": "has been scheduled",
+           "o": "text:contain"
+          }
+         ]
+        ]
+       },
+       "mapper": {
+        "text": "{{1.fullTextBody}}"
+       },
+       "metadata": {
+        "designer": {
+         "x": 600,
+         "y": -1050
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "3badbca849ef9760"
+        },
+        "restore": {},
+        "parameters": [
+         {
+          "name": "pattern",
+          "type": "text",
+          "label": "Pattern",
+          "required": true
+         },
+         {
+          "name": "global",
+          "type": "boolean",
+          "label": "Global match",
+          "required": true
+         },
+         {
+          "name": "sensitive",
+          "type": "boolean",
+          "label": "Case sensitive",
+          "required": true
+         },
+         {
+          "name": "multiline",
+          "type": "boolean",
+          "label": "Multiline",
+          "required": true
+         },
+         {
+          "name": "singleline",
+          "type": "boolean",
+          "label": "Singleline",
+          "required": true
+         },
+         {
+          "name": "continueWhenNoRes",
+          "type": "boolean",
+          "label": "Continue the execution of the route even if the module finds no matches",
+          "required": true
+         }
+        ],
+        "expect": [
+         {
+          "name": "text",
+          "type": "text",
+          "label": "Text"
+         }
+        ],
+        "interface": [
+         {
+          "name": "$1",
+          "type": "text",
+          "label": "$1"
+         }
+        ]
+       }
+      },
+      {
+       "id": 9,
+       "module": "google-sheets:filterRows",
+       "version": 2,
+       "parameters": {
+        "__IMTCONN__": null
+       },
+       "mapper": {
+        "from": "share",
+        "filter": [
+         [
+          {
+           "a": "E",
+           "b": "{{lower(8.`$1`)}}",
+           "o": "text:equal"
+          }
+         ]
+        ],
+        "sheetId": "Inquiries",
+        "sortOrder": "asc",
+        "spreadsheetId": "CHOOSE_YOUR_OWN",
+        "tableFirstRow": "A1:CZ1",
+        "includesHeaders": true,
+        "valueRenderOption": "FORMATTED_VALUE",
+        "dateTimeRenderOption": "FORMATTED_STRING"
+       },
+       "metadata": {
+        "designer": {
+         "x": 900,
+         "y": 150
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "c2a7f856fb21ab63"
+        },
+        "restore": {
+         "expect": {
+          "from": {
+           "label": "Select from all"
+          },
+          "orderBy": {
+           "mode": "chose"
+          },
+          "sheetId": {
+           "mode": "chose",
+           "label": "Inquiries"
+          },
+          "sortOrder": {
+           "mode": "chose",
+           "label": "Ascending"
+          },
+          "tableFirstRow": {
+           "label": "A-CZ"
+          },
+          "includesHeaders": {
+           "mode": "chose",
+           "label": "Yes"
+          },
+          "valueRenderOption": {
+           "mode": "chose",
+           "label": "Formatted value"
+          },
+          "dateTimeRenderOption": {
+           "mode": "chose",
+           "label": "Formatted string"
+          }
+         },
+         "parameters": {
+          "__IMTCONN__": {
+           "data": {
+            "scoped": "true",
+            "connection": "google"
+           },
+           "label": "Choose your own connection"
+          }
+         }
+        },
+        "parameters": [
+         {
+          "name": "__IMTCONN__",
+          "type": "account:google",
+          "label": "Connection",
+          "required": true
+         }
+        ],
+        "expect": [
+         {
+          "name": "from",
+          "type": "select",
+          "label": "Search Method",
+          "required": true,
+          "validate": {
+           "enum": [
+            "drive",
+            "share"
+           ]
+          }
+         },
+         {
+          "name": "valueRenderOption",
+          "type": "select",
+          "label": "Value render option",
+          "validate": {
+           "enum": [
+            "FORMATTED_VALUE",
+            "UNFORMATTED_VALUE",
+            "FORMULA"
+           ]
+          }
+         },
+         {
+          "name": "dateTimeRenderOption",
+          "type": "select",
+          "label": "Date and time render option",
+          "validate": {
+           "enum": [
+            "SERIAL_NUMBER",
+            "FORMATTED_STRING"
+           ]
+          }
+         },
+         {
+          "name": "limit",
+          "type": "uinteger",
+          "label": "Limit"
+         },
+         {
+          "name": "spreadsheetId",
+          "type": "text",
+          "label": "Spreadsheet ID",
+          "required": true
+         },
+         {
+          "name": "sheetId",
+          "type": "select",
+          "label": "Sheet Name",
+          "required": true
+         },
+         {
+          "name": "includesHeaders",
+          "type": "select",
+          "label": "Table contains headers",
+          "required": true,
+          "validate": {
+           "enum": [
+            true,
+            false
+           ]
+          }
+         },
+         {
+          "name": "tableFirstRow",
+          "type": "select",
+          "label": "Column range",
+          "required": true,
+          "validate": {
+           "enum": [
+            "A1:Z1",
+            "A1:BZ1",
+            "A1:CZ1",
+            "A1:DZ1",
+            "A1:MZ1",
+            "A1:ZZ1",
+            "A1:AZZ1",
+            "A1:BZZ1",
+            "A1:CZZ1",
+            "A1:DZZ1",
+            "A1:MZZ1",
+            "A1:ZZZ1"
+           ]
+          }
+         },
+         {
+          "name": "filter",
+          "type": "filter",
+          "label": "Filter",
+          "options": "rpc://google-sheets/2/rpcGetFilterKeys?includesHeaders=true"
+         },
+         {
+          "name": "orderBy",
+          "type": "select",
+          "label": "Order by"
+         },
+         {
+          "name": "sortOrder",
+          "type": "select",
+          "label": "Sort order",
+          "validate": {
+           "enum": [
+            "asc",
+            "desc"
+           ]
+          }
+         }
+        ],
+        "interface": [
+         {
+          "name": "__ROW_NUMBER__",
+          "type": "number",
+          "label": "Row number"
+         },
+         {
+          "name": "__SPREADSHEET_ID__",
+          "type": "text",
+          "label": "Spreadsheet ID"
+         },
+         {
+          "name": "__SHEET__",
+          "type": "text",
+          "label": "Sheet"
+         },
+         {
+          "name": "0",
+          "type": "text",
+          "label": "Inquiry ID (A)"
+         },
+         {
+          "name": "1",
+          "type": "text",
+          "label": "Time received (B)"
+         },
+         {
+          "name": "2",
+          "type": "text",
+          "label": "Source (C)"
+         },
+         {
+          "name": "3",
+          "type": "text",
+          "label": "Name (D)"
+         },
+         {
+          "name": "4",
+          "type": "text",
+          "label": "Email (E)"
+         },
+         {
+          "name": "5",
+          "type": "text",
+          "label": "Event date (F)"
+         },
+         {
+          "name": "6",
+          "type": "text",
+          "label": "Day of week (G)"
+         },
+         {
+          "name": "7",
+          "type": "text",
+          "label": "Guests (H)"
+         },
+         {
+          "name": "8",
+          "type": "text",
+          "label": "Budget (I)"
+         },
+         {
+          "name": "9",
+          "type": "text",
+          "label": "Occasion (J)"
+         },
+         {
+          "name": "10",
+          "type": "text",
+          "label": "Message (K)"
+         },
+         {
+          "name": "11",
+          "type": "text",
+          "label": "Risk (L)"
+         },
+         {
+          "name": "12",
+          "type": "text",
+          "label": "Risk reasons (M)"
+         },
+         {
+          "name": "13",
+          "type": "text",
+          "label": "Reply subject (N)"
+         },
+         {
+          "name": "14",
+          "type": "text",
+          "label": "Reply (O)"
+         },
+         {
+          "name": "15",
+          "type": "text",
+          "label": "Reply type (P)"
+         },
+         {
+          "name": "16",
+          "type": "text",
+          "label": "Time replied (Q)"
+         },
+         {
+          "name": "17",
+          "type": "text",
+          "label": "Status (R)"
+         },
+         {
+          "name": "18",
+          "type": "text",
+          "label": "Follow-ups sent (S)"
+         },
+         {
+          "name": "19",
+          "type": "text",
+          "label": "Next follow-up (T)"
+         },
+         {
+          "name": "20",
+          "type": "text",
+          "label": "Notes (U)"
+         },
+         {
+          "name": "21",
+          "type": "text",
+          "label": "Guest replied at (V)"
+         },
+         {
+          "name": "22",
+          "type": "text",
+          "label": "Tour booked at (W)"
+         },
+         {
+          "name": "23",
+          "type": "text",
+          "label": "Thread ID (X)"
+         },
+         {
+          "name": "24",
+          "type": "text",
+          "label": "(Y)"
+         },
+         {
+          "name": "25",
+          "type": "text",
+          "label": "(Z)"
+         },
+         {
+          "name": "26",
+          "type": "text",
+          "label": "(AA)"
+         },
+         {
+          "name": "27",
+          "type": "text",
+          "label": "(AB)"
+         },
+         {
+          "name": "28",
+          "type": "text",
+          "label": "(AC)"
+         },
+         {
+          "name": "29",
+          "type": "text",
+          "label": "(AD)"
+         },
+         {
+          "name": "30",
+          "type": "text",
+          "label": "(AE)"
+         },
+         {
+          "name": "31",
+          "type": "text",
+          "label": "(AF)"
+         },
+         {
+          "name": "32",
+          "type": "text",
+          "label": "(AG)"
+         },
+         {
+          "name": "33",
+          "type": "text",
+          "label": "(AH)"
+         },
+         {
+          "name": "34",
+          "type": "text",
+          "label": "(AI)"
+         },
+         {
+          "name": "35",
+          "type": "text",
+          "label": "(AJ)"
+         },
+         {
+          "name": "36",
+          "type": "text",
+          "label": "(AK)"
+         },
+         {
+          "name": "37",
+          "type": "text",
+          "label": "(AL)"
+         },
+         {
+          "name": "38",
+          "type": "text",
+          "label": "(AM)"
+         },
+         {
+          "name": "39",
+          "type": "text",
+          "label": "(AN)"
+         },
+         {
+          "name": "40",
+          "type": "text",
+          "label": "(AO)"
+         },
+         {
+          "name": "41",
+          "type": "text",
+          "label": "(AP)"
+         },
+         {
+          "name": "42",
+          "type": "text",
+          "label": "(AQ)"
+         },
+         {
+          "name": "43",
+          "type": "text",
+          "label": "(AR)"
+         },
+         {
+          "name": "44",
+          "type": "text",
+          "label": "(AS)"
+         },
+         {
+          "name": "45",
+          "type": "text",
+          "label": "(AT)"
+         },
+         {
+          "name": "46",
+          "type": "text",
+          "label": "(AU)"
+         },
+         {
+          "name": "47",
+          "type": "text",
+          "label": "(AV)"
+         },
+         {
+          "name": "48",
+          "type": "text",
+          "label": "(AW)"
+         },
+         {
+          "name": "49",
+          "type": "text",
+          "label": "(AX)"
+         },
+         {
+          "name": "50",
+          "type": "text",
+          "label": "(AY)"
+         },
+         {
+          "name": "51",
+          "type": "text",
+          "label": "(AZ)"
+         },
+         {
+          "name": "52",
+          "type": "text",
+          "label": "(BA)"
+         },
+         {
+          "name": "53",
+          "type": "text",
+          "label": "(BB)"
+         },
+         {
+          "name": "54",
+          "type": "text",
+          "label": "(BC)"
+         },
+         {
+          "name": "55",
+          "type": "text",
+          "label": "(BD)"
+         },
+         {
+          "name": "56",
+          "type": "text",
+          "label": "(BE)"
+         },
+         {
+          "name": "57",
+          "type": "text",
+          "label": "(BF)"
+         },
+         {
+          "name": "58",
+          "type": "text",
+          "label": "(BG)"
+         },
+         {
+          "name": "59",
+          "type": "text",
+          "label": "(BH)"
+         },
+         {
+          "name": "60",
+          "type": "text",
+          "label": "(BI)"
+         },
+         {
+          "name": "61",
+          "type": "text",
+          "label": "(BJ)"
+         },
+         {
+          "name": "62",
+          "type": "text",
+          "label": "(BK)"
+         },
+         {
+          "name": "63",
+          "type": "text",
+          "label": "(BL)"
+         },
+         {
+          "name": "64",
+          "type": "text",
+          "label": "(BM)"
+         },
+         {
+          "name": "65",
+          "type": "text",
+          "label": "(BN)"
+         },
+         {
+          "name": "66",
+          "type": "text",
+          "label": "(BO)"
+         },
+         {
+          "name": "67",
+          "type": "text",
+          "label": "(BP)"
+         },
+         {
+          "name": "68",
+          "type": "text",
+          "label": "(BQ)"
+         },
+         {
+          "name": "69",
+          "type": "text",
+          "label": "(BR)"
+         },
+         {
+          "name": "70",
+          "type": "text",
+          "label": "(BS)"
+         },
+         {
+          "name": "71",
+          "type": "text",
+          "label": "(BT)"
+         },
+         {
+          "name": "72",
+          "type": "text",
+          "label": "(BU)"
+         },
+         {
+          "name": "73",
+          "type": "text",
+          "label": "(BV)"
+         },
+         {
+          "name": "74",
+          "type": "text",
+          "label": "(BW)"
+         },
+         {
+          "name": "75",
+          "type": "text",
+          "label": "(BX)"
+         },
+         {
+          "name": "76",
+          "type": "text",
+          "label": "(BY)"
+         },
+         {
+          "name": "77",
+          "type": "text",
+          "label": "(BZ)"
+         },
+         {
+          "name": "78",
+          "type": "text",
+          "label": "(CA)"
+         },
+         {
+          "name": "79",
+          "type": "text",
+          "label": "(CB)"
+         },
+         {
+          "name": "80",
+          "type": "text",
+          "label": "(CC)"
+         },
+         {
+          "name": "81",
+          "type": "text",
+          "label": "(CD)"
+         },
+         {
+          "name": "82",
+          "type": "text",
+          "label": "(CE)"
+         },
+         {
+          "name": "83",
+          "type": "text",
+          "label": "(CF)"
+         },
+         {
+          "name": "84",
+          "type": "text",
+          "label": "(CG)"
+         },
+         {
+          "name": "85",
+          "type": "text",
+          "label": "(CH)"
+         },
+         {
+          "name": "86",
+          "type": "text",
+          "label": "(CI)"
+         },
+         {
+          "name": "87",
+          "type": "text",
+          "label": "(CJ)"
+         },
+         {
+          "name": "88",
+          "type": "text",
+          "label": "(CK)"
+         },
+         {
+          "name": "89",
+          "type": "text",
+          "label": "(CL)"
+         },
+         {
+          "name": "90",
+          "type": "text",
+          "label": "(CM)"
+         },
+         {
+          "name": "91",
+          "type": "text",
+          "label": "(CN)"
+         },
+         {
+          "name": "92",
+          "type": "text",
+          "label": "(CO)"
+         },
+         {
+          "name": "93",
+          "type": "text",
+          "label": "(CP)"
+         },
+         {
+          "name": "94",
+          "type": "text",
+          "label": "(CQ)"
+         },
+         {
+          "name": "95",
+          "type": "text",
+          "label": "(CR)"
+         },
+         {
+          "name": "96",
+          "type": "text",
+          "label": "(CS)"
+         },
+         {
+          "name": "97",
+          "type": "text",
+          "label": "(CT)"
+         },
+         {
+          "name": "98",
+          "type": "text",
+          "label": "(CU)"
+         },
+         {
+          "name": "99",
+          "type": "text",
+          "label": "(CV)"
+         },
+         {
+          "name": "100",
+          "type": "text",
+          "label": "(CW)"
+         },
+         {
+          "name": "101",
+          "type": "text",
+          "label": "(CX)"
+         },
+         {
+          "name": "102",
+          "type": "text",
+          "label": "(CY)"
+         },
+         {
+          "name": "103",
+          "type": "text",
+          "label": "(CZ)"
+         }
+        ]
+       }
+      },
+      {
+       "id": 10,
+       "module": "google-sheets:updateRow",
+       "version": 2,
+       "parameters": {
+        "__IMTCONN__": null
+       },
+       "filter": {
+        "name": "Booking row found",
+        "conditions": [
+         [
+          {
+           "a": "{{9.`__ROW_NUMBER__`}}",
+           "o": "exist"
+          }
+         ]
+        ]
+       },
+       "mapper": {
+        "mode": "fromAll",
+        "values": {
+         "17": "Tour booked",
+         "22": "{{formatDate(now; \"YYYY-MM-DD HH:mm:ss\"; \"America/New_York\")}}"
+        },
+        "sheetId": "Inquiries",
+        "rowNumber": "{{9.`__ROW_NUMBER__`}}",
+        "spreadsheetId": "CHOOSE_YOUR_OWN",
+        "includesHeaders": true,
+        "useColumnHeaders": false,
+        "valueInputOption": "USER_ENTERED"
+       },
+       "metadata": {
+        "designer": {
+         "x": 1200,
+         "y": 150
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "e5477b371da496ec"
+        },
+        "restore": {
+         "expect": {
+          "mode": {
+           "label": "Select from all"
+          },
+          "values": {
+           "nested": {
+            "18": {
+             "collapsed": true
+            }
+           }
+          },
+          "sheetId": {
+           "mode": "chose",
+           "label": "Inquiries"
+          },
+          "includesHeaders": {
+           "label": "Yes"
+          },
+          "useColumnHeaders": {
+           "label": "No"
+          },
+          "valueInputOption": {
+           "mode": "chose",
+           "label": "User entered"
+          }
+         },
+         "parameters": {
+          "__IMTCONN__": {
+           "data": {
+            "scoped": "true",
+            "connection": "google"
+           },
+           "label": "Choose your own connection"
+          }
+         }
+        },
+        "parameters": [
+         {
+          "name": "__IMTCONN__",
+          "type": "account:google",
+          "label": "Connection",
+          "required": true
+         }
+        ],
+        "expect": [
+         {
+          "name": "mode",
+          "type": "select",
+          "label": "Search Method",
+          "required": true,
+          "validate": {
+           "enum": [
+            "select",
+            "fromAll",
+            "map"
+           ]
+          }
+         },
+         {
+          "name": "valueInputOption",
+          "type": "select",
+          "label": "Value input option",
+          "required": true,
+          "validate": {
+           "enum": [
+            "USER_ENTERED",
+            "RAW"
+           ]
+          }
+         },
+         {
+          "name": "spreadsheetId",
+          "type": "text",
+          "label": "Spreadsheet ID",
+          "required": true
+         },
+         {
+          "mode": "edit",
+          "name": "sheetId",
+          "type": "select",
+          "label": "Sheet Name",
+          "required": true
+         },
+         {
+          "name": "rowNumber",
+          "type": "uinteger",
+          "label": "Row number",
+          "required": true
+         },
+         {
+          "name": "includesHeaders",
+          "type": "select",
+          "label": "Table contains headers",
+          "required": true,
+          "validate": {
+           "enum": [
+            true,
+            false
+           ]
+          }
+         },
+         {
+          "name": "useColumnHeaders",
+          "type": "select",
+          "label": "Use column headers as IDs of the columns",
+          "required": true,
+          "validate": {
+           "enum": [
+            true,
+            false
+           ]
+          }
+         },
+         {
+          "name": "values",
+          "spec": [
+           {
+            "name": "0",
+            "type": "text",
+            "label": "Inquiry ID (A)"
+           },
+           {
+            "name": "1",
+            "type": "text",
+            "label": "Time received (B)"
+           },
+           {
+            "name": "2",
+            "type": "text",
+            "label": "Source (C)"
+           },
+           {
+            "name": "3",
+            "type": "text",
+            "label": "Name (D)"
+           },
+           {
+            "name": "4",
+            "type": "text",
+            "label": "Email (E)"
+           },
+           {
+            "name": "5",
+            "type": "text",
+            "label": "Event date (F)"
+           },
+           {
+            "name": "6",
+            "type": "text",
+            "label": "Day of week (G)"
+           },
+           {
+            "name": "7",
+            "type": "text",
+            "label": "Guests (H)"
+           },
+           {
+            "name": "8",
+            "type": "text",
+            "label": "Budget (I)"
+           },
+           {
+            "name": "9",
+            "type": "text",
+            "label": "Occasion (J)"
+           },
+           {
+            "name": "10",
+            "type": "text",
+            "label": "Message (K)"
+           },
+           {
+            "name": "11",
+            "type": "text",
+            "label": "Risk (L)"
+           },
+           {
+            "name": "12",
+            "type": "text",
+            "label": "Risk reasons (M)"
+           },
+           {
+            "name": "13",
+            "type": "text",
+            "label": "Reply subject (N)"
+           },
+           {
+            "name": "14",
+            "type": "text",
+            "label": "Reply (O)"
+           },
+           {
+            "name": "15",
+            "type": "text",
+            "label": "Reply type (P)"
+           },
+           {
+            "name": "16",
+            "type": "text",
+            "label": "Time replied (Q)"
+           },
+           {
+            "name": "17",
+            "type": "text",
+            "label": "Status (R)"
+           },
+           {
+            "name": "18",
+            "type": "text",
+            "label": "Follow-ups sent (S)"
+           },
+           {
+            "name": "19",
+            "type": "text",
+            "label": "Next follow-up (T)"
+           },
+           {
+            "name": "20",
+            "type": "text",
+            "label": "Notes (U)"
+           },
+           {
+            "name": "21",
+            "type": "text",
+            "label": "Guest replied at (V)"
+           },
+           {
+            "name": "22",
+            "type": "text",
+            "label": "Tour booked at (W)"
+           },
+           {
+            "name": "23",
+            "type": "text",
+            "label": "(X)"
+           },
+           {
+            "name": "24",
+            "type": "text",
+            "label": "(Y)"
+           },
+           {
+            "name": "25",
+            "type": "text",
+            "label": "(Z)"
+           }
+          ],
+          "type": "collection",
+          "label": "Values in columns",
+          "metadata": [
+           [
+            [
+             "Inquiry ID",
+             "Time received",
+             "Source",
+             "Name",
+             "Email",
+             "Event date",
+             "Day of week",
+             "Guests",
+             "Budget",
+             "Occasion",
+             "Message",
+             "Risk",
+             "Risk reasons",
+             "Reply subject",
+             "Reply",
+             "Reply type",
+             "Time replied",
+             "Status",
+             "Follow-ups sent",
+             "Next follow-up",
+             "Notes",
+             "Guest replied at",
+             "Tour booked at"
+            ]
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "flow": [
+      {
+       "id": 21,
+       "module": "regexp:Parser",
+       "version": 1,
+       "parameters": {
+        "global": false,
+        "pattern": "Organizer\\s+bookings@example\\.com[\\s\\S]*?([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})",
+        "multiline": false,
+        "sensitive": true,
+        "singleline": false,
+        "continueWhenNoRes": false
+       },
+       "filter": {
+        "name": "Cal.com cancellation",
+        "conditions": [
+         [
+          {
+           "a": "{{1.fromEmail}}",
+           "b": "cal.com",
+           "o": "text:contain"
+          },
+          {
+           "a": "{{1.subject}}",
+           "b": "Event Tour between",
+           "o": "text:contain"
+          },
+          {
+           "a": "{{1.subject}}",
+           "b": "Canceled",
+           "o": "text:contain"
+          }
+         ]
+        ]
+       },
+       "mapper": {
+        "text": "{{1.fullTextBody}}"
+       },
+       "metadata": {
+        "designer": {
+         "x": 600,
+         "y": -750
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "3badbca849ef9760"
+        },
+        "restore": {},
+        "parameters": [
+         {
+          "name": "pattern",
+          "type": "text",
+          "label": "Pattern",
+          "required": true
+         },
+         {
+          "name": "global",
+          "type": "boolean",
+          "label": "Global match",
+          "required": true
+         },
+         {
+          "name": "sensitive",
+          "type": "boolean",
+          "label": "Case sensitive",
+          "required": true
+         },
+         {
+          "name": "multiline",
+          "type": "boolean",
+          "label": "Multiline",
+          "required": true
+         },
+         {
+          "name": "singleline",
+          "type": "boolean",
+          "label": "Singleline",
+          "required": true
+         },
+         {
+          "name": "continueWhenNoRes",
+          "type": "boolean",
+          "label": "Continue the execution of the route even if the module finds no matches",
+          "required": true
+         }
+        ],
+        "expect": [
+         {
+          "name": "text",
+          "type": "text",
+          "label": "Text"
+         }
+        ],
+        "interface": [
+         {
+          "name": "$1",
+          "type": "text",
+          "label": "$1"
+         }
+        ]
+       }
+      },
+      {
+       "id": 23,
+       "module": "google-sheets:filterRows",
+       "version": 2,
+       "parameters": {
+        "__IMTCONN__": null
+       },
+       "mapper": {
+        "from": "drive",
+        "limit": "1",
+        "filter": [
+         [
+          {
+           "a": "E",
+           "b": "{{lower(21.`$1`)}}",
+           "o": "text:equal"
+          }
+         ]
+        ],
+        "sheetId": "Inquiries",
+        "sortOrder": "asc",
+        "spreadsheetId": "CHOOSE_YOUR_OWN",
+        "tableFirstRow": "A1:CZ1",
+        "includesHeaders": true,
+        "valueRenderOption": "FORMATTED_VALUE",
+        "dateTimeRenderOption": "FORMATTED_STRING"
+       },
+       "metadata": {
+        "designer": {
+         "x": 900,
+         "y": -750
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "336bf024a7f07f85"
+        },
+        "restore": {
+         "expect": {
+          "from": {
+           "label": "Select from My Drive"
+          },
+          "orderBy": {
+           "mode": "chose"
+          },
+          "sortOrder": {
+           "mode": "chose",
+           "label": "Ascending"
+          },
+          "spreadsheetId": {
+           "mode": "edit"
+          },
+          "tableFirstRow": {
+           "label": "A-CZ"
+          },
+          "includesHeaders": {
+           "mode": "chose",
+           "label": "Yes"
+          },
+          "valueRenderOption": {
+           "mode": "chose",
+           "label": "Formatted value"
+          },
+          "dateTimeRenderOption": {
+           "mode": "chose",
+           "label": "Formatted string"
+          }
+         },
+         "parameters": {
+          "__IMTCONN__": {
+           "data": {
+            "scoped": "true",
+            "connection": "google"
+           },
+           "label": "Choose your own connection"
+          }
+         }
+        },
+        "parameters": [
+         {
+          "name": "__IMTCONN__",
+          "type": "account:google",
+          "label": "Connection",
+          "required": true
+         }
+        ],
+        "expect": [
+         {
+          "name": "from",
+          "type": "select",
+          "label": "Search Method",
+          "required": true,
+          "validate": {
+           "enum": [
+            "drive",
+            "share"
+           ]
+          }
+         },
+         {
+          "name": "valueRenderOption",
+          "type": "select",
+          "label": "Value render option",
+          "validate": {
+           "enum": [
+            "FORMATTED_VALUE",
+            "UNFORMATTED_VALUE",
+            "FORMULA"
+           ]
+          }
+         },
+         {
+          "name": "dateTimeRenderOption",
+          "type": "select",
+          "label": "Date and time render option",
+          "validate": {
+           "enum": [
+            "SERIAL_NUMBER",
+            "FORMATTED_STRING"
+           ]
+          }
+         },
+         {
+          "name": "limit",
+          "type": "uinteger",
+          "label": "Limit"
+         },
+         {
+          "name": "spreadsheetId",
+          "type": "select",
+          "label": "Spreadsheet Name",
+          "required": true
+         },
+         {
+          "name": "sheetId",
+          "type": "any",
+          "label": "Sheet Name",
+          "required": true
+         },
+         {
+          "name": "includesHeaders",
+          "type": "select",
+          "label": "Table contains headers",
+          "required": true,
+          "validate": {
+           "enum": [
+            true,
+            false
+           ]
+          }
+         },
+         {
+          "name": "tableFirstRow",
+          "type": "select",
+          "label": "Column range",
+          "required": true,
+          "validate": {
+           "enum": [
+            "A1:Z1",
+            "A1:BZ1",
+            "A1:CZ1",
+            "A1:DZ1",
+            "A1:MZ1",
+            "A1:ZZ1",
+            "A1:AZZ1",
+            "A1:BZZ1",
+            "A1:CZZ1",
+            "A1:DZZ1",
+            "A1:MZZ1",
+            "A1:ZZZ1"
+           ]
+          }
+         },
+         {
+          "name": "filter",
+          "type": "filter",
+          "label": "Filter",
+          "options": "rpc://google-sheets/2/rpcGetFilterKeys?includesHeaders=true"
+         },
+         {
+          "name": "orderBy",
+          "type": "select",
+          "label": "Order by"
+         },
+         {
+          "name": "sortOrder",
+          "type": "select",
+          "label": "Sort order",
+          "validate": {
+           "enum": [
+            "asc",
+            "desc"
+           ]
+          }
+         }
+        ],
+        "interface": [
+         {
+          "name": "__ROW_NUMBER__",
+          "type": "number",
+          "label": "Row number"
+         },
+         {
+          "name": "__SPREADSHEET_ID__",
+          "type": "text",
+          "label": "Spreadsheet ID"
+         },
+         {
+          "name": "__SHEET__",
+          "type": "text",
+          "label": "Sheet"
+         },
+         {
+          "name": "0",
+          "type": "text",
+          "label": "Inquiry ID (A)"
+         },
+         {
+          "name": "1",
+          "type": "text",
+          "label": "Time received (B)"
+         },
+         {
+          "name": "2",
+          "type": "text",
+          "label": "Source (C)"
+         },
+         {
+          "name": "3",
+          "type": "text",
+          "label": "Name (D)"
+         },
+         {
+          "name": "4",
+          "type": "text",
+          "label": "Email (E)"
+         },
+         {
+          "name": "5",
+          "type": "text",
+          "label": "Event date (F)"
+         },
+         {
+          "name": "6",
+          "type": "text",
+          "label": "Day of week (G)"
+         },
+         {
+          "name": "7",
+          "type": "text",
+          "label": "Guests (H)"
+         },
+         {
+          "name": "8",
+          "type": "text",
+          "label": "Budget (I)"
+         },
+         {
+          "name": "9",
+          "type": "text",
+          "label": "Occasion (J)"
+         },
+         {
+          "name": "10",
+          "type": "text",
+          "label": "Message (K)"
+         },
+         {
+          "name": "11",
+          "type": "text",
+          "label": "Risk (L)"
+         },
+         {
+          "name": "12",
+          "type": "text",
+          "label": "Risk reasons (M)"
+         },
+         {
+          "name": "13",
+          "type": "text",
+          "label": "Reply subject (N)"
+         },
+         {
+          "name": "14",
+          "type": "text",
+          "label": "Reply (O)"
+         },
+         {
+          "name": "15",
+          "type": "text",
+          "label": "Reply type (P)"
+         },
+         {
+          "name": "16",
+          "type": "text",
+          "label": "Time replied (Q)"
+         },
+         {
+          "name": "17",
+          "type": "text",
+          "label": "Status (R)"
+         },
+         {
+          "name": "18",
+          "type": "text",
+          "label": "Follow-ups sent (S)"
+         },
+         {
+          "name": "19",
+          "type": "text",
+          "label": "Next follow-up (T)"
+         },
+         {
+          "name": "20",
+          "type": "text",
+          "label": "Notes (U)"
+         },
+         {
+          "name": "21",
+          "type": "text",
+          "label": "Guest replied at (V)"
+         },
+         {
+          "name": "22",
+          "type": "text",
+          "label": "Tour booked at (W)"
+         },
+         {
+          "name": "23",
+          "type": "text",
+          "label": "Thread ID (X)"
+         },
+         {
+          "name": "24",
+          "type": "text",
+          "label": "(Y)"
+         },
+         {
+          "name": "25",
+          "type": "text",
+          "label": "(Z)"
+         },
+         {
+          "name": "26",
+          "type": "text",
+          "label": "(AA)"
+         },
+         {
+          "name": "27",
+          "type": "text",
+          "label": "(AB)"
+         },
+         {
+          "name": "28",
+          "type": "text",
+          "label": "(AC)"
+         },
+         {
+          "name": "29",
+          "type": "text",
+          "label": "(AD)"
+         },
+         {
+          "name": "30",
+          "type": "text",
+          "label": "(AE)"
+         },
+         {
+          "name": "31",
+          "type": "text",
+          "label": "(AF)"
+         },
+         {
+          "name": "32",
+          "type": "text",
+          "label": "(AG)"
+         },
+         {
+          "name": "33",
+          "type": "text",
+          "label": "(AH)"
+         },
+         {
+          "name": "34",
+          "type": "text",
+          "label": "(AI)"
+         },
+         {
+          "name": "35",
+          "type": "text",
+          "label": "(AJ)"
+         },
+         {
+          "name": "36",
+          "type": "text",
+          "label": "(AK)"
+         },
+         {
+          "name": "37",
+          "type": "text",
+          "label": "(AL)"
+         },
+         {
+          "name": "38",
+          "type": "text",
+          "label": "(AM)"
+         },
+         {
+          "name": "39",
+          "type": "text",
+          "label": "(AN)"
+         },
+         {
+          "name": "40",
+          "type": "text",
+          "label": "(AO)"
+         },
+         {
+          "name": "41",
+          "type": "text",
+          "label": "(AP)"
+         },
+         {
+          "name": "42",
+          "type": "text",
+          "label": "(AQ)"
+         },
+         {
+          "name": "43",
+          "type": "text",
+          "label": "(AR)"
+         },
+         {
+          "name": "44",
+          "type": "text",
+          "label": "(AS)"
+         },
+         {
+          "name": "45",
+          "type": "text",
+          "label": "(AT)"
+         },
+         {
+          "name": "46",
+          "type": "text",
+          "label": "(AU)"
+         },
+         {
+          "name": "47",
+          "type": "text",
+          "label": "(AV)"
+         },
+         {
+          "name": "48",
+          "type": "text",
+          "label": "(AW)"
+         },
+         {
+          "name": "49",
+          "type": "text",
+          "label": "(AX)"
+         },
+         {
+          "name": "50",
+          "type": "text",
+          "label": "(AY)"
+         },
+         {
+          "name": "51",
+          "type": "text",
+          "label": "(AZ)"
+         },
+         {
+          "name": "52",
+          "type": "text",
+          "label": "(BA)"
+         },
+         {
+          "name": "53",
+          "type": "text",
+          "label": "(BB)"
+         },
+         {
+          "name": "54",
+          "type": "text",
+          "label": "(BC)"
+         },
+         {
+          "name": "55",
+          "type": "text",
+          "label": "(BD)"
+         },
+         {
+          "name": "56",
+          "type": "text",
+          "label": "(BE)"
+         },
+         {
+          "name": "57",
+          "type": "text",
+          "label": "(BF)"
+         },
+         {
+          "name": "58",
+          "type": "text",
+          "label": "(BG)"
+         },
+         {
+          "name": "59",
+          "type": "text",
+          "label": "(BH)"
+         },
+         {
+          "name": "60",
+          "type": "text",
+          "label": "(BI)"
+         },
+         {
+          "name": "61",
+          "type": "text",
+          "label": "(BJ)"
+         },
+         {
+          "name": "62",
+          "type": "text",
+          "label": "(BK)"
+         },
+         {
+          "name": "63",
+          "type": "text",
+          "label": "(BL)"
+         },
+         {
+          "name": "64",
+          "type": "text",
+          "label": "(BM)"
+         },
+         {
+          "name": "65",
+          "type": "text",
+          "label": "(BN)"
+         },
+         {
+          "name": "66",
+          "type": "text",
+          "label": "(BO)"
+         },
+         {
+          "name": "67",
+          "type": "text",
+          "label": "(BP)"
+         },
+         {
+          "name": "68",
+          "type": "text",
+          "label": "(BQ)"
+         },
+         {
+          "name": "69",
+          "type": "text",
+          "label": "(BR)"
+         },
+         {
+          "name": "70",
+          "type": "text",
+          "label": "(BS)"
+         },
+         {
+          "name": "71",
+          "type": "text",
+          "label": "(BT)"
+         },
+         {
+          "name": "72",
+          "type": "text",
+          "label": "(BU)"
+         },
+         {
+          "name": "73",
+          "type": "text",
+          "label": "(BV)"
+         },
+         {
+          "name": "74",
+          "type": "text",
+          "label": "(BW)"
+         },
+         {
+          "name": "75",
+          "type": "text",
+          "label": "(BX)"
+         },
+         {
+          "name": "76",
+          "type": "text",
+          "label": "(BY)"
+         },
+         {
+          "name": "77",
+          "type": "text",
+          "label": "(BZ)"
+         },
+         {
+          "name": "78",
+          "type": "text",
+          "label": "(CA)"
+         },
+         {
+          "name": "79",
+          "type": "text",
+          "label": "(CB)"
+         },
+         {
+          "name": "80",
+          "type": "text",
+          "label": "(CC)"
+         },
+         {
+          "name": "81",
+          "type": "text",
+          "label": "(CD)"
+         },
+         {
+          "name": "82",
+          "type": "text",
+          "label": "(CE)"
+         },
+         {
+          "name": "83",
+          "type": "text",
+          "label": "(CF)"
+         },
+         {
+          "name": "84",
+          "type": "text",
+          "label": "(CG)"
+         },
+         {
+          "name": "85",
+          "type": "text",
+          "label": "(CH)"
+         },
+         {
+          "name": "86",
+          "type": "text",
+          "label": "(CI)"
+         },
+         {
+          "name": "87",
+          "type": "text",
+          "label": "(CJ)"
+         },
+         {
+          "name": "88",
+          "type": "text",
+          "label": "(CK)"
+         },
+         {
+          "name": "89",
+          "type": "text",
+          "label": "(CL)"
+         },
+         {
+          "name": "90",
+          "type": "text",
+          "label": "(CM)"
+         },
+         {
+          "name": "91",
+          "type": "text",
+          "label": "(CN)"
+         },
+         {
+          "name": "92",
+          "type": "text",
+          "label": "(CO)"
+         },
+         {
+          "name": "93",
+          "type": "text",
+          "label": "(CP)"
+         },
+         {
+          "name": "94",
+          "type": "text",
+          "label": "(CQ)"
+         },
+         {
+          "name": "95",
+          "type": "text",
+          "label": "(CR)"
+         },
+         {
+          "name": "96",
+          "type": "text",
+          "label": "(CS)"
+         },
+         {
+          "name": "97",
+          "type": "text",
+          "label": "(CT)"
+         },
+         {
+          "name": "98",
+          "type": "text",
+          "label": "(CU)"
+         },
+         {
+          "name": "99",
+          "type": "text",
+          "label": "(CV)"
+         },
+         {
+          "name": "100",
+          "type": "text",
+          "label": "(CW)"
+         },
+         {
+          "name": "101",
+          "type": "text",
+          "label": "(CX)"
+         },
+         {
+          "name": "102",
+          "type": "text",
+          "label": "(CY)"
+         },
+         {
+          "name": "103",
+          "type": "text",
+          "label": "(CZ)"
+         }
+        ]
+       }
+      },
+      {
+       "id": 24,
+       "module": "google-sheets:updateRow",
+       "version": 2,
+       "parameters": {
+        "__IMTCONN__": null
+       },
+       "filter": {
+        "name": "",
+        "conditions": [
+         [
+          {
+           "a": "{{23.`__ROW_NUMBER__`}}",
+           "o": "exist"
+          }
+         ]
+        ]
+       },
+       "mapper": {
+        "mode": "map",
+        "values": {
+         "17": "Tour cancelled"
+        },
+        "sheetId": "Inquiries",
+        "rowNumber": "{{23.`__ROW_NUMBER__`}}",
+        "spreadsheetId": "CHOOSE_YOUR_OWN",
+        "tableFirstRow": "A1:CZ1",
+        "valueInputOption": "USER_ENTERED"
+       },
+       "metadata": {
+        "designer": {
+         "x": 1200,
+         "y": -750
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "bb06b9fec6928416"
+        },
+        "restore": {
+         "expect": {
+          "mode": {
+           "label": "Enter manually"
+          },
+          "tableFirstRow": {
+           "label": "A-CZ",
+           "nested": [
+            {
+             "name": "values",
+             "spec": [
+              {
+               "name": "0",
+               "type": "text",
+               "label": "A"
+              },
+              {
+               "name": "1",
+               "type": "text",
+               "label": "B"
+              },
+              {
+               "name": "2",
+               "type": "text",
+               "label": "C"
+              },
+              {
+               "name": "3",
+               "type": "text",
+               "label": "D"
+              },
+              {
+               "name": "4",
+               "type": "text",
+               "label": "E"
+              },
+              {
+               "name": "5",
+               "type": "text",
+               "label": "F"
+              },
+              {
+               "name": "6",
+               "type": "text",
+               "label": "G"
+              },
+              {
+               "name": "7",
+               "type": "text",
+               "label": "H"
+              },
+              {
+               "name": "8",
+               "type": "text",
+               "label": "I"
+              },
+              {
+               "name": "9",
+               "type": "text",
+               "label": "J"
+              },
+              {
+               "name": "10",
+               "type": "text",
+               "label": "K"
+              },
+              {
+               "name": "11",
+               "type": "text",
+               "label": "L"
+              },
+              {
+               "name": "12",
+               "type": "text",
+               "label": "M"
+              },
+              {
+               "name": "13",
+               "type": "text",
+               "label": "N"
+              },
+              {
+               "name": "14",
+               "type": "text",
+               "label": "O"
+              },
+              {
+               "name": "15",
+               "type": "text",
+               "label": "P"
+              },
+              {
+               "name": "16",
+               "type": "text",
+               "label": "Q"
+              },
+              {
+               "name": "17",
+               "type": "text",
+               "label": "R"
+              },
+              {
+               "name": "18",
+               "type": "text",
+               "label": "S"
+              },
+              {
+               "name": "19",
+               "type": "text",
+               "label": "T"
+              },
+              {
+               "name": "20",
+               "type": "text",
+               "label": "U"
+              },
+              {
+               "name": "21",
+               "type": "text",
+               "label": "V"
+              },
+              {
+               "name": "22",
+               "type": "text",
+               "label": "W"
+              },
+              {
+               "name": "23",
+               "type": "text",
+               "label": "X"
+              },
+              {
+               "name": "24",
+               "type": "text",
+               "label": "Y"
+              },
+              {
+               "name": "25",
+               "type": "text",
+               "label": "Z"
+              },
+              {
+               "name": "26",
+               "type": "text",
+               "label": "AA"
+              },
+              {
+               "name": "27",
+               "type": "text",
+               "label": "AB"
+              },
+              {
+               "name": "28",
+               "type": "text",
+               "label": "AC"
+              },
+              {
+               "name": "29",
+               "type": "text",
+               "label": "AD"
+              },
+              {
+               "name": "30",
+               "type": "text",
+               "label": "AE"
+              },
+              {
+               "name": "31",
+               "type": "text",
+               "label": "AF"
+              },
+              {
+               "name": "32",
+               "type": "text",
+               "label": "AG"
+              },
+              {
+               "name": "33",
+               "type": "text",
+               "label": "AH"
+              },
+              {
+               "name": "34",
+               "type": "text",
+               "label": "AI"
+              },
+              {
+               "name": "35",
+               "type": "text",
+               "label": "AJ"
+              },
+              {
+               "name": "36",
+               "type": "text",
+               "label": "AK"
+              },
+              {
+               "name": "37",
+               "type": "text",
+               "label": "AL"
+              },
+              {
+               "name": "38",
+               "type": "text",
+               "label": "AM"
+              },
+              {
+               "name": "39",
+               "type": "text",
+               "label": "AN"
+              },
+              {
+               "name": "40",
+               "type": "text",
+               "label": "AO"
+              },
+              {
+               "name": "41",
+               "type": "text",
+               "label": "AP"
+              },
+              {
+               "name": "42",
+               "type": "text",
+               "label": "AQ"
+              },
+              {
+               "name": "43",
+               "type": "text",
+               "label": "AR"
+              },
+              {
+               "name": "44",
+               "type": "text",
+               "label": "AS"
+              },
+              {
+               "name": "45",
+               "type": "text",
+               "label": "AT"
+              },
+              {
+               "name": "46",
+               "type": "text",
+               "label": "AU"
+              },
+              {
+               "name": "47",
+               "type": "text",
+               "label": "AV"
+              },
+              {
+               "name": "48",
+               "type": "text",
+               "label": "AW"
+              },
+              {
+               "name": "49",
+               "type": "text",
+               "label": "AX"
+              },
+              {
+               "name": "50",
+               "type": "text",
+               "label": "AY"
+              },
+              {
+               "name": "51",
+               "type": "text",
+               "label": "AZ"
+              },
+              {
+               "name": "52",
+               "type": "text",
+               "label": "BA"
+              },
+              {
+               "name": "53",
+               "type": "text",
+               "label": "BB"
+              },
+              {
+               "name": "54",
+               "type": "text",
+               "label": "BC"
+              },
+              {
+               "name": "55",
+               "type": "text",
+               "label": "BD"
+              },
+              {
+               "name": "56",
+               "type": "text",
+               "label": "BE"
+              },
+              {
+               "name": "57",
+               "type": "text",
+               "label": "BF"
+              },
+              {
+               "name": "58",
+               "type": "text",
+               "label": "BG"
+              },
+              {
+               "name": "59",
+               "type": "text",
+               "label": "BH"
+              },
+              {
+               "name": "60",
+               "type": "text",
+               "label": "BI"
+              },
+              {
+               "name": "61",
+               "type": "text",
+               "label": "BJ"
+              },
+              {
+               "name": "62",
+               "type": "text",
+               "label": "BK"
+              },
+              {
+               "name": "63",
+               "type": "text",
+               "label": "BL"
+              },
+              {
+               "name": "64",
+               "type": "text",
+               "label": "BM"
+              },
+              {
+               "name": "65",
+               "type": "text",
+               "label": "BN"
+              },
+              {
+               "name": "66",
+               "type": "text",
+               "label": "BO"
+              },
+              {
+               "name": "67",
+               "type": "text",
+               "label": "BP"
+              },
+              {
+               "name": "68",
+               "type": "text",
+               "label": "BQ"
+              },
+              {
+               "name": "69",
+               "type": "text",
+               "label": "BR"
+              },
+              {
+               "name": "70",
+               "type": "text",
+               "label": "BS"
+              },
+              {
+               "name": "71",
+               "type": "text",
+               "label": "BT"
+              },
+              {
+               "name": "72",
+               "type": "text",
+               "label": "BU"
+              },
+              {
+               "name": "73",
+               "type": "text",
+               "label": "BV"
+              },
+              {
+               "name": "74",
+               "type": "text",
+               "label": "BW"
+              },
+              {
+               "name": "75",
+               "type": "text",
+               "label": "BX"
+              },
+              {
+               "name": "76",
+               "type": "text",
+               "label": "BY"
+              },
+              {
+               "name": "77",
+               "type": "text",
+               "label": "BZ"
+              },
+              {
+               "name": "78",
+               "type": "text",
+               "label": "CA"
+              },
+              {
+               "name": "79",
+               "type": "text",
+               "label": "CB"
+              },
+              {
+               "name": "80",
+               "type": "text",
+               "label": "CC"
+              },
+              {
+               "name": "81",
+               "type": "text",
+               "label": "CD"
+              },
+              {
+               "name": "82",
+               "type": "text",
+               "label": "CE"
+              },
+              {
+               "name": "83",
+               "type": "text",
+               "label": "CF"
+              },
+              {
+               "name": "84",
+               "type": "text",
+               "label": "CG"
+              },
+              {
+               "name": "85",
+               "type": "text",
+               "label": "CH"
+              },
+              {
+               "name": "86",
+               "type": "text",
+               "label": "CI"
+              },
+              {
+               "name": "87",
+               "type": "text",
+               "label": "CJ"
+              },
+              {
+               "name": "88",
+               "type": "text",
+               "label": "CK"
+              },
+              {
+               "name": "89",
+               "type": "text",
+               "label": "CL"
+              },
+              {
+               "name": "90",
+               "type": "text",
+               "label": "CM"
+              },
+              {
+               "name": "91",
+               "type": "text",
+               "label": "CN"
+              },
+              {
+               "name": "92",
+               "type": "text",
+               "label": "CO"
+              },
+              {
+               "name": "93",
+               "type": "text",
+               "label": "CP"
+              },
+              {
+               "name": "94",
+               "type": "text",
+               "label": "CQ"
+              },
+              {
+               "name": "95",
+               "type": "text",
+               "label": "CR"
+              },
+              {
+               "name": "96",
+               "type": "text",
+               "label": "CS"
+              },
+              {
+               "name": "97",
+               "type": "text",
+               "label": "CT"
+              },
+              {
+               "name": "98",
+               "type": "text",
+               "label": "CU"
+              },
+              {
+               "name": "99",
+               "type": "text",
+               "label": "CV"
+              },
+              {
+               "name": "100",
+               "type": "text",
+               "label": "CW"
+              },
+              {
+               "name": "101",
+               "type": "text",
+               "label": "CX"
+              },
+              {
+               "name": "102",
+               "type": "text",
+               "label": "CY"
+              },
+              {
+               "name": "103",
+               "type": "text",
+               "label": "CZ"
+              }
+             ],
+             "type": "collection",
+             "label": "Values in columns"
+            }
+           ]
+          },
+          "valueInputOption": {
+           "mode": "chose",
+           "label": "User entered"
+          }
+         },
+         "parameters": {
+          "__IMTCONN__": {
+           "data": {
+            "scoped": "true",
+            "connection": "google"
+           },
+           "label": "Choose your own connection"
+          }
+         }
+        },
+        "parameters": [
+         {
+          "name": "__IMTCONN__",
+          "type": "account:google",
+          "label": "Connection",
+          "required": true
+         }
+        ],
+        "expect": [
+         {
+          "name": "mode",
+          "type": "select",
+          "label": "Search Method",
+          "required": true,
+          "validate": {
+           "enum": [
+            "select",
+            "fromAll",
+            "map"
+           ]
+          }
+         },
+         {
+          "name": "valueInputOption",
+          "type": "select",
+          "label": "Value input option",
+          "required": true,
+          "validate": {
+           "enum": [
+            "USER_ENTERED",
+            "RAW"
+           ]
+          }
+         },
+         {
+          "name": "spreadsheetId",
+          "type": "text",
+          "label": "Spreadsheet ID",
+          "required": true
+         },
+         {
+          "name": "sheetId",
+          "type": "text",
+          "label": "Sheet Name",
+          "required": true
+         },
+         {
+          "name": "rowNumber",
+          "type": "uinteger",
+          "label": "Row number",
+          "required": true
+         },
+         {
+          "name": "tableFirstRow",
+          "type": "select",
+          "label": "Column range",
+          "required": true,
+          "validate": {
+           "enum": [
+            "A1:Z1",
+            "A1:BZ1",
+            "A1:CZ1",
+            "A1:DZ1",
+            "A1:MZ1",
+            "A1:ZZ1"
+           ]
+          }
+         },
+         {
+          "name": "values",
+          "spec": [
+           {
+            "name": "0",
+            "type": "text",
+            "label": "A"
+           },
+           {
+            "name": "1",
+            "type": "text",
+            "label": "B"
+           },
+           {
+            "name": "2",
+            "type": "text",
+            "label": "C"
+           },
+           {
+            "name": "3",
+            "type": "text",
+            "label": "D"
+           },
+           {
+            "name": "4",
+            "type": "text",
+            "label": "E"
+           },
+           {
+            "name": "5",
+            "type": "text",
+            "label": "F"
+           },
+           {
+            "name": "6",
+            "type": "text",
+            "label": "G"
+           },
+           {
+            "name": "7",
+            "type": "text",
+            "label": "H"
+           },
+           {
+            "name": "8",
+            "type": "text",
+            "label": "I"
+           },
+           {
+            "name": "9",
+            "type": "text",
+            "label": "J"
+           },
+           {
+            "name": "10",
+            "type": "text",
+            "label": "K"
+           },
+           {
+            "name": "11",
+            "type": "text",
+            "label": "L"
+           },
+           {
+            "name": "12",
+            "type": "text",
+            "label": "M"
+           },
+           {
+            "name": "13",
+            "type": "text",
+            "label": "N"
+           },
+           {
+            "name": "14",
+            "type": "text",
+            "label": "O"
+           },
+           {
+            "name": "15",
+            "type": "text",
+            "label": "P"
+           },
+           {
+            "name": "16",
+            "type": "text",
+            "label": "Q"
+           },
+           {
+            "name": "17",
+            "type": "text",
+            "label": "R"
+           },
+           {
+            "name": "18",
+            "type": "text",
+            "label": "S"
+           },
+           {
+            "name": "19",
+            "type": "text",
+            "label": "T"
+           },
+           {
+            "name": "20",
+            "type": "text",
+            "label": "U"
+           },
+           {
+            "name": "21",
+            "type": "text",
+            "label": "V"
+           },
+           {
+            "name": "22",
+            "type": "text",
+            "label": "W"
+           },
+           {
+            "name": "23",
+            "type": "text",
+            "label": "X"
+           },
+           {
+            "name": "24",
+            "type": "text",
+            "label": "Y"
+           },
+           {
+            "name": "25",
+            "type": "text",
+            "label": "Z"
+           },
+           {
+            "name": "26",
+            "type": "text",
+            "label": "AA"
+           },
+           {
+            "name": "27",
+            "type": "text",
+            "label": "AB"
+           },
+           {
+            "name": "28",
+            "type": "text",
+            "label": "AC"
+           },
+           {
+            "name": "29",
+            "type": "text",
+            "label": "AD"
+           },
+           {
+            "name": "30",
+            "type": "text",
+            "label": "AE"
+           },
+           {
+            "name": "31",
+            "type": "text",
+            "label": "AF"
+           },
+           {
+            "name": "32",
+            "type": "text",
+            "label": "AG"
+           },
+           {
+            "name": "33",
+            "type": "text",
+            "label": "AH"
+           },
+           {
+            "name": "34",
+            "type": "text",
+            "label": "AI"
+           },
+           {
+            "name": "35",
+            "type": "text",
+            "label": "AJ"
+           },
+           {
+            "name": "36",
+            "type": "text",
+            "label": "AK"
+           },
+           {
+            "name": "37",
+            "type": "text",
+            "label": "AL"
+           },
+           {
+            "name": "38",
+            "type": "text",
+            "label": "AM"
+           },
+           {
+            "name": "39",
+            "type": "text",
+            "label": "AN"
+           },
+           {
+            "name": "40",
+            "type": "text",
+            "label": "AO"
+           },
+           {
+            "name": "41",
+            "type": "text",
+            "label": "AP"
+           },
+           {
+            "name": "42",
+            "type": "text",
+            "label": "AQ"
+           },
+           {
+            "name": "43",
+            "type": "text",
+            "label": "AR"
+           },
+           {
+            "name": "44",
+            "type": "text",
+            "label": "AS"
+           },
+           {
+            "name": "45",
+            "type": "text",
+            "label": "AT"
+           },
+           {
+            "name": "46",
+            "type": "text",
+            "label": "AU"
+           },
+           {
+            "name": "47",
+            "type": "text",
+            "label": "AV"
+           },
+           {
+            "name": "48",
+            "type": "text",
+            "label": "AW"
+           },
+           {
+            "name": "49",
+            "type": "text",
+            "label": "AX"
+           },
+           {
+            "name": "50",
+            "type": "text",
+            "label": "AY"
+           },
+           {
+            "name": "51",
+            "type": "text",
+            "label": "AZ"
+           },
+           {
+            "name": "52",
+            "type": "text",
+            "label": "BA"
+           },
+           {
+            "name": "53",
+            "type": "text",
+            "label": "BB"
+           },
+           {
+            "name": "54",
+            "type": "text",
+            "label": "BC"
+           },
+           {
+            "name": "55",
+            "type": "text",
+            "label": "BD"
+           },
+           {
+            "name": "56",
+            "type": "text",
+            "label": "BE"
+           },
+           {
+            "name": "57",
+            "type": "text",
+            "label": "BF"
+           },
+           {
+            "name": "58",
+            "type": "text",
+            "label": "BG"
+           },
+           {
+            "name": "59",
+            "type": "text",
+            "label": "BH"
+           },
+           {
+            "name": "60",
+            "type": "text",
+            "label": "BI"
+           },
+           {
+            "name": "61",
+            "type": "text",
+            "label": "BJ"
+           },
+           {
+            "name": "62",
+            "type": "text",
+            "label": "BK"
+           },
+           {
+            "name": "63",
+            "type": "text",
+            "label": "BL"
+           },
+           {
+            "name": "64",
+            "type": "text",
+            "label": "BM"
+           },
+           {
+            "name": "65",
+            "type": "text",
+            "label": "BN"
+           },
+           {
+            "name": "66",
+            "type": "text",
+            "label": "BO"
+           },
+           {
+            "name": "67",
+            "type": "text",
+            "label": "BP"
+           },
+           {
+            "name": "68",
+            "type": "text",
+            "label": "BQ"
+           },
+           {
+            "name": "69",
+            "type": "text",
+            "label": "BR"
+           },
+           {
+            "name": "70",
+            "type": "text",
+            "label": "BS"
+           },
+           {
+            "name": "71",
+            "type": "text",
+            "label": "BT"
+           },
+           {
+            "name": "72",
+            "type": "text",
+            "label": "BU"
+           },
+           {
+            "name": "73",
+            "type": "text",
+            "label": "BV"
+           },
+           {
+            "name": "74",
+            "type": "text",
+            "label": "BW"
+           },
+           {
+            "name": "75",
+            "type": "text",
+            "label": "BX"
+           },
+           {
+            "name": "76",
+            "type": "text",
+            "label": "BY"
+           },
+           {
+            "name": "77",
+            "type": "text",
+            "label": "BZ"
+           },
+           {
+            "name": "78",
+            "type": "text",
+            "label": "CA"
+           },
+           {
+            "name": "79",
+            "type": "text",
+            "label": "CB"
+           },
+           {
+            "name": "80",
+            "type": "text",
+            "label": "CC"
+           },
+           {
+            "name": "81",
+            "type": "text",
+            "label": "CD"
+           },
+           {
+            "name": "82",
+            "type": "text",
+            "label": "CE"
+           },
+           {
+            "name": "83",
+            "type": "text",
+            "label": "CF"
+           },
+           {
+            "name": "84",
+            "type": "text",
+            "label": "CG"
+           },
+           {
+            "name": "85",
+            "type": "text",
+            "label": "CH"
+           },
+           {
+            "name": "86",
+            "type": "text",
+            "label": "CI"
+           },
+           {
+            "name": "87",
+            "type": "text",
+            "label": "CJ"
+           },
+           {
+            "name": "88",
+            "type": "text",
+            "label": "CK"
+           },
+           {
+            "name": "89",
+            "type": "text",
+            "label": "CL"
+           },
+           {
+            "name": "90",
+            "type": "text",
+            "label": "CM"
+           },
+           {
+            "name": "91",
+            "type": "text",
+            "label": "CN"
+           },
+           {
+            "name": "92",
+            "type": "text",
+            "label": "CO"
+           },
+           {
+            "name": "93",
+            "type": "text",
+            "label": "CP"
+           },
+           {
+            "name": "94",
+            "type": "text",
+            "label": "CQ"
+           },
+           {
+            "name": "95",
+            "type": "text",
+            "label": "CR"
+           },
+           {
+            "name": "96",
+            "type": "text",
+            "label": "CS"
+           },
+           {
+            "name": "97",
+            "type": "text",
+            "label": "CT"
+           },
+           {
+            "name": "98",
+            "type": "text",
+            "label": "CU"
+           },
+           {
+            "name": "99",
+            "type": "text",
+            "label": "CV"
+           },
+           {
+            "name": "100",
+            "type": "text",
+            "label": "CW"
+           },
+           {
+            "name": "101",
+            "type": "text",
+            "label": "CX"
+           },
+           {
+            "name": "102",
+            "type": "text",
+            "label": "CY"
+           },
+           {
+            "name": "103",
+            "type": "text",
+            "label": "CZ"
+           }
+          ],
+          "type": "collection",
+          "label": "Values in columns"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "flow": [
+      {
+       "id": 12,
+       "module": "util:SetVariable2",
+       "version": 1,
+       "parameters": {},
+       "filter": {
+        "name": "Auto-reply",
+        "conditions": [
+         [
+          {
+           "a": "{{1.subject}}",
+           "b": "Automatic reply",
+           "o": "text:contain"
+          }
+         ],
+         [
+          {
+           "a": "{{1.subject}}",
+           "b": "Out of office",
+           "o": "text:contain"
+          }
+         ],
+         [
+          {
+           "a": "{{1.subject}}",
+           "b": "Out of Office",
+           "o": "text:contain"
+          }
+         ]
+        ]
+       },
+       "mapper": {
+        "name": "auto_reply_swallow",
+        "value": "ignored"
+       },
+       "metadata": {
+        "designer": {
+         "x": 600,
+         "y": -450
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "5cd84d3d321f9758"
+        },
+        "restore": {},
+        "expect": [
+         {
+          "name": "name",
+          "type": "text",
+          "label": "Variable name",
+          "required": true
+         },
+         {
+          "name": "value",
+          "type": "any",
+          "label": "Variable value"
+         }
+        ],
+        "interface": [
+         {
+          "name": "auto_reply_swallow",
+          "type": "any",
+          "label": "auto_reply_swallow"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "flow": [
+      {
+       "id": 13,
+       "module": "regexp:Parser",
+       "version": 1,
+       "parameters": {
+        "global": false,
+        "pattern": "(?:Final-Recipient:\\s*rfc822;\\s*|delivered to\\s+)([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})",
+        "multiline": false,
+        "sensitive": true,
+        "singleline": false,
+        "continueWhenNoRes": false
+       },
+       "filter": {
+        "name": "Bounce",
+        "conditions": [
+         [
+          {
+           "a": "{{1.fromEmail}}",
+           "b": "mailer-daemon",
+           "o": "text:contain"
+          },
+          {
+           "a": "{{1.subject}}",
+           "b": "Delivery Status Notification",
+           "o": "text:contain"
+          }
+         ]
+        ]
+       },
+       "mapper": {
+        "text": "{{1.fullTextBody}}"
+       },
+       "metadata": {
+        "designer": {
+         "x": 600,
+         "y": -150
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "3a0e70fdfa4c8dda"
+        },
+        "restore": {},
+        "parameters": [
+         {
+          "name": "pattern",
+          "type": "text",
+          "label": "Pattern",
+          "required": true
+         },
+         {
+          "name": "global",
+          "type": "boolean",
+          "label": "Global match",
+          "required": true
+         },
+         {
+          "name": "sensitive",
+          "type": "boolean",
+          "label": "Case sensitive",
+          "required": true
+         },
+         {
+          "name": "multiline",
+          "type": "boolean",
+          "label": "Multiline",
+          "required": true
+         },
+         {
+          "name": "singleline",
+          "type": "boolean",
+          "label": "Singleline",
+          "required": true
+         },
+         {
+          "name": "continueWhenNoRes",
+          "type": "boolean",
+          "label": "Continue the execution of the route even if the module finds no matches",
+          "required": true
+         }
+        ],
+        "expect": [
+         {
+          "name": "text",
+          "type": "text",
+          "label": "Text"
+         }
+        ],
+        "interface": [
+         {
+          "name": "$1",
+          "type": "text",
+          "label": "$1"
+         }
+        ]
+       }
+      },
+      {
+       "id": 14,
+       "module": "google-sheets:filterRows",
+       "version": 2,
+       "parameters": {
+        "__IMTCONN__": null
+       },
+       "mapper": {
+        "from": "share",
+        "filter": [
+         [
+          {
+           "a": "E",
+           "b": "{{lower(13.`$1`)}}",
+           "o": "text:equal"
+          }
+         ]
+        ],
+        "sheetId": "Inquiries",
+        "sortOrder": "asc",
+        "spreadsheetId": "CHOOSE_YOUR_OWN",
+        "tableFirstRow": "A1:CZ1",
+        "includesHeaders": true,
+        "valueRenderOption": "FORMATTED_VALUE",
+        "dateTimeRenderOption": "FORMATTED_STRING"
+       },
+       "metadata": {
+        "designer": {
+         "x": 900,
+         "y": 600
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "656e0765fd66b9a"
+        },
+        "restore": {
+         "expect": {
+          "from": {
+           "label": "Select from all"
+          },
+          "orderBy": {
+           "mode": "chose",
+           "label": "Empty"
+          },
+          "sheetId": {
+           "mode": "chose",
+           "label": "Inquiries"
+          },
+          "sortOrder": {
+           "mode": "chose",
+           "label": "Ascending"
+          },
+          "tableFirstRow": {
+           "label": "A-CZ"
+          },
+          "includesHeaders": {
+           "mode": "chose",
+           "label": "Yes"
+          },
+          "valueRenderOption": {
+           "mode": "chose",
+           "label": "Formatted value"
+          },
+          "dateTimeRenderOption": {
+           "mode": "chose",
+           "label": "Formatted string"
+          }
+         },
+         "parameters": {
+          "__IMTCONN__": {
+           "data": {
+            "scoped": "true",
+            "connection": "google"
+           },
+           "label": "Choose your own connection"
+          }
+         }
+        },
+        "parameters": [
+         {
+          "name": "__IMTCONN__",
+          "type": "account:google",
+          "label": "Connection",
+          "required": true
+         }
+        ],
+        "expect": [
+         {
+          "name": "from",
+          "type": "select",
+          "label": "Search Method",
+          "required": true,
+          "validate": {
+           "enum": [
+            "drive",
+            "share"
+           ]
+          }
+         },
+         {
+          "name": "valueRenderOption",
+          "type": "select",
+          "label": "Value render option",
+          "validate": {
+           "enum": [
+            "FORMATTED_VALUE",
+            "UNFORMATTED_VALUE",
+            "FORMULA"
+           ]
+          }
+         },
+         {
+          "name": "dateTimeRenderOption",
+          "type": "select",
+          "label": "Date and time render option",
+          "validate": {
+           "enum": [
+            "SERIAL_NUMBER",
+            "FORMATTED_STRING"
+           ]
+          }
+         },
+         {
+          "name": "limit",
+          "type": "uinteger",
+          "label": "Limit"
+         },
+         {
+          "name": "spreadsheetId",
+          "type": "text",
+          "label": "Spreadsheet ID",
+          "required": true
+         },
+         {
+          "name": "sheetId",
+          "type": "select",
+          "label": "Sheet Name",
+          "required": true
+         },
+         {
+          "name": "includesHeaders",
+          "type": "select",
+          "label": "Table contains headers",
+          "required": true,
+          "validate": {
+           "enum": [
+            true,
+            false
+           ]
+          }
+         },
+         {
+          "name": "tableFirstRow",
+          "type": "select",
+          "label": "Column range",
+          "required": true,
+          "validate": {
+           "enum": [
+            "A1:Z1",
+            "A1:BZ1",
+            "A1:CZ1",
+            "A1:DZ1",
+            "A1:MZ1",
+            "A1:ZZ1",
+            "A1:AZZ1",
+            "A1:BZZ1",
+            "A1:CZZ1",
+            "A1:DZZ1",
+            "A1:MZZ1",
+            "A1:ZZZ1"
+           ]
+          }
+         },
+         {
+          "name": "filter",
+          "type": "filter",
+          "label": "Filter",
+          "options": "rpc://google-sheets/2/rpcGetFilterKeys?includesHeaders=true"
+         },
+         {
+          "name": "orderBy",
+          "type": "select",
+          "label": "Order by"
+         },
+         {
+          "name": "sortOrder",
+          "type": "select",
+          "label": "Sort order",
+          "validate": {
+           "enum": [
+            "asc",
+            "desc"
+           ]
+          }
+         }
+        ],
+        "interface": [
+         {
+          "name": "__ROW_NUMBER__",
+          "type": "number",
+          "label": "Row number"
+         },
+         {
+          "name": "__SPREADSHEET_ID__",
+          "type": "text",
+          "label": "Spreadsheet ID"
+         },
+         {
+          "name": "__SHEET__",
+          "type": "text",
+          "label": "Sheet"
+         },
+         {
+          "name": "0",
+          "type": "text",
+          "label": "Inquiry ID (A)"
+         },
+         {
+          "name": "1",
+          "type": "text",
+          "label": "Time received (B)"
+         },
+         {
+          "name": "2",
+          "type": "text",
+          "label": "Source (C)"
+         },
+         {
+          "name": "3",
+          "type": "text",
+          "label": "Name (D)"
+         },
+         {
+          "name": "4",
+          "type": "text",
+          "label": "Email (E)"
+         },
+         {
+          "name": "5",
+          "type": "text",
+          "label": "Event date (F)"
+         },
+         {
+          "name": "6",
+          "type": "text",
+          "label": "Day of week (G)"
+         },
+         {
+          "name": "7",
+          "type": "text",
+          "label": "Guests (H)"
+         },
+         {
+          "name": "8",
+          "type": "text",
+          "label": "Budget (I)"
+         },
+         {
+          "name": "9",
+          "type": "text",
+          "label": "Occasion (J)"
+         },
+         {
+          "name": "10",
+          "type": "text",
+          "label": "Message (K)"
+         },
+         {
+          "name": "11",
+          "type": "text",
+          "label": "Risk (L)"
+         },
+         {
+          "name": "12",
+          "type": "text",
+          "label": "Risk reasons (M)"
+         },
+         {
+          "name": "13",
+          "type": "text",
+          "label": "Reply subject (N)"
+         },
+         {
+          "name": "14",
+          "type": "text",
+          "label": "Reply (O)"
+         },
+         {
+          "name": "15",
+          "type": "text",
+          "label": "Reply type (P)"
+         },
+         {
+          "name": "16",
+          "type": "text",
+          "label": "Time replied (Q)"
+         },
+         {
+          "name": "17",
+          "type": "text",
+          "label": "Status (R)"
+         },
+         {
+          "name": "18",
+          "type": "text",
+          "label": "Follow-ups sent (S)"
+         },
+         {
+          "name": "19",
+          "type": "text",
+          "label": "Next follow-up (T)"
+         },
+         {
+          "name": "20",
+          "type": "text",
+          "label": "Notes (U)"
+         },
+         {
+          "name": "21",
+          "type": "text",
+          "label": "Guest replied at (V)"
+         },
+         {
+          "name": "22",
+          "type": "text",
+          "label": "Tour booked at (W)"
+         },
+         {
+          "name": "23",
+          "type": "text",
+          "label": "Thread ID (X)"
+         },
+         {
+          "name": "24",
+          "type": "text",
+          "label": "(Y)"
+         },
+         {
+          "name": "25",
+          "type": "text",
+          "label": "(Z)"
+         },
+         {
+          "name": "26",
+          "type": "text",
+          "label": "(AA)"
+         },
+         {
+          "name": "27",
+          "type": "text",
+          "label": "(AB)"
+         },
+         {
+          "name": "28",
+          "type": "text",
+          "label": "(AC)"
+         },
+         {
+          "name": "29",
+          "type": "text",
+          "label": "(AD)"
+         },
+         {
+          "name": "30",
+          "type": "text",
+          "label": "(AE)"
+         },
+         {
+          "name": "31",
+          "type": "text",
+          "label": "(AF)"
+         },
+         {
+          "name": "32",
+          "type": "text",
+          "label": "(AG)"
+         },
+         {
+          "name": "33",
+          "type": "text",
+          "label": "(AH)"
+         },
+         {
+          "name": "34",
+          "type": "text",
+          "label": "(AI)"
+         },
+         {
+          "name": "35",
+          "type": "text",
+          "label": "(AJ)"
+         },
+         {
+          "name": "36",
+          "type": "text",
+          "label": "(AK)"
+         },
+         {
+          "name": "37",
+          "type": "text",
+          "label": "(AL)"
+         },
+         {
+          "name": "38",
+          "type": "text",
+          "label": "(AM)"
+         },
+         {
+          "name": "39",
+          "type": "text",
+          "label": "(AN)"
+         },
+         {
+          "name": "40",
+          "type": "text",
+          "label": "(AO)"
+         },
+         {
+          "name": "41",
+          "type": "text",
+          "label": "(AP)"
+         },
+         {
+          "name": "42",
+          "type": "text",
+          "label": "(AQ)"
+         },
+         {
+          "name": "43",
+          "type": "text",
+          "label": "(AR)"
+         },
+         {
+          "name": "44",
+          "type": "text",
+          "label": "(AS)"
+         },
+         {
+          "name": "45",
+          "type": "text",
+          "label": "(AT)"
+         },
+         {
+          "name": "46",
+          "type": "text",
+          "label": "(AU)"
+         },
+         {
+          "name": "47",
+          "type": "text",
+          "label": "(AV)"
+         },
+         {
+          "name": "48",
+          "type": "text",
+          "label": "(AW)"
+         },
+         {
+          "name": "49",
+          "type": "text",
+          "label": "(AX)"
+         },
+         {
+          "name": "50",
+          "type": "text",
+          "label": "(AY)"
+         },
+         {
+          "name": "51",
+          "type": "text",
+          "label": "(AZ)"
+         },
+         {
+          "name": "52",
+          "type": "text",
+          "label": "(BA)"
+         },
+         {
+          "name": "53",
+          "type": "text",
+          "label": "(BB)"
+         },
+         {
+          "name": "54",
+          "type": "text",
+          "label": "(BC)"
+         },
+         {
+          "name": "55",
+          "type": "text",
+          "label": "(BD)"
+         },
+         {
+          "name": "56",
+          "type": "text",
+          "label": "(BE)"
+         },
+         {
+          "name": "57",
+          "type": "text",
+          "label": "(BF)"
+         },
+         {
+          "name": "58",
+          "type": "text",
+          "label": "(BG)"
+         },
+         {
+          "name": "59",
+          "type": "text",
+          "label": "(BH)"
+         },
+         {
+          "name": "60",
+          "type": "text",
+          "label": "(BI)"
+         },
+         {
+          "name": "61",
+          "type": "text",
+          "label": "(BJ)"
+         },
+         {
+          "name": "62",
+          "type": "text",
+          "label": "(BK)"
+         },
+         {
+          "name": "63",
+          "type": "text",
+          "label": "(BL)"
+         },
+         {
+          "name": "64",
+          "type": "text",
+          "label": "(BM)"
+         },
+         {
+          "name": "65",
+          "type": "text",
+          "label": "(BN)"
+         },
+         {
+          "name": "66",
+          "type": "text",
+          "label": "(BO)"
+         },
+         {
+          "name": "67",
+          "type": "text",
+          "label": "(BP)"
+         },
+         {
+          "name": "68",
+          "type": "text",
+          "label": "(BQ)"
+         },
+         {
+          "name": "69",
+          "type": "text",
+          "label": "(BR)"
+         },
+         {
+          "name": "70",
+          "type": "text",
+          "label": "(BS)"
+         },
+         {
+          "name": "71",
+          "type": "text",
+          "label": "(BT)"
+         },
+         {
+          "name": "72",
+          "type": "text",
+          "label": "(BU)"
+         },
+         {
+          "name": "73",
+          "type": "text",
+          "label": "(BV)"
+         },
+         {
+          "name": "74",
+          "type": "text",
+          "label": "(BW)"
+         },
+         {
+          "name": "75",
+          "type": "text",
+          "label": "(BX)"
+         },
+         {
+          "name": "76",
+          "type": "text",
+          "label": "(BY)"
+         },
+         {
+          "name": "77",
+          "type": "text",
+          "label": "(BZ)"
+         },
+         {
+          "name": "78",
+          "type": "text",
+          "label": "(CA)"
+         },
+         {
+          "name": "79",
+          "type": "text",
+          "label": "(CB)"
+         },
+         {
+          "name": "80",
+          "type": "text",
+          "label": "(CC)"
+         },
+         {
+          "name": "81",
+          "type": "text",
+          "label": "(CD)"
+         },
+         {
+          "name": "82",
+          "type": "text",
+          "label": "(CE)"
+         },
+         {
+          "name": "83",
+          "type": "text",
+          "label": "(CF)"
+         },
+         {
+          "name": "84",
+          "type": "text",
+          "label": "(CG)"
+         },
+         {
+          "name": "85",
+          "type": "text",
+          "label": "(CH)"
+         },
+         {
+          "name": "86",
+          "type": "text",
+          "label": "(CI)"
+         },
+         {
+          "name": "87",
+          "type": "text",
+          "label": "(CJ)"
+         },
+         {
+          "name": "88",
+          "type": "text",
+          "label": "(CK)"
+         },
+         {
+          "name": "89",
+          "type": "text",
+          "label": "(CL)"
+         },
+         {
+          "name": "90",
+          "type": "text",
+          "label": "(CM)"
+         },
+         {
+          "name": "91",
+          "type": "text",
+          "label": "(CN)"
+         },
+         {
+          "name": "92",
+          "type": "text",
+          "label": "(CO)"
+         },
+         {
+          "name": "93",
+          "type": "text",
+          "label": "(CP)"
+         },
+         {
+          "name": "94",
+          "type": "text",
+          "label": "(CQ)"
+         },
+         {
+          "name": "95",
+          "type": "text",
+          "label": "(CR)"
+         },
+         {
+          "name": "96",
+          "type": "text",
+          "label": "(CS)"
+         },
+         {
+          "name": "97",
+          "type": "text",
+          "label": "(CT)"
+         },
+         {
+          "name": "98",
+          "type": "text",
+          "label": "(CU)"
+         },
+         {
+          "name": "99",
+          "type": "text",
+          "label": "(CV)"
+         },
+         {
+          "name": "100",
+          "type": "text",
+          "label": "(CW)"
+         },
+         {
+          "name": "101",
+          "type": "text",
+          "label": "(CX)"
+         },
+         {
+          "name": "102",
+          "type": "text",
+          "label": "(CY)"
+         },
+         {
+          "name": "103",
+          "type": "text",
+          "label": "(CZ)"
+         }
+        ]
+       }
+      },
+      {
+       "id": 15,
+       "module": "google-sheets:updateRow",
+       "version": 2,
+       "parameters": {
+        "__IMTCONN__": null
+       },
+       "filter": {
+        "name": "Row found",
+        "conditions": [
+         [
+          {
+           "a": "{{14.`__ROW_NUMBER__`}}",
+           "o": "exist"
+          }
+         ]
+        ]
+       },
+       "mapper": {
+        "mode": "fromAll",
+        "values": {
+         "17": "Bad email"
+        },
+        "sheetId": "Inquiries",
+        "rowNumber": "{{14.`__ROW_NUMBER__`}}",
+        "spreadsheetId": "CHOOSE_YOUR_OWN",
+        "includesHeaders": true,
+        "useColumnHeaders": false,
+        "valueInputOption": "USER_ENTERED"
+       },
+       "metadata": {
+        "designer": {
+         "x": 1200,
+         "y": 600
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "365f077d4d7e5cc0"
+        },
+        "restore": {
+         "expect": {
+          "mode": {
+           "label": "Select from all"
+          },
+          "sheetId": {
+           "mode": "edit"
+          },
+          "includesHeaders": {
+           "label": "Yes"
+          },
+          "useColumnHeaders": {
+           "label": "No"
+          },
+          "valueInputOption": {
+           "mode": "chose",
+           "label": "User entered"
+          }
+         },
+         "parameters": {
+          "__IMTCONN__": {
+           "data": {
+            "scoped": "true",
+            "connection": "google"
+           },
+           "label": "Choose your own connection"
+          }
+         }
+        },
+        "parameters": [
+         {
+          "name": "__IMTCONN__",
+          "type": "account:google",
+          "label": "Connection",
+          "required": true
+         }
+        ],
+        "expect": [
+         {
+          "name": "mode",
+          "type": "select",
+          "label": "Search Method",
+          "required": true,
+          "validate": {
+           "enum": [
+            "select",
+            "fromAll",
+            "map"
+           ]
+          }
+         },
+         {
+          "name": "valueInputOption",
+          "type": "select",
+          "label": "Value input option",
+          "required": true,
+          "validate": {
+           "enum": [
+            "USER_ENTERED",
+            "RAW"
+           ]
+          }
+         },
+         {
+          "name": "spreadsheetId",
+          "type": "text",
+          "label": "Spreadsheet ID",
+          "required": true
+         },
+         {
+          "mode": "edit",
+          "name": "sheetId",
+          "type": "select",
+          "label": "Sheet Name",
+          "required": true
+         },
+         {
+          "name": "rowNumber",
+          "type": "uinteger",
+          "label": "Row number",
+          "required": true
+         },
+         {
+          "name": "includesHeaders",
+          "type": "select",
+          "label": "Table contains headers",
+          "required": true,
+          "validate": {
+           "enum": [
+            true,
+            false
+           ]
+          }
+         },
+         {
+          "name": "useColumnHeaders",
+          "type": "select",
+          "label": "Use column headers as IDs of the columns",
+          "required": true,
+          "validate": {
+           "enum": [
+            true,
+            false
+           ]
+          }
+         },
+         {
+          "name": "values",
+          "spec": [
+           {
+            "name": "0",
+            "type": "text",
+            "label": "A"
+           },
+           {
+            "name": "1",
+            "type": "text",
+            "label": "B"
+           },
+           {
+            "name": "2",
+            "type": "text",
+            "label": "C"
+           },
+           {
+            "name": "3",
+            "type": "text",
+            "label": "D"
+           },
+           {
+            "name": "4",
+            "type": "text",
+            "label": "E"
+           },
+           {
+            "name": "5",
+            "type": "text",
+            "label": "F"
+           },
+           {
+            "name": "6",
+            "type": "text",
+            "label": "G"
+           },
+           {
+            "name": "7",
+            "type": "text",
+            "label": "H"
+           },
+           {
+            "name": "8",
+            "type": "text",
+            "label": "I"
+           },
+           {
+            "name": "9",
+            "type": "text",
+            "label": "J"
+           },
+           {
+            "name": "10",
+            "type": "text",
+            "label": "K"
+           },
+           {
+            "name": "11",
+            "type": "text",
+            "label": "L"
+           },
+           {
+            "name": "12",
+            "type": "text",
+            "label": "M"
+           },
+           {
+            "name": "13",
+            "type": "text",
+            "label": "N"
+           },
+           {
+            "name": "14",
+            "type": "text",
+            "label": "O"
+           },
+           {
+            "name": "15",
+            "type": "text",
+            "label": "P"
+           },
+           {
+            "name": "16",
+            "type": "text",
+            "label": "Q"
+           },
+           {
+            "name": "17",
+            "type": "text",
+            "label": "R"
+           },
+           {
+            "name": "18",
+            "type": "text",
+            "label": "S"
+           },
+           {
+            "name": "19",
+            "type": "text",
+            "label": "T"
+           },
+           {
+            "name": "20",
+            "type": "text",
+            "label": "U"
+           },
+           {
+            "name": "21",
+            "type": "text",
+            "label": "V"
+           },
+           {
+            "name": "22",
+            "type": "text",
+            "label": "W"
+           },
+           {
+            "name": "23",
+            "type": "text",
+            "label": "X"
+           },
+           {
+            "name": "24",
+            "type": "text",
+            "label": "Y"
+           },
+           {
+            "name": "25",
+            "type": "text",
+            "label": "Z"
+           },
+           {
+            "name": "26",
+            "type": "text",
+            "label": "AA"
+           },
+           {
+            "name": "27",
+            "type": "text",
+            "label": "AB"
+           },
+           {
+            "name": "28",
+            "type": "text",
+            "label": "AC"
+           },
+           {
+            "name": "29",
+            "type": "text",
+            "label": "AD"
+           },
+           {
+            "name": "30",
+            "type": "text",
+            "label": "AE"
+           },
+           {
+            "name": "31",
+            "type": "text",
+            "label": "AF"
+           },
+           {
+            "name": "32",
+            "type": "text",
+            "label": "AG"
+           },
+           {
+            "name": "33",
+            "type": "text",
+            "label": "AH"
+           },
+           {
+            "name": "34",
+            "type": "text",
+            "label": "AI"
+           },
+           {
+            "name": "35",
+            "type": "text",
+            "label": "AJ"
+           },
+           {
+            "name": "36",
+            "type": "text",
+            "label": "AK"
+           },
+           {
+            "name": "37",
+            "type": "text",
+            "label": "AL"
+           },
+           {
+            "name": "38",
+            "type": "text",
+            "label": "AM"
+           },
+           {
+            "name": "39",
+            "type": "text",
+            "label": "AN"
+           },
+           {
+            "name": "40",
+            "type": "text",
+            "label": "AO"
+           },
+           {
+            "name": "41",
+            "type": "text",
+            "label": "AP"
+           },
+           {
+            "name": "42",
+            "type": "text",
+            "label": "AQ"
+           },
+           {
+            "name": "43",
+            "type": "text",
+            "label": "AR"
+           },
+           {
+            "name": "44",
+            "type": "text",
+            "label": "AS"
+           },
+           {
+            "name": "45",
+            "type": "text",
+            "label": "AT"
+           },
+           {
+            "name": "46",
+            "type": "text",
+            "label": "AU"
+           },
+           {
+            "name": "47",
+            "type": "text",
+            "label": "AV"
+           },
+           {
+            "name": "48",
+            "type": "text",
+            "label": "AW"
+           },
+           {
+            "name": "49",
+            "type": "text",
+            "label": "AX"
+           },
+           {
+            "name": "50",
+            "type": "text",
+            "label": "AY"
+           },
+           {
+            "name": "51",
+            "type": "text",
+            "label": "AZ"
+           },
+           {
+            "name": "52",
+            "type": "text",
+            "label": "BA"
+           },
+           {
+            "name": "53",
+            "type": "text",
+            "label": "BB"
+           },
+           {
+            "name": "54",
+            "type": "text",
+            "label": "BC"
+           },
+           {
+            "name": "55",
+            "type": "text",
+            "label": "BD"
+           },
+           {
+            "name": "56",
+            "type": "text",
+            "label": "BE"
+           },
+           {
+            "name": "57",
+            "type": "text",
+            "label": "BF"
+           },
+           {
+            "name": "58",
+            "type": "text",
+            "label": "BG"
+           },
+           {
+            "name": "59",
+            "type": "text",
+            "label": "BH"
+           },
+           {
+            "name": "60",
+            "type": "text",
+            "label": "BI"
+           },
+           {
+            "name": "61",
+            "type": "text",
+            "label": "BJ"
+           },
+           {
+            "name": "62",
+            "type": "text",
+            "label": "BK"
+           },
+           {
+            "name": "63",
+            "type": "text",
+            "label": "BL"
+           },
+           {
+            "name": "64",
+            "type": "text",
+            "label": "BM"
+           },
+           {
+            "name": "65",
+            "type": "text",
+            "label": "BN"
+           },
+           {
+            "name": "66",
+            "type": "text",
+            "label": "BO"
+           },
+           {
+            "name": "67",
+            "type": "text",
+            "label": "BP"
+           },
+           {
+            "name": "68",
+            "type": "text",
+            "label": "BQ"
+           },
+           {
+            "name": "69",
+            "type": "text",
+            "label": "BR"
+           },
+           {
+            "name": "70",
+            "type": "text",
+            "label": "BS"
+           },
+           {
+            "name": "71",
+            "type": "text",
+            "label": "BT"
+           },
+           {
+            "name": "72",
+            "type": "text",
+            "label": "BU"
+           },
+           {
+            "name": "73",
+            "type": "text",
+            "label": "BV"
+           },
+           {
+            "name": "74",
+            "type": "text",
+            "label": "BW"
+           },
+           {
+            "name": "75",
+            "type": "text",
+            "label": "BX"
+           },
+           {
+            "name": "76",
+            "type": "text",
+            "label": "BY"
+           },
+           {
+            "name": "77",
+            "type": "text",
+            "label": "BZ"
+           },
+           {
+            "name": "78",
+            "type": "text",
+            "label": "CA"
+           },
+           {
+            "name": "79",
+            "type": "text",
+            "label": "CB"
+           },
+           {
+            "name": "80",
+            "type": "text",
+            "label": "CC"
+           },
+           {
+            "name": "81",
+            "type": "text",
+            "label": "CD"
+           },
+           {
+            "name": "82",
+            "type": "text",
+            "label": "CE"
+           },
+           {
+            "name": "83",
+            "type": "text",
+            "label": "CF"
+           },
+           {
+            "name": "84",
+            "type": "text",
+            "label": "CG"
+           },
+           {
+            "name": "85",
+            "type": "text",
+            "label": "CH"
+           },
+           {
+            "name": "86",
+            "type": "text",
+            "label": "CI"
+           },
+           {
+            "name": "87",
+            "type": "text",
+            "label": "CJ"
+           },
+           {
+            "name": "88",
+            "type": "text",
+            "label": "CK"
+           },
+           {
+            "name": "89",
+            "type": "text",
+            "label": "CL"
+           },
+           {
+            "name": "90",
+            "type": "text",
+            "label": "CM"
+           },
+           {
+            "name": "91",
+            "type": "text",
+            "label": "CN"
+           },
+           {
+            "name": "92",
+            "type": "text",
+            "label": "CO"
+           },
+           {
+            "name": "93",
+            "type": "text",
+            "label": "CP"
+           },
+           {
+            "name": "94",
+            "type": "text",
+            "label": "CQ"
+           },
+           {
+            "name": "95",
+            "type": "text",
+            "label": "CR"
+           },
+           {
+            "name": "96",
+            "type": "text",
+            "label": "CS"
+           },
+           {
+            "name": "97",
+            "type": "text",
+            "label": "CT"
+           },
+           {
+            "name": "98",
+            "type": "text",
+            "label": "CU"
+           },
+           {
+            "name": "99",
+            "type": "text",
+            "label": "CV"
+           },
+           {
+            "name": "100",
+            "type": "text",
+            "label": "CW"
+           },
+           {
+            "name": "101",
+            "type": "text",
+            "label": "CX"
+           },
+           {
+            "name": "102",
+            "type": "text",
+            "label": "CY"
+           },
+           {
+            "name": "103",
+            "type": "text",
+            "label": "CZ"
+           }
+          ],
+          "type": "collection",
+          "label": "Values in columns"
+         }
+        ]
+       }
+      },
+      {
+       "id": 16,
+       "module": "google-email:sendAnEmail",
+       "version": 4,
+       "parameters": {
+        "__IMTCONN__": null
+       },
+       "mapper": {
+        "to": [
+         "bookings@example.com"
+        ],
+        "content": "Hello, the venue reply to guest {{13.`$1`}} bounced. Inquiry row: {{14.`__ROW_NUMBER__`}}. The reply could not be delivered, so the inquiry was marked Bad email.",
+        "subject": "Reply bounced: {{13.`$1`}}",
+        "bodyType": "rawHtml"
+       },
+       "metadata": {
+        "designer": {
+         "x": 1500,
+         "y": 600
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "274d2d8e98f7ff13"
+        },
+        "restore": {
+         "expect": {
+          "cc": {
+           "mode": "chose"
+          },
+          "to": {
+           "mode": "chose",
+           "items": [
+            null
+           ]
+          },
+          "bcc": {
+           "mode": "chose"
+          },
+          "from": {
+           "mode": "chose",
+           "label": "Empty"
+          },
+          "bodyType": {
+           "label": "Raw HTML"
+          },
+          "attachments": {
+           "mode": "chose"
+          },
+          "emailHeaders": {
+           "mode": "chose"
+          }
+         },
+         "parameters": {
+          "__IMTCONN__": {
+           "data": {
+            "scoped": "true",
+            "connection": "google-email"
+           },
+           "label": "Choose your own connection"
+          }
+         }
+        },
+        "parameters": [
+         {
+          "name": "__IMTCONN__",
+          "type": "account:google-email",
+          "label": "Connection",
+          "required": true
+         }
+        ],
+        "expect": [
+         {
+          "name": "to",
+          "spec": {
+           "name": "value",
+           "type": "email",
+           "label": "Recipient email address",
+           "required": true,
+           "validate": true
+          },
+          "type": "array",
+          "label": "To",
+          "required": true
+         },
+         {
+          "name": "subject",
+          "type": "text",
+          "label": "Subject"
+         },
+         {
+          "name": "bodyType",
+          "type": "select",
+          "label": "Body type",
+          "required": true,
+          "validate": {
+           "enum": [
+            "rawHtml",
+            "collection"
+           ]
+          }
+         },
+         {
+          "name": "attachments",
+          "spec": {
+           "name": "value",
+           "spec": [
+            {
+             "name": "filename",
+             "type": "filename",
+             "label": "File name",
+             "required": true,
+             "semantic": "file:name"
+            },
+            {
+             "name": "data",
+             "type": "buffer",
+             "label": "Data",
+             "required": true,
+             "semantic": "file:data"
+            }
+           ],
+           "type": "collection",
+           "label": "Attachment"
+          },
+          "type": "array",
+          "label": "Attachments"
+         },
+         {
+          "name": "from",
+          "type": "select",
+          "label": "From"
+         },
+         {
+          "name": "cc",
+          "spec": {
+           "name": "value",
+           "type": "email",
+           "label": "Recipient email address"
+          },
+          "type": "array",
+          "label": "CC recipients"
+         },
+         {
+          "name": "bcc",
+          "spec": {
+           "name": "value",
+           "type": "email",
+           "label": "Recipient email address"
+          },
+          "type": "array",
+          "label": "BCC recipients"
+         },
+         {
+          "name": "emailHeaders",
+          "spec": {
+           "name": "value",
+           "spec": [
+            {
+             "name": "key",
+             "type": "text",
+             "label": "Key",
+             "required": true
+            },
+            {
+             "name": "value",
+             "type": "text",
+             "label": "Value"
+            }
+           ],
+           "type": "collection",
+           "label": "Email header"
+          },
+          "type": "array",
+          "label": "Additional email headers"
+         },
+         {
+          "name": "content",
+          "type": "text",
+          "label": "Content"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "flow": [
+      {
+       "id": 17,
+       "module": "placeholder:Placeholder",
+       "metadata": {
+        "designer": {
+         "x": 600,
+         "y": 150
+        }
+       }
+      }
+     ]
+    },
+    {
+     "flow": [
+      {
+       "id": 18,
+       "module": "placeholder:Placeholder",
+       "metadata": {
+        "designer": {
+         "x": 600,
+         "y": 450
+        }
+       }
+      }
+     ]
+    },
+    {
+     "flow": [
+      {
+       "id": 19,
+       "module": "placeholder:Placeholder",
+       "metadata": {
+        "designer": {
+         "x": 600,
+         "y": 750
+        }
+       }
+      }
+     ]
+    },
+    {
+     "flow": [
+      {
+       "id": 22,
+       "module": "placeholder:Placeholder",
+       "metadata": {
+        "designer": {
+         "x": 600,
+         "y": 1350
+        }
+       }
+      }
+     ]
+    },
+    {
+     "flow": [
+      {
+       "id": 2,
+       "module": "google-sheets:filterRows",
+       "version": 2,
+       "parameters": {
+        "__IMTCONN__": null
+       },
+       "mapper": {
+        "from": "drive",
+        "limit": "25",
+        "filter": [
+         [
+          {
+           "a": "X",
+           "b": "{{1.threadId}}",
+           "o": "text:equal"
+          }
+         ]
+        ],
+        "sheetId": "Inquiries",
+        "sortOrder": "asc",
+        "spreadsheetId": "CHOOSE_YOUR_OWN",
+        "tableFirstRow": "A1:CZ1",
+        "includesHeaders": true,
+        "valueRenderOption": "FORMATTED_VALUE",
+        "dateTimeRenderOption": "FORMATTED_STRING"
+       },
+       "metadata": {
+        "designer": {
+         "x": 600,
+         "y": 1050
+        },
+        "setupValidation": {
+         "result": {
+          "valid": true,
+          "fields": []
+         },
+         "version": 1,
+         "configuration": "39c5c6884c0fa397"
+        },
+        "restore": {
+         "expect": {
+          "from": {
+           "label": "Select from My Drive"
+          },
+          "orderBy": {
+           "mode": "chose",
+           "label": "Empty"
+          },
+          "sortOrder": {
+           "mode": "chose",
+           "label": "Ascending"
+          },
+          "spreadsheetId": {
+           "mode": "edit"
+          },
+          "tableFirstRow": {
+           "label": "A-CZ"
+          },
+          "includesHeaders": {
+           "mode": "chose",
+           "label": "Yes"
+          },
+          "valueRenderOption": {
+           "mode": "chose",
+           "label": "Formatted value"
+          },
+          "dateTimeRenderOption": {
+           "mode": "chose",
+           "label": "Formatted string"
+          }
+         },
+         "parameters": {
+          "__IMTCONN__": {
+           "data": {
+            "scoped": "true",
+            "connection": "google"
+           },
+           "label": "Choose your own connection"
+          }
+         }
+        },
+        "parameters": [
+         {
+          "name": "__IMTCONN__",
+          "type": "account:google",
+          "label": "Connection",
+          "required": true
+         }
+        ],
+        "expect": [
+         {
+          "name": "from",
+          "type": "select",
+          "label": "Search Method",
+          "required": true,
+          "validate": {
+           "enum": [
+            "drive",
+            "share"
+           ]
+          }
+         },
+         {
+          "name": "valueRenderOption",
+          "type": "select",
+          "label": "Value render option",
+          "validate": {
+           "enum": [
+            "FORMATTED_VALUE",
+            "UNFORMATTED_VALUE",
+            "FORMULA"
+           ]
+          }
+         },
+         {
+          "name": "dateTimeRenderOption",
+          "type": "select",
+          "label": "Date and time render option",
+          "validate": {
+           "enum": [
+            "SERIAL_NUMBER",
+            "FORMATTED_STRING"
+           ]
+          }
+         },
+         {
+          "name": "limit",
+          "type": "uinteger",
+          "label": "Limit"
+         },
+         {
+          "name": "spreadsheetId",
+          "type": "select",
+          "label": "Spreadsheet Name",
+          "required": true
+         },
+         {
+          "name": "sheetId",
+          "type": "any",
+          "label": "Sheet Name",
+          "required": true
+         },
+         {
+          "name": "includesHeaders",
+          "type": "select",
+          "label": "Table contains headers",
+          "required": true,
+          "validate": {
+           "enum": [
+            true,
+            false
+           ]
+          }
+         },
+         {
+          "name": "tableFirstRow",
+          "type": "select",
+          "label": "Column range",
+          "required": true,
+          "validate": {
+           "enum": [
+            "A1:Z1",
+            "A1:BZ1",
+            "A1:CZ1",
+            "A1:DZ1",
+            "A1:MZ1",
+            "A1:ZZ1",
+            "A1:AZZ1",
+            "A1:BZZ1",
+            "A1:CZZ1",
+            "A1:DZZ1",
+            "A1:MZZ1",
+            "A1:ZZZ1"
+           ]
+          }
+         },
+         {
+          "name": "filter",
+          "type": "filter",
+          "label": "Filter",
+          "options": "rpc://google-sheets/2/rpcGetFilterKeys?includesHeaders=true"
+         },
+         {
+          "name": "orderBy",
+          "type": "select",
+          "label": "Order by"
+         },
+         {
+          "name": "sortOrder",
+          "type": "select",
+          "label": "Sort order",
+          "validate": {
+           "enum": [
+            "asc",
+            "desc"
+           ]
+          }
+         }
+        ],
+        "interface": [
+         {
+          "name": "__IMTLENGTH__",
+          "type": "uinteger",
+          "label": "Total number of bundles"
+         },
+         {
+          "name": "__IMTINDEX__",
+          "type": "uinteger",
+          "label": "Bundle order position"
+         },
+         {
+          "name": "__ROW_NUMBER__",
+          "type": "number",
+          "label": "Row number"
+         },
+         {
+          "name": "__SPREADSHEET_ID__",
+          "type": "text",
+          "label": "Spreadsheet ID"
+         },
+         {
+          "name": "__SHEET__",
+          "type": "text",
+          "label": "Sheet"
+         },
+         {
+          "name": "0",
+          "type": "text",
+          "label": "Inquiry ID (A)"
+         },
+         {
+          "name": "1",
+          "type": "text",
+          "label": "Time received (B)"
+         },
+         {
+          "name": "2",
+          "type": "text",
+          "label": "Source (C)"
+         },
+         {
+          "name": "3",
+          "type": "text",
+          "label": "Name (D)"
+         },
+         {
+          "name": "4",
+          "type": "text",
+          "label": "Email (E)"
+         },
+         {
+          "name": "5",
+          "type": "text",
+          "label": "Event date (F)"
+         },
+         {
+          "name": "6",
+          "type": "text",
+          "label": "Day of week (G)"
+         },
+         {
+          "name": "7",
+          "type": "text",
+          "label": "Guests (H)"
+         },
+         {
+          "name": "8",
+          "type": "text",
+          "label": "Budget (I)"
+         },
+         {
+          "name": "9",
+          "type": "text",
+          "label": "Occasion (J)"
+         },
+         {
+          "name": "10",
+          "type": "text",
+          "label": "Message (K)"
+         },
+         {
+          "name": "11",
+          "type": "text",
+          "label": "Risk (L)"
+         },
+         {
+          "name": "12",
+          "type": "text",
+          "label": "Risk reasons (M)"
+         },
+         {
+          "name": "13",
+          "type": "text",
+          "label": "Reply subject (N)"
+         },
+         {
+          "name": "14",
+          "type": "text",
+          "label": "Reply (O)"
+         },
+         {
+          "name": "15",
+          "type": "text",
+          "label": "Reply type (P)"
+         },
+         {
+          "name": "16",
+          "type": "text",
+          "label": "Time replied (Q)"
+         },
+         {
+          "name": "17",
+          "type": "text",
+          "label": "Status (R)"
+         },
+         {
+          "name": "18",
+          "type": "text",
+          "label": "Follow-ups sent (S)"
+         },
+         {
+          "name": "19",
+          "type": "text",
+          "label": "Next follow-up (T)"
+         },
+         {
+          "name": "20",
+          "type": "text",
+          "label": "Notes (U)"
+         },
+         {
+          "name": "21",
+          "type": "text",
+          "label": "Guest replied at (V)"
+         },
+         {
+          "name": "22",
+          "type": "text",
+          "label": "Tour booked at (W)"
+         },
+         {
+          "name": "23",
+          "type": "text",
+          "label": "Thread ID (X)"
+         },
+         {
+          "name": "24",
+          "type": "text",
+          "label": "(Y)"
+         },
+         {
+          "name": "25",
+          "type": "text",
+          "label": "(Z)"
+         },
+         {
+          "name": "26",
+          "type": "text",
+          "label": "(AA)"
+         },
+         {
+          "name": "27",
+          "type": "text",
+          "label": "(AB)"
+         },
+         {
+          "name": "28",
+          "type": "text",
+          "label": "(AC)"
+         },
+         {
+          "name": "29",
+          "type": "text",
+          "label": "(AD)"
+         },
+         {
+          "name": "30",
+          "type": "text",
+          "label": "(AE)"
+         },
+         {
+          "name": "31",
+          "type": "text",
+          "label": "(AF)"
+         },
+         {
+          "name": "32",
+          "type": "text",
+          "label": "(AG)"
+         },
+         {
+          "name": "33",
+          "type": "text",
+          "label": "(AH)"
+         },
+         {
+          "name": "34",
+          "type": "text",
+          "label": "(AI)"
+         },
+         {
+          "name": "35",
+          "type": "text",
+          "label": "(AJ)"
+         },
+         {
+          "name": "36",
+          "type": "text",
+          "label": "(AK)"
+         },
+         {
+          "name": "37",
+          "type": "text",
+          "label": "(AL)"
+         },
+         {
+          "name": "38",
+          "type": "text",
+          "label": "(AM)"
+         },
+         {
+          "name": "39",
+          "type": "text",
+          "label": "(AN)"
+         },
+         {
+          "name": "40",
+          "type": "text",
+          "label": "(AO)"
+         },
+         {
+          "name": "41",
+          "type": "text",
+          "label": "(AP)"
+         },
+         {
+          "name": "42",
+          "type": "text",
+          "label": "(AQ)"
+         },
+         {
+          "name": "43",
+          "type": "text",
+          "label": "(AR)"
+         },
+         {
+          "name": "44",
+          "type": "text",
+          "label": "(AS)"
+         },
+         {
+          "name": "45",
+          "type": "text",
+          "label": "(AT)"
+         },
+         {
+          "name": "46",
+          "type": "text",
+          "label": "(AU)"
+         },
+         {
+          "name": "47",
+          "type": "text",
+          "label": "(AV)"
+         },
+         {
+          "name": "48",
+          "type": "text",
+          "label": "(AW)"
+         },
+         {
+          "name": "49",
+          "type": "text",
+          "label": "(AX)"
+         },
+         {
+          "name": "50",
+          "type": "text",
+          "label": "(AY)"
+         },
+         {
+          "name": "51",
+          "type": "text",
+          "label": "(AZ)"
+         },
+         {
+          "name": "52",
+          "type": "text",
+          "label": "(BA)"
+         },
+         {
+          "name": "53",
+          "type": "text",
+          "label": "(BB)"
+         },
+         {
+          "name": "54",
+          "type": "text",
+          "label": "(BC)"
+         },
+         {
+          "name": "55",
+          "type": "text",
+          "label": "(BD)"
+         },
+         {
+          "name": "56",
+          "type": "text",
+          "label": "(BE)"
+         },
+         {
+          "name": "57",
+          "type": "text",
+          "label": "(BF)"
+         },
+         {
+          "name": "58",
+          "type": "text",
+          "label": "(BG)"
+         },
+         {
+          "name": "59",
+          "type": "text",
+          "label": "(BH)"
+         },
+         {
+          "name": "60",
+          "type": "text",
+          "label": "(BI)"
+         },
+         {
+          "name": "61",
+          "type": "text",
+          "label": "(BJ)"
+         },
+         {
+          "name": "62",
+          "type": "text",
+          "label": "(BK)"
+         },
+         {
+          "name": "63",
+          "type": "text",
+          "label": "(BL)"
+         },
+         {
+          "name": "64",
+          "type": "text",
+          "label": "(BM)"
+         },
+         {
+          "name": "65",
+          "type": "text",
+          "label": "(BN)"
+         },
+         {
+          "name": "66",
+          "type": "text",
+          "label": "(BO)"
+         },
+         {
+          "name": "67",
+          "type": "text",
+          "label": "(BP)"
+         },
+         {
+          "name": "68",
+          "type": "text",
+          "label": "(BQ)"
+         },
+         {
+          "name": "69",
+          "type": "text",
+          "label": "(BR)"
+         },
+         {
+          "name": "70",
+          "type": "text",
+          "label": "(BS)"
+         },
+         {
+          "name": "71",
+          "type": "text",
+          "label": "(BT)"
+         },
+         {
+          "name": "72",
+          "type": "text",
+          "label": "(BU)"
+         },
+         {
+          "name": "73",
+          "type": "text",
+          "label": "(BV)"
+         },
+         {
+          "name": "74",
+          "type": "text",
+          "label": "(BW)"
+         },
+         {
+          "name": "75",
+          "type": "text",
+          "label": "(BX)"
+         },
+         {
+          "name": "76",
+          "type": "text",
+          "label": "(BY)"
+         },
+         {
+          "name": "77",
+          "type": "text",
+          "label": "(BZ)"
+         },
+         {
+          "name": "78",
+          "type": "text",
+          "label": "(CA)"
+         },
+         {
+          "name": "79",
+          "type": "text",
+          "label": "(CB)"
+         },
+         {
+          "name": "80",
+          "type": "text",
+          "label": "(CC)"
+         },
+         {
+          "name": "81",
+          "type": "text",
+          "label": "(CD)"
+         },
+         {
+          "name": "82",
+          "type": "text",
+          "label": "(CE)"
+         },
+         {
+          "name": "83",
+          "type": "text",
+          "label": "(CF)"
+         },
+         {
+          "name": "84",
+          "type": "text",
+          "label": "(CG)"
+         },
+         {
+          "name": "85",
+          "type": "text",
+          "label": "(CH)"
+         },
+         {
+          "name": "86",
+          "type": "text",
+          "label": "(CI)"
+         },
+         {
+          "name": "87",
+          "type": "text",
+          "label": "(CJ)"
+         },
+         {
+          "name": "88",
+          "type": "text",
+          "label": "(CK)"
+         },
+         {
+          "name": "89",
+          "type": "text",
+          "label": "(CL)"
+         },
+         {
+          "name": "90",
+          "type": "text",
+          "label": "(CM)"
+         },
+         {
+          "name": "91",
+          "type": "text",
+          "label": "(CN)"
+         },
+         {
+          "name": "92",
+          "type": "text",
+          "label": "(CO)"
+         },
+         {
+          "name": "93",
+          "type": "text",
+          "label": "(CP)"
+         },
+         {
+          "name": "94",
+          "type": "text",
+          "label": "(CQ)"
+         },
+         {
+          "name": "95",
+          "type": "text",
+          "label": "(CR)"
+         },
+         {
+          "name": "96",
+          "type": "text",
+          "label": "(CS)"
+         },
+         {
+          "name": "97",
+          "type": "text",
+          "label": "(CT)"
+         },
+         {
+          "name": "98",
+          "type": "text",
+          "label": "(CU)"
+         },
+         {
+          "name": "99",
+          "type": "text",
+          "label": "(CV)"
+         },
+         {
+          "name": "100",
+          "type": "text",
+          "label": "(CW)"
+         },
+         {
+          "name": "101",
+          "type": "text",
+          "label": "(CX)"
+         },
+         {
+          "name": "102",
+          "type": "text",
+          "label": "(CY)"
+         },
+         {
+          "name": "103",
+          "type": "text",
+          "label": "(CZ)"
+         }
+        ]
+       }
+      },
+      {
+       "id": 3,
+       "module": "builtin:BasicRouter",
+       "version": 1,
+       "parameters": {
+        "else": 1
+       },
+       "filter": {
+        "name": "Row found",
+        "conditions": [
+         [
+          {
+           "a": "{{2.`__ROW_NUMBER__`}}",
+           "o": "exist"
+          }
+         ]
+        ]
+       },
+       "mapper": null,
+       "metadata": {
+        "designer": {
+         "x": 900,
+         "y": 0
+        }
+       },
+       "routes": [
+        {
+         "flow": [
+          {
+           "id": 4,
+           "module": "google-sheets:updateRow",
+           "version": 2,
+           "parameters": {
+            "__IMTCONN__": null
+           },
+           "filter": {
+            "name": "Lost",
+            "conditions": [
+             [
+              {
+               "a": "{{1.fullTextBody}}",
+               "b": "^[ *_]*[Nn][Oo][^A-Za-z][\\s\\S]*",
+               "o": "text:pattern"
+              }
+             ],
+             [
+              {
+               "a": "{{1.fullTextBody}}",
+               "b": "^[ *_]*[Nn][Oo][Tt] (booking|Booking|going|Going|interested|Interested|proceeding|Proceeding|planning|Planning|able|Able)[\\s\\S]*",
+               "o": "text:pattern"
+              }
+             ],
+             [
+              {
+               "a": "{{1.fullTextBody}}",
+               "b": "[\\s\\S]*([Cc]ancelling|[Cc]ancelled|[Cc]ancel (the|my|our|this))[\\s\\S]*",
+               "o": "text:pattern"
+              }
+             ],
+             [
+              {
+               "a": "{{1.fullTextBody}}",
+               "b": "[\\s\\S]*([Dd]on't want to|[Dd]o not want to|[Nn]ot going ahead|[Dd]ecided not to|[Nn]o longer)[\\s\\S]*",
+               "o": "text:pattern"
+              }
+             ],
+             [
+              {
+               "a": "{{1.fullTextBody}}",
+               "b": "[\\s\\S]*([Dd]on['’]?t need|[Dd]o not need|[Ll]eave it|[Nn]ot (booking|proceeding)|[Nn]o thanks|[Cc]ancel|[Dd]ecided not|[Ww]on['’]?t book|[Nn]ot interested|[Ff]ound another)[\\s\\S]*",
+               "o": "text:pattern"
+              }
+             ]
+            ]
+           },
+           "mapper": {
+            "mode": "fromAll",
+            "values": {
+             "17": "Lost: not booking",
+             "21": "{{formatDate(now; \"YYYY-MM-DD HH:mm:ss\"; \"America/New_York\")}}"
+            },
+            "sheetId": "Inquiries",
+            "rowNumber": "{{2.`__ROW_NUMBER__`}}",
+            "spreadsheetId": "CHOOSE_YOUR_OWN",
+            "includesHeaders": true,
+            "useColumnHeaders": false,
+            "valueInputOption": "USER_ENTERED"
+           },
+           "metadata": {
+            "designer": {
+             "x": 1200,
+             "y": -300
+            },
+            "setupValidation": {
+             "result": {
+              "valid": true,
+              "fields": []
+             },
+             "version": 1,
+             "configuration": "d55f712534ddbdbf"
+            },
+            "restore": {
+             "expect": {
+              "mode": {
+               "label": "Select from all"
+              },
+              "sheetId": {
+               "mode": "chose",
+               "label": "Inquiries"
+              },
+              "includesHeaders": {
+               "label": "Yes"
+              },
+              "useColumnHeaders": {
+               "label": "No"
+              },
+              "valueInputOption": {
+               "mode": "chose",
+               "label": "User entered"
+              }
+             },
+             "parameters": {
+              "__IMTCONN__": {
+               "data": {
+                "scoped": "true",
+                "connection": "google"
+               },
+               "label": "Choose your own connection"
+              }
+             }
+            },
+            "parameters": [
+             {
+              "name": "__IMTCONN__",
+              "type": "account:google",
+              "label": "Connection",
+              "required": true
+             }
+            ],
+            "expect": [
+             {
+              "name": "mode",
+              "type": "select",
+              "label": "Search Method",
+              "required": true,
+              "validate": {
+               "enum": [
+                "select",
+                "fromAll",
+                "map"
+               ]
+              }
+             },
+             {
+              "name": "valueInputOption",
+              "type": "select",
+              "label": "Value input option",
+              "required": true,
+              "validate": {
+               "enum": [
+                "USER_ENTERED",
+                "RAW"
+               ]
+              }
+             },
+             {
+              "name": "spreadsheetId",
+              "type": "text",
+              "label": "Spreadsheet ID",
+              "required": true
+             },
+             {
+              "mode": "edit",
+              "name": "sheetId",
+              "type": "select",
+              "label": "Sheet Name",
+              "required": true
+             },
+             {
+              "name": "rowNumber",
+              "type": "uinteger",
+              "label": "Row number",
+              "required": true
+             },
+             {
+              "name": "includesHeaders",
+              "type": "select",
+              "label": "Table contains headers",
+              "required": true,
+              "validate": {
+               "enum": [
+                true,
+                false
+               ]
+              }
+             },
+             {
+              "name": "useColumnHeaders",
+              "type": "select",
+              "label": "Use column headers as IDs of the columns",
+              "required": true,
+              "validate": {
+               "enum": [
+                true,
+                false
+               ]
+              }
+             },
+             {
+              "name": "values",
+              "spec": [
+               {
+                "name": "0",
+                "type": "text",
+                "label": "Inquiry ID (A)"
+               },
+               {
+                "name": "1",
+                "type": "text",
+                "label": "Time received (B)"
+               },
+               {
+                "name": "2",
+                "type": "text",
+                "label": "Source (C)"
+               },
+               {
+                "name": "3",
+                "type": "text",
+                "label": "Name (D)"
+               },
+               {
+                "name": "4",
+                "type": "text",
+                "label": "Email (E)"
+               },
+               {
+                "name": "5",
+                "type": "text",
+                "label": "Event date (F)"
+               },
+               {
+                "name": "6",
+                "type": "text",
+                "label": "Day of week (G)"
+               },
+               {
+                "name": "7",
+                "type": "text",
+                "label": "Guests (H)"
+               },
+               {
+                "name": "8",
+                "type": "text",
+                "label": "Budget (I)"
+               },
+               {
+                "name": "9",
+                "type": "text",
+                "label": "Occasion (J)"
+               },
+               {
+                "name": "10",
+                "type": "text",
+                "label": "Message (K)"
+               },
+               {
+                "name": "11",
+                "type": "text",
+                "label": "Risk (L)"
+               },
+               {
+                "name": "12",
+                "type": "text",
+                "label": "Risk reasons (M)"
+               },
+               {
+                "name": "13",
+                "type": "text",
+                "label": "Reply subject (N)"
+               },
+               {
+                "name": "14",
+                "type": "text",
+                "label": "Reply (O)"
+               },
+               {
+                "name": "15",
+                "type": "text",
+                "label": "Reply type (P)"
+               },
+               {
+                "name": "16",
+                "type": "text",
+                "label": "Time replied (Q)"
+               },
+               {
+                "name": "17",
+                "type": "text",
+                "label": "Status (R)"
+               },
+               {
+                "name": "18",
+                "type": "text",
+                "label": "Follow-ups sent (S)"
+               },
+               {
+                "name": "19",
+                "type": "text",
+                "label": "Next follow-up (T)"
+               },
+               {
+                "name": "20",
+                "type": "text",
+                "label": "Notes (U)"
+               },
+               {
+                "name": "21",
+                "type": "text",
+                "label": "Guest replied at (V)"
+               },
+               {
+                "name": "22",
+                "type": "text",
+                "label": "Tour booked at (W)"
+               },
+               {
+                "name": "23",
+                "type": "text",
+                "label": "(X)"
+               },
+               {
+                "name": "24",
+                "type": "text",
+                "label": "(Y)"
+               },
+               {
+                "name": "25",
+                "type": "text",
+                "label": "(Z)"
+               }
+              ],
+              "type": "collection",
+              "label": "Values in columns",
+              "metadata": [
+               [
+                [
+                 "Inquiry ID",
+                 "Time received",
+                 "Source",
+                 "Name",
+                 "Email",
+                 "Event date",
+                 "Day of week",
+                 "Guests",
+                 "Budget",
+                 "Occasion",
+                 "Message",
+                 "Risk",
+                 "Risk reasons",
+                 "Reply subject",
+                 "Reply",
+                 "Reply type",
+                 "Time replied",
+                 "Status",
+                 "Follow-ups sent",
+                 "Next follow-up",
+                 "Notes",
+                 "Guest replied at",
+                 "Tour booked at"
+                ]
+               ]
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "flow": [
+          {
+           "id": 5,
+           "module": "google-sheets:updateRow",
+           "version": 2,
+           "parameters": {
+            "__IMTCONN__": null
+           },
+           "filter": {
+            "name": "Replied",
+            "conditions": []
+           },
+           "mapper": {
+            "mode": "fromAll",
+            "values": {
+             "17": "Guest replied",
+             "21": "{{formatDate(now; \"YYYY-MM-DD HH:mm:ss\"; \"America/New_York\")}}"
+            },
+            "sheetId": "Inquiries",
+            "rowNumber": "{{2.`__ROW_NUMBER__`}}",
+            "spreadsheetId": "CHOOSE_YOUR_OWN",
+            "includesHeaders": true,
+            "useColumnHeaders": false,
+            "valueInputOption": "USER_ENTERED"
+           },
+           "metadata": {
+            "designer": {
+             "x": 1200,
+             "y": 0
+            },
+            "setupValidation": {
+             "result": {
+              "valid": true,
+              "fields": []
+             },
+             "version": 1,
+             "configuration": "81eda41a1bda094c"
+            },
+            "restore": {
+             "expect": {
+              "mode": {
+               "label": "Select from all"
+              },
+              "values": {
+               "nested": {
+                "22": {
+                 "collapsed": true
+                }
+               }
+              },
+              "sheetId": {
+               "mode": "chose",
+               "label": "Inquiries"
+              },
+              "includesHeaders": {
+               "label": "Yes"
+              },
+              "useColumnHeaders": {
+               "label": "No"
+              },
+              "valueInputOption": {
+               "mode": "chose",
+               "label": "User entered"
+              }
+             },
+             "parameters": {
+              "__IMTCONN__": {
+               "data": {
+                "scoped": "true",
+                "connection": "google"
+               },
+               "label": "Choose your own connection"
+              }
+             }
+            },
+            "parameters": [
+             {
+              "name": "__IMTCONN__",
+              "type": "account:google",
+              "label": "Connection",
+              "required": true
+             }
+            ],
+            "expect": [
+             {
+              "name": "mode",
+              "type": "select",
+              "label": "Search Method",
+              "required": true,
+              "validate": {
+               "enum": [
+                "select",
+                "fromAll",
+                "map"
+               ]
+              }
+             },
+             {
+              "name": "valueInputOption",
+              "type": "select",
+              "label": "Value input option",
+              "required": true,
+              "validate": {
+               "enum": [
+                "USER_ENTERED",
+                "RAW"
+               ]
+              }
+             },
+             {
+              "name": "spreadsheetId",
+              "type": "text",
+              "label": "Spreadsheet ID",
+              "required": true
+             },
+             {
+              "mode": "edit",
+              "name": "sheetId",
+              "type": "select",
+              "label": "Sheet Name",
+              "required": true
+             },
+             {
+              "name": "rowNumber",
+              "type": "uinteger",
+              "label": "Row number",
+              "required": true
+             },
+             {
+              "name": "includesHeaders",
+              "type": "select",
+              "label": "Table contains headers",
+              "required": true,
+              "validate": {
+               "enum": [
+                true,
+                false
+               ]
+              }
+             },
+             {
+              "name": "useColumnHeaders",
+              "type": "select",
+              "label": "Use column headers as IDs of the columns",
+              "required": true,
+              "validate": {
+               "enum": [
+                true,
+                false
+               ]
+              }
+             },
+             {
+              "name": "values",
+              "spec": [
+               {
+                "name": "0",
+                "type": "text",
+                "label": "Inquiry ID (A)"
+               },
+               {
+                "name": "1",
+                "type": "text",
+                "label": "Time received (B)"
+               },
+               {
+                "name": "2",
+                "type": "text",
+                "label": "Source (C)"
+               },
+               {
+                "name": "3",
+                "type": "text",
+                "label": "Name (D)"
+               },
+               {
+                "name": "4",
+                "type": "text",
+                "label": "Email (E)"
+               },
+               {
+                "name": "5",
+                "type": "text",
+                "label": "Event date (F)"
+               },
+               {
+                "name": "6",
+                "type": "text",
+                "label": "Day of week (G)"
+               },
+               {
+                "name": "7",
+                "type": "text",
+                "label": "Guests (H)"
+               },
+               {
+                "name": "8",
+                "type": "text",
+                "label": "Budget (I)"
+               },
+               {
+                "name": "9",
+                "type": "text",
+                "label": "Occasion (J)"
+               },
+               {
+                "name": "10",
+                "type": "text",
+                "label": "Message (K)"
+               },
+               {
+                "name": "11",
+                "type": "text",
+                "label": "Risk (L)"
+               },
+               {
+                "name": "12",
+                "type": "text",
+                "label": "Risk reasons (M)"
+               },
+               {
+                "name": "13",
+                "type": "text",
+                "label": "Reply subject (N)"
+               },
+               {
+                "name": "14",
+                "type": "text",
+                "label": "Reply (O)"
+               },
+               {
+                "name": "15",
+                "type": "text",
+                "label": "Reply type (P)"
+               },
+               {
+                "name": "16",
+                "type": "text",
+                "label": "Time replied (Q)"
+               },
+               {
+                "name": "17",
+                "type": "text",
+                "label": "Status (R)"
+               },
+               {
+                "name": "18",
+                "type": "text",
+                "label": "Follow-ups sent (S)"
+               },
+               {
+                "name": "19",
+                "type": "text",
+                "label": "Next follow-up (T)"
+               },
+               {
+                "name": "20",
+                "type": "text",
+                "label": "Notes (U)"
+               },
+               {
+                "name": "21",
+                "type": "text",
+                "label": "Guest replied at (V)"
+               },
+               {
+                "name": "22",
+                "type": "text",
+                "label": "Tour booked at (W)"
+               },
+               {
+                "name": "23",
+                "type": "text",
+                "label": "(X)"
+               },
+               {
+                "name": "24",
+                "type": "text",
+                "label": "(Y)"
+               },
+               {
+                "name": "25",
+                "type": "text",
+                "label": "(Z)"
+               }
+              ],
+              "type": "collection",
+              "label": "Values in columns",
+              "metadata": [
+               [
+                [
+                 "Inquiry ID",
+                 "Time received",
+                 "Source",
+                 "Name",
+                 "Email",
+                 "Event date",
+                 "Day of week",
+                 "Guests",
+                 "Budget",
+                 "Occasion",
+                 "Message",
+                 "Risk",
+                 "Risk reasons",
+                 "Reply subject",
+                 "Reply",
+                 "Reply type",
+                 "Time replied",
+                 "Status",
+                 "Follow-ups sent",
+                 "Next follow-up",
+                 "Notes",
+                 "Guest replied at",
+                 "Tour booked at"
+                ]
+               ]
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "flow": [
+          {
+           "id": 6,
+           "module": "google-sheets:updateRow",
+           "version": 2,
+           "parameters": {
+            "__IMTCONN__": null
+           },
+           "filter": {
+            "name": "Booked",
+            "conditions": [
+             [
+              {
+               "a": "{{1.fullTextBody}}",
+               "b": "[\\s\\S]*[Bb]ooked (the|The|a|A|my|My|our|Our) [Tt]our[\\s\\S]*",
+               "o": "text:pattern"
+              }
+             ],
+             [
+              {
+               "a": "{{1.fullTextBody}}",
+               "b": "[\\s\\S]*[Bb]ooked [Tt]our[\\s\\S]*",
+               "o": "text:pattern"
+              }
+             ],
+             [
+              {
+               "a": "{{1.fullTextBody}}",
+               "b": "[\\s\\S]*[Tt]our (is |Is )?booked[\\s\\S]*",
+               "o": "text:pattern"
+              }
+             ],
+             [
+              {
+               "a": "{{1.fullTextBody}}",
+               "b": "[\\s\\S]*[Bb]ooking (is |Is )?confirmed[\\s\\S]*",
+               "o": "text:pattern"
+              },
+              {
+               "a": "{{1.fullTextBody}}",
+               "b": "[\\s\\S]*[Nn]ot (yet )?booked[\\s\\S]*",
+               "o": "text:notpattern"
+              },
+              {
+               "a": "{{1.fullTextBody}}",
+               "b": "[\\s\\S]*n't booked[\\s\\S]*",
+               "o": "text:notpattern"
+              }
+             ]
+            ]
+           },
+           "mapper": {
+            "mode": "fromAll",
+            "values": {
+             "17": "Tour booked",
+             "21": "{{formatDate(now; \"YYYY-MM-DD HH:mm:ss\"; \"America/New_York\")}}",
+             "22": "{{formatDate(now; \"YYYY-MM-DD HH:mm:ss\"; \"America/New_York\")}}"
+            },
+            "sheetId": "Inquiries",
+            "rowNumber": "{{2.`__ROW_NUMBER__`}}",
+            "spreadsheetId": "CHOOSE_YOUR_OWN",
+            "includesHeaders": true,
+            "useColumnHeaders": false,
+            "valueInputOption": "USER_ENTERED"
+           },
+           "metadata": {
+            "designer": {
+             "x": 1200,
+             "y": 300
+            },
+            "setupValidation": {
+             "result": {
+              "valid": true,
+              "fields": []
+             },
+             "version": 1,
+             "configuration": "e0ea4a07e6c7dfb3"
+            },
+            "restore": {
+             "expect": {
+              "mode": {
+               "label": "Select from all"
+              },
+              "sheetId": {
+               "mode": "chose",
+               "label": "Inquiries"
+              },
+              "includesHeaders": {
+               "label": "Yes",
+               "collapsed": true
+              },
+              "useColumnHeaders": {
+               "label": "No"
+              },
+              "valueInputOption": {
+               "mode": "chose",
+               "label": "User entered"
+              }
+             },
+             "parameters": {
+              "__IMTCONN__": {
+               "data": {
+                "scoped": "true",
+                "connection": "google"
+               },
+               "label": "Choose your own connection"
+              }
+             }
+            },
+            "parameters": [
+             {
+              "name": "__IMTCONN__",
+              "type": "account:google",
+              "label": "Connection",
+              "required": true
+             }
+            ],
+            "expect": [
+             {
+              "name": "mode",
+              "type": "select",
+              "label": "Search Method",
+              "required": true,
+              "validate": {
+               "enum": [
+                "select",
+                "fromAll",
+                "map"
+               ]
+              }
+             },
+             {
+              "name": "valueInputOption",
+              "type": "select",
+              "label": "Value input option",
+              "required": true,
+              "validate": {
+               "enum": [
+                "USER_ENTERED",
+                "RAW"
+               ]
+              }
+             },
+             {
+              "name": "spreadsheetId",
+              "type": "text",
+              "label": "Spreadsheet ID",
+              "required": true
+             },
+             {
+              "mode": "edit",
+              "name": "sheetId",
+              "type": "select",
+              "label": "Sheet Name",
+              "required": true
+             },
+             {
+              "name": "rowNumber",
+              "type": "uinteger",
+              "label": "Row number",
+              "required": true
+             },
+             {
+              "name": "includesHeaders",
+              "type": "select",
+              "label": "Table contains headers",
+              "required": true,
+              "validate": {
+               "enum": [
+                true,
+                false
+               ]
+              }
+             },
+             {
+              "name": "useColumnHeaders",
+              "type": "select",
+              "label": "Use column headers as IDs of the columns",
+              "required": true,
+              "validate": {
+               "enum": [
+                true,
+                false
+               ]
+              }
+             },
+             {
+              "name": "values",
+              "spec": [
+               {
+                "name": "0",
+                "type": "text",
+                "label": "Inquiry ID (A)"
+               },
+               {
+                "name": "1",
+                "type": "text",
+                "label": "Time received (B)"
+               },
+               {
+                "name": "2",
+                "type": "text",
+                "label": "Source (C)"
+               },
+               {
+                "name": "3",
+                "type": "text",
+                "label": "Name (D)"
+               },
+               {
+                "name": "4",
+                "type": "text",
+                "label": "Email (E)"
+               },
+               {
+                "name": "5",
+                "type": "text",
+                "label": "Event date (F)"
+               },
+               {
+                "name": "6",
+                "type": "text",
+                "label": "Day of week (G)"
+               },
+               {
+                "name": "7",
+                "type": "text",
+                "label": "Guests (H)"
+               },
+               {
+                "name": "8",
+                "type": "text",
+                "label": "Budget (I)"
+               },
+               {
+                "name": "9",
+                "type": "text",
+                "label": "Occasion (J)"
+               },
+               {
+                "name": "10",
+                "type": "text",
+                "label": "Message (K)"
+               },
+               {
+                "name": "11",
+                "type": "text",
+                "label": "Risk (L)"
+               },
+               {
+                "name": "12",
+                "type": "text",
+                "label": "Risk reasons (M)"
+               },
+               {
+                "name": "13",
+                "type": "text",
+                "label": "Reply subject (N)"
+               },
+               {
+                "name": "14",
+                "type": "text",
+                "label": "Reply (O)"
+               },
+               {
+                "name": "15",
+                "type": "text",
+                "label": "Reply type (P)"
+               },
+               {
+                "name": "16",
+                "type": "text",
+                "label": "Time replied (Q)"
+               },
+               {
+                "name": "17",
+                "type": "text",
+                "label": "Status (R)"
+               },
+               {
+                "name": "18",
+                "type": "text",
+                "label": "Follow-ups sent (S)"
+               },
+               {
+                "name": "19",
+                "type": "text",
+                "label": "Next follow-up (T)"
+               },
+               {
+                "name": "20",
+                "type": "text",
+                "label": "Notes (U)"
+               },
+               {
+                "name": "21",
+                "type": "text",
+                "label": "Guest replied at (V)"
+               },
+               {
+                "name": "22",
+                "type": "text",
+                "label": "Tour booked at (W)"
+               },
+               {
+                "name": "23",
+                "type": "text",
+                "label": "(X)"
+               },
+               {
+                "name": "24",
+                "type": "text",
+                "label": "(Y)"
+               },
+               {
+                "name": "25",
+                "type": "text",
+                "label": "(Z)"
+               }
+              ],
+              "type": "collection",
+              "label": "Values in columns",
+              "metadata": [
+               [
+                [
+                 "Inquiry ID",
+                 "Time received",
+                 "Source",
+                 "Name",
+                 "Email",
+                 "Event date",
+                 "Day of week",
+                 "Guests",
+                 "Budget",
+                 "Occasion",
+                 "Message",
+                 "Risk",
+                 "Risk reasons",
+                 "Reply subject",
+                 "Reply",
+                 "Reply type",
+                 "Time replied",
+                 "Status",
+                 "Follow-ups sent",
+                 "Next follow-up",
+                 "Notes",
+                 "Guest replied at",
+                 "Tour booked at"
+                ]
+               ]
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "metadata": {
+  "instant": false,
+  "version": 1,
+  "scenario": {
+   "roundtrips": 1,
+   "maxErrors": 3,
+   "autoCommit": true,
+   "autoCommitTriggerLast": true,
+   "sequential": false,
+   "slots": null,
+   "confidential": false,
+   "dataloss": false,
+   "dlq": true,
+   "freshVariables": false
+  },
+  "designer": {
+   "orphans": []
+  },
+  "zone": "us2.make.com",
+  "notes": []
+ }
+}

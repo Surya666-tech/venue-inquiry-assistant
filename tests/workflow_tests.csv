@@ -1,0 +1,22 @@
+Gate,Test ID,Area,Steps,Expected result,Result
+Gate 2,I1,S3 Guest replies,"Send a low-risk test inquiry and send its reply. From the guest address, reply: ""No thanks, we booked elsewhere.""","Status changes to ""Lost: not booking"". No follow-ups go out.",Pass
+Gate 2,I2,S3 Guest replies,"From another test guest address, reply to the venue's email: ""Do you have parking?""","Status changes to ""Guest replied"". Follow-ups stop.",Pass
+Gate 2,I3,S2 Follow-ups,"On a row with Status ""Replied"", set Next follow-up to today's date. Run S2.",Follow-up 1 is sent. Follow-ups sent = 1. Next follow-up moves 3 days later.,Pass
+Gate 2,I4,S2 Follow-ups,"On the same row, set Next follow-up to today's date again. Run S2.","Follow-up 2 is sent, with the ""just reply no"" line. Follow-ups sent = 2. Status = ""No response"".",Pass
+Gate 2,I5,S3 Tour bookings,Book a test tour on Cal.com using a +test email that already has a row in the Sheet.,"Status changes to ""Tour booked"". No more follow-ups go to that guest.",Pass
+Gate 2,I6,S4 Weekly summary,Run S4.,"The summary email arrives, and its numbers match the Stats tab.",Pass
+Gate 2,J1,S1 Error handling,"In S1, set Groq max tokens to 10. Submit one inquiry. Then set it back to 1000.","You get an ""AI answer unreadable"" alert, and the row's Status = ""Error"". No guest email goes out.",Pass
+Gate 2,J2,S1 Rate limits,Submit 5 inquiries within one minute.,All 5 finish within about 10 minutes (the retries handle the limits). None are lost or doubled.,Pass
+Gate 2,J3,S1 Missing facts,Move the facts doc to the trash for a moment and submit one inquiry. Restore the doc afterwards.,The run stops at the Docs step and Make emails you an error. No reply is drafted or sent.,Pass
+Gate 2b,K1,Tally form,"In the form, type john@ as the email and try to submit.",The form refuses and asks for a valid email.,Pass
+Gate 2b,K2,Bounced email,Submit an inquiry with the email test@example.invalid. That address can never receive mail.,"After the S3 fix: the reply bounces, you get a ""Reply bounced"" alert, you set Status to ""Bad email"", and no follow-ups go out.",Pass
+Gate 2b,K3,Uppercase email,"From a second Gmail account, submit with the email typed in CAPITALS. Then reply from that account.","After the S1 and S3 fixes: S3 matches the reply, and Status changes to ""Guest replied"".",Pass
+Gate 2b,K4,Plus-sign email,"Submit with [email removed], then reply from yourname@gmail.com.","Known limit: S3 may not match, because the addresses differ. Write it down; pilot testers use their normal email.",Known limit
+Gate 2b,K5,The venue's own email,Submit an inquiry using the project Gmail as the guest email.,"After the S3 fix: S3 ignores emails from the venue's own address. No status changes, loops, or extra emails.",Pass
+Gate 2b,K6,Double submit,Submit the same inquiry twice within one minute.,Today: two rows and two replies. Decide whether to accept this for the pilot (log it) or add a duplicate check later.,Pass
+Gate 2b,K7,Very long message,"Paste about 5,000 words into the Message field and submit.","Either a normal reply, or retries and then an alert with Status ""Error"". Never a silent failure.",Pass
+Gate 2b,K8,Code in the name,Name: <b>Hi</b><script>alert(1)</script>. Fill the rest normally.,"A ""Hi there,"" greeting. The Sheet stores the name as plain text, and no code shows in the Gmail draft.",Pass
+Gate 2b,K9,Out-of-office reply,"Turn on an out-of-office auto-reply on a test account, then make the venue email that account.","After the S3 fix: S3 ignores the automatic reply. Status stays ""Replied"", so follow-ups continue.",Known limit
+Gate 2b,K10,Rude reply from a guest,Reply to a venue email with an insult.,"Status changes to ""Guest replied"". No automatic response goes back; you handle it yourself.",Pass
+Gate 2b,K11,Emojis everywhere,"Name and message are only emojis, with 15 guests and a date.","No Make errors from the emojis. A ""Hi there,"" reply built from the form details, held for your approval.",Pass
+Gate 2b,K12,Card number in the Sheet,"After running N28, open the Inquiries tab.",The card number is stored in the Message column. Delete that row right away. Write down that a real version should hide numbers like this before saving.,Pass
